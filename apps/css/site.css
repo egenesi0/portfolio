@@ -290,7 +290,7 @@ body.hero-page, body.fit-page { height: 100vh; height: 100dvh; overflow: hidden;
   --tag-ink: #F1F0EC;
   --name-accent: #8FD19E;
 }
-.home-page .home-main { flex: 1; gap: 0; padding: 0 0 48px; }
+.home-page .home-main { flex: 1; gap: 0; padding: 0; }
 .home-hero { padding: clamp(32px, 8vh, 80px) 0 clamp(48px, 10vh, 96px); }
 .home-page .hero__tag {
   display: inline-flex; align-items: center; height: 30px; padding: 0 12px; border-radius: 999px;
@@ -561,3 +561,10 @@ body.hero-page, body.fit-page { height: 100vh; height: 100dvh; overflow: hidden;
   }
 }
 @keyframes name-leave { to { opacity: 0.12; transform: translateY(-28px); } }
+
+/* Footer on the home page: privacy link below the contact list */
+.home-foot { padding: 24px 0 0; text-align: center; font-size: 13px; }
+.home-foot a:hover { color: var(--text); }
+.home-foot a { color: var(--mid); text-decoration: underline; text-underline-offset: 4px; }
+/* Home page: trim the space below the footer link, keeping room above the status bar */
+.home-page .shell { padding-bottom: 80px; }
