@@ -563,5 +563,5 @@ body.hero-page, body.fit-page { height: 100vh; height: 100dvh; overflow: hidden;
 @keyframes name-leave { to { opacity: 0.12; transform: translateY(-28px); } }
 
 /* Footer on the home page: privacy link below the contact list */
-.home-foot { padding: 32px 0 0; text-align: center; font-size: 13px; }
+.home-foot { padding: 32px 0 96px; text-align: center; font-size: 13px; }
 .home-foot a { color: var(--mid); text-decoration: underline; text-underline-offset: 4px; }
