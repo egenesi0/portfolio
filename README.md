@@ -7,3 +7,7 @@ Breve portfolio web personale per presentarmi al mondo.
     Vai a vedere
     </a>
 </div>
+
+## Development
+
+[Claude](https://claude.ai), Anthropic's AI assistant, is used to assist in the development of this project.
