@@ -1,0 +1,78 @@
+---
+// One project: its own window on the wall, which you can play with, then what it does and what it looks like.
+import '../../../styles/home.css';
+import '../../../styles/visit.css';
+import { langOf } from '../../../data/langs';
+import { to } from '../../../data/links';
+import { project, projects } from '../../../data/projects';
+import { shots } from '../../../data/shots';
+import { strings } from '../../../data/strings';
+import { legal } from '../../../data/legal';
+import Next from '../../../components/Next.astro';
+import Page from '../../../components/Page.astro';
+import Tip from '../../../components/Tip.astro';
+import Toy from '../../../components/Toy.astro';
+export const getStaticPaths = () => [undefined, 'it'].flatMap((lang) => projects.filter((p) => p.path.startsWith('/')).map((p) => ({ params: { lang, slug: p.slug } })));
+const lang = langOf(Astro.params.lang);
+const slug = Astro.params.slug!;
+const p = project(slug);
+const s = strings[lang];
+const game = ['sudoku', 'tegola', 'color'].includes(slug);
+const open = { tegola: s.itch, hints: s.setup, wayl: s.site }[slug] ?? (game ? s.openPlay : s.openWeb);
+const story = { sudoku: '/projects/sudoku/', tegola: '/projects/tegola/', wayl: '/apps/wayl/case' }[slug];
+const tip = { tegola: '', sudoku: s.sudokuTip, palette: s.paletteTip, color: s.colorTip, wayl: s.waylTip, hints: s.hintsTip, slate: s.slateTip }[slug];
+const shape = { tegola: 'attic', slate: 'wash', wayl: 'one flip' }[slug] ?? 'one';
+const pictures = shots[slug] ?? [];
+const papers = legal.filter((l) => l.slug === slug && l.kind !== 'support');
+---
+<Page lang={lang} path={`/apps/${slug}`} title={p.name} description={p.tagline[lang]} kind="house">
+  <div class="casa" aria-hidden="true"><canvas></canvas></div>
+  <main id="content" class="visit">
+    <div class="house" data-house>
+      {slug === 'tegola' && <div class="top low"><div class="tiles" data-part="roof"></div></div>}
+      <section class:list={['floor', shape]} data-floor={slug} aria-labelledby="name">
+        <div class="wrap">
+          {!['tegola', 'slate'].includes(slug) && <Toy of={slug} lang={lang} />}
+          <div class="plate">
+            <h1 id="name" style={`view-transition-name: t-${slug}`}>{p.name}</h1>
+            <div class="said"><p class="line">{p.tagline[lang]}</p><p class="runs">{s[`runs_${slug}` as keyof typeof s]}, {s[p.stage]}. {s[`means_${p.stage}`]}</p></div>
+            {slug === 'palette' && <Toy of="chips" lang={lang} />}
+            <div class="acts">
+              <a class="btn" href={p.web}>{open}</a>
+              {slug === 'sudoku' && <a class="btn quiet" href="https://play.google.com/store/apps/details?id=com.egenesio.sudoku">{s.store}</a>}
+              {p.repo && <a class={slug === 'sudoku' ? 'more' : 'btn quiet'} data-apk={p.repo} href={`https://github.com/${p.repo}/releases/latest`}>{s.apk}</a>}
+              {slug === 'palette' && <button type="button" class="more plain" data-paint data-room={s.paletteHouse}>{s.paletteHouse}</button>}
+              {p.source && <a class="more" href={`https://github.com/${p.source}`}>{s.code}</a>}
+              {story && <a class="more" href={to(lang, story)}>{s.how}</a>}
+            </div>
+            {p.repo && <p class="runs version" data-apk-note data-checking={s.apkChecking} data-failed={s.apkFailed}>{s.apkFailed}</p>}
+            {slug === 'hints' && <Toy of="cmds" lang={lang} />}
+            {tip && slug !== 'slate' && <Tip of={slug} text={tip} points={shape.includes('flip') ? 'right' : undefined} />}
+          </div>
+          {slug === 'tegola' && <div class="side"><Toy of="tegola" lang={lang} /></div>}
+          {slug === 'slate' && <><Toy of="slate" lang={lang} /><Tip of="slate" text={s.slateTip} points="up" /></>}
+        </div>
+      </section>
+    </div>
+    <div class="ground">
+      <section class="wrap does" aria-labelledby="does">
+        <h2 id="does">{game ? s.plays : s.does}</h2>
+        <dl>{p.features[lang].map((f) => <div><dt>{f.t}</dt><dd>{f.d}</dd></div>)}</dl>
+      </section>
+      {pictures.length > 0 && <section class:list={['wrap', 'shots', pictures[0].h > pictures[0].w ? 'tall' : 'wide']} aria-label={s.shots}>
+        {pictures.map((f) => <img src={f.src} width={f.w} height={f.h} alt={f.alt[lang]} loading="lazy" decoding="async" />)}
+      </section>}
+      <div class="wrap papers">
+        {p.repo && <p>{s.apkNote}</p>}
+        {papers.length > 0 && <ul>{papers.map((l) => <li><a href={to(lang, `/apps/${slug}/${l.kind}`)}>{s[`${l.kind}Title` as keyof typeof s]}</a></li>)}</ul>}
+      </div>
+    </div>
+    <Next lang={lang} of={slug} />
+  </main>
+  <script type="application/json" id="words" set:html={JSON.stringify(s)}></script>
+  <script>
+    import { start } from '../../../scripts/home';
+    import '../../../scripts/apk';
+    start();
+  </script>
+</Page>

@@ -1,0 +1,76 @@
+---
+title: Tegola
+lede: A quiet night of fixing roofs and bonking robots. A small isometric game with no health, no timer and no game over.
+note: Devlog, made with Godot 4.7, version 1.1
+desc: Tegola, an isometric Godot game about fixing roofs and bonking robots. Devlog by Elisa Genesio.
+links: Play on itch.io > https://egenesio.itch.io/tegola | Source > https://github.com/egenesi0/tegola
+---
+<figure>
+  <img src="/assets/projects/tegola/bonk.webp" alt="Tegola at night: terracotta roofs lit by lanterns, a robot popping under the wrench, holes to fix and a counter with scraps, roofs and robots" width="1600" height="900">
+  <figcaption>A Pryer, one bonk too late.</figcaption>
+</figure>
+<section>
+  <h2>The game</h2>
+  <ul>
+    <li><strong>Bonk.</strong> Tap a robot with the wrench. Scuttlers pop in one hit, Pryers take two, Bruisers four.</li>
+    <li><strong>Sweep.</strong> Robots and crates burst into purple scraps. Run the wrench over them to pick them up.</li>
+    <li><strong>Fix.</strong> Broken roofs flash yellow. Hold on one for about a second and three scraps patch it.</li>
+    <li><strong>Sleep.</strong> When every roof is whole the robots fly home and you get a postcard of the village. There are five villages, dressed for the time of year.</li>
+  </ul>
+</section>
+<figure>
+  <img src="/assets/projects/tegola/postcard.webp" alt="The end of a night in Tegola: a taped postcard of the village with a sleeping moon, next to the count of roofs fixed, robots bonked and scraps swept up" width="1600" height="900" loading="lazy">
+  <figcaption>How a night ends since 1.1.</figcaption>
+</figure>
+<section>
+  <h2>The look</h2>
+  <p>The first brief was first-person and cartoon-like. Then the camera went up and it became isometric pixel art, a cosy autumn cottage seen from above.</p>
+  <p>The night came from another idea in my notes, called RoofBot. It was always dark there, with pastel colours, a small wrench for a cursor and scraps that glow purple. I moved all of that into Tegola and kept the name.</p>
+  <p>The ink came last: wobbly outlines, hatched shadows, paper menus and a lantern on every roof. It's the version I kept.</p>
+</section>
+<section>
+  <h2>Decisions and trade-offs</h2>
+  <article class="choice">
+    <h3>No health, no timer, no game over</h3>
+    <dl>
+      <div>
+        <dt>Context</dt>
+        <dd>The first line of the brief says it's a chill game you can play to relax.</dd>
+      </div>
+      <div>
+        <dt>Choice</dt>
+        <dd>You can't lose anything. The only pressure is keeping enough scraps coming in while robots pry new holes.</dd>
+      </div>
+      <div>
+        <dt>Trade-off</dt>
+        <dd>Not much pulls you back once the villages are fixed. Each night in a row starts with one more broken roof, up to nine, and that's the whole difficulty curve. A script plays entire nights to catch bugs, but it can't tell me if the game is relaxing. For that I still need to watch people play.</dd>
+      </div>
+    </dl>
+  </article>
+  <article class="choice">
+    <h3>Open code, name your price</h3>
+    <dl>
+      <div>
+        <dt>Context</dt>
+        <dd>I wanted people to be able to read the source, and I wanted a way to be paid for the game.</dd>
+      </div>
+      <div>
+        <dt>Choice</dt>
+        <dd>The code is MIT. The name, the icon and the images are reserved. The builds on itch.io are name your own price.</dd>
+      </div>
+      <div>
+        <dt>Trade-off</dt>
+        <dd>Anyone can build the game for free. They can't sell it as Tegola.</dd>
+      </div>
+    </dl>
+  </article>
+</section>
+<section>
+  <h2>What's next</h2>
+  <p>Version 1.1 came out on 23 December 2026, with controller support, the ending to each night and a lullaby. It runs on Windows, Linux and macOS.</p>
+  <p>Next I want real players to try it, so I can tune it by watching what they do. I don't have a date for the next build.</p>
+</section>
+<section>
+  <h2>How I used AI</h2>
+  <p>Tegola is AI-assisted, and its itch.io page says so for code, graphics and sounds. I worked with Claude Code. The idea, the brief and the list of things the game must never have are mine.</p>
+</section>

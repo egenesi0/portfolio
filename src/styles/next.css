@@ -1,0 +1,12 @@
+/* The two neighbours at the end of a project. */
+.next { background: var(--wall); border-top: 2px solid var(--ink); }
+.next .wrap { padding-block: 56px 60px; }
+.next h2 { font-size: clamp(26px, 2.6vw, 36px); }
+.next ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px clamp(32px, 6vw, 96px); margin-block: 28px 20px; }
+.next li a { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 28px; align-items: center; text-decoration: none; border-radius: 4px; }
+.next strong { display: block; font: 900 clamp(28px, 2.6vw, 38px)/1.1 Mattone, sans-serif; margin-bottom: 8px; }
+@media (max-width: 1000px) { .next li a { grid-template-columns: 132px minmax(0, 1fr); gap: 20px; } }
+@media (max-width: 760px) { .next ul { grid-template-columns: minmax(0, 1fr); } }
+@media (hover: hover) and (pointer: fine) {
+  .next li a:hover strong { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 5px; }
+}

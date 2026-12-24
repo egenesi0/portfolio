@@ -1,0 +1,29 @@
+---
+// A page to read: a strip of wall with a window on it, then the text.
+import '../styles/read.css';
+import type { Lang } from '../data/projects';
+import type { Text } from '../data/text';
+import Page from './Page.astro';
+import Pane from './Pane.astro';
+type Props = { lang: Lang; path: string; text: Text; pane?: string; title?: string; vt?: string };
+const { lang, path, text, pane, title, vt } = Astro.props;
+---
+<Page lang={lang} path={path} title={title ?? text.title} description={text.desc}>
+  <main id="content" class="read">
+    <header class:list={['front', !pane && 'plain']}>
+      <div class="wrap">
+        <div>
+          <h1 style={vt && `view-transition-name: ${vt}`}>{text.title}</h1>
+          <p class="lede" set:html={text.lede} />
+          {text.note && <p class="note">{text.note}</p>}
+          {text.links.length > 0 && <div class="acts">{text.links.map(([name, href], i) => <a class:list={i ? 'btn quiet' : 'btn'} href={href}>{name}</a>)}</div>}
+          {text.more && <p class="sources" set:html={text.more} />}
+          <slot name="head" />
+        </div>
+        {pane && <Pane of={pane} />}
+      </div>
+    </header>
+    <div class="wrap prose" set:html={text.body} />
+    <slot />
+  </main>
+</Page>

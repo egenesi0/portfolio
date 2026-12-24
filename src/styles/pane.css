@@ -1,0 +1,65 @@
+/* The flat windows. By day the rooms are dark and a lamp goes on when you point at them. At night every lamp is on. */
+.pane { display: block; width: 100%; height: auto; overflow: visible;
+  --p-ink: #1d1633; --p-cast: #d98f2b; --p-stone: #e9dfc6; --p-room: #3c3358; --p-glass: #cfeee0; --p-white: #fffaf0; --p-cream: #fff1cf;
+  --p-wood: #a8643b; --p-leaf: #3f8f5b; --p-red: #e0452f; --p-yellow: #ffd046; --p-blue: #3d63c9; --p-denim: #9db8f2; --p-orange: #f08a3c;
+  --p-green: #8fd19e; --p-roof: #d9573a; --p-rooflight: #e76f48; --p-shutter: #20644b; --p-slat: #2f7d5f; --p-teal: #86d0c0; --p-even: #2fa38c; --p-odd: #55bfa8; }
+[data-theme='dark'] .pane { --p-ink: #100d22; --p-cast: #2f376b; --p-stone: #6a75a6; --p-white: #dfe2f2; --p-cream: #dcd3c4; --p-wood: #86543f; --p-leaf: #2f7560;
+  --p-red: #c04a4c; --p-yellow: #e6b45a; --p-blue: #4a63c4; --p-denim: #6f8ad8; --p-orange: #c9774f; --p-green: #6fae95; --p-roof: #9a4a5c; --p-rooflight: #aa5866; --p-shutter: #1f5250; --p-slat: #2c6a65; --p-teal: #6ba6b8; }
+[data-theme='dark'] .pane, .pane.lit { --p-room: #f2a24e; --p-glass: #ffe3a6; }
+.pane :is(rect, circle, path) { stroke: var(--p-ink); stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; transition: fill 200ms ease; }
+.pane .thin { stroke-width: 1.1; }
+.pane .cast { fill: var(--p-cast); stroke: none; }
+.pane .stone { fill: var(--p-stone); }
+.pane .room { fill: var(--p-room); }
+.pane .glass { fill: var(--p-glass); }
+.pane .white { fill: var(--p-white); }
+.pane .cream { fill: var(--p-cream); }
+.pane .wood { fill: var(--p-wood); }
+.pane .leaf { fill: var(--p-leaf); }
+.pane .red { fill: var(--p-red); }
+.pane .yellow { fill: var(--p-yellow); }
+.pane .blue { fill: var(--p-blue); }
+.pane .denim { fill: var(--p-denim); }
+.pane .orange { fill: var(--p-orange); }
+.pane .green { fill: var(--p-green); }
+.pane .roof { fill: var(--p-roof); }
+.pane .rooflight { fill: var(--p-rooflight); }
+.pane .hole { fill: #2b1a38; }
+.pane .shutter { fill: var(--p-shutter); }
+.pane .slat { fill: var(--p-slat); }
+.pane .teal { fill: var(--p-teal); }
+.pane .robot { fill: #3a3f5e; }
+.pane .even { fill: var(--p-even); }
+.pane .odd { fill: var(--p-odd); }
+.pane .ink { fill: var(--p-ink); }
+.pane .screen { fill: #12241c; }
+.pane .wrench { fill: var(--p-stone); }
+.pane .line, .pane .louvre { fill: none; }
+.pane .louvre { stroke: var(--p-ink); stroke-width: 1.2; }
+.pane .rail { fill: none; stroke-width: 3; }
+.pane .tail { fill: none; stroke-width: 4; }
+.pane .arm { fill: none; stroke-width: 2.6; }
+.pane .shine { fill: none; stroke: #6a6090; stroke-width: 1.4; }
+.pane .glow { fill: none; stroke: #a8f0b8; stroke-width: 2.6; }
+.pane .glow.soft { stroke-width: 2.2; opacity: 0.55; }
+.pane .digit { font: 900 21px Mattone, sans-serif; text-anchor: middle; fill: #1d1633; }
+.pane .spin { transform-origin: 77px 56px; }
+.pane .hop { transform-box: fill-box; }
+.pane .sway { transform-box: fill-box; transform-origin: 50% 0; }
+/* inside a window box, only until the real one is drawn over it */
+.pane.crop { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; }
+.pane.crop { transition: opacity 240ms ease, visibility 0s 240ms; }
+[data-casa='on'] .pane.crop { opacity: 0; visibility: hidden; }
+/* Point at a window and the light goes on, and what is inside moves a little. */
+@media (hover: hover) and (pointer: fine) {
+  a:hover > .pane { --p-room: #f2a24e; --p-glass: #ffe3a6; }
+}
+a:focus-visible > .pane { --p-room: #f2a24e; --p-glass: #ffe3a6; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  a:hover > .pane .spin { animation: spin 1.8s linear infinite; }
+  a:hover > .pane .hop { animation: hop 420ms cubic-bezier(0.23, 1, 0.32, 1); }
+  a:hover > .pane .sway { animation: sway 700ms cubic-bezier(0.77, 0, 0.175, 1) calc(var(--i) * 40ms); }
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes hop { 40% { translate: 0 -9px; } }
+@keyframes sway { 35% { transform: rotate(5deg); } 70% { transform: rotate(-3deg); } }

@@ -1,0 +1,76 @@
+---
+title: Tegola
+lede: Una notte tranquilla a riparare tetti e colpire robot. Un piccolo gioco isometrico senza vita, senza timer e senza game over.
+note: Devlog, fatto con Godot 4.7, versione 1.1
+desc: Tegola, un gioco isometrico in Godot su tetti da riparare e robot da colpire. Devlog di Elisa Genesio.
+links: Gioca su itch.io > https://egenesio.itch.io/tegola | Codice > https://github.com/egenesi0/tegola
+---
+<figure>
+  <img src="/assets/projects/tegola/bonk.webp" alt="Tegola at night: terracotta roofs lit by lanterns, a robot popping under the wrench, holes to fix and a counter with scraps, roofs and robots" width="1600" height="900">
+  <figcaption>Un Pryer, un colpo di troppo.</figcaption>
+</figure>
+<section>
+  <h2>Il gioco</h2>
+  <ul>
+    <li><strong>Colpisci.</strong> Tocca un robot con la chiave inglese. Agli Scuttler basta un colpo, ai Pryer due, ai Bruiser quattro.</li>
+    <li><strong>Raccogli.</strong> Robot e casse esplodono in rottami viola. Passaci sopra con la chiave per raccoglierli.</li>
+    <li><strong>Ripara.</strong> I tetti rotti lampeggiano di giallo. Tieni premuto per circa un secondo e tre rottami li sistemano.</li>
+    <li><strong>Dormi.</strong> Quando tutti i tetti sono interi i robot volano a casa e ricevi una cartolina del villaggio. I villaggi sono cinque, vestiti secondo la stagione.</li>
+  </ul>
+</section>
+<figure>
+  <img src="/assets/projects/tegola/postcard.webp" alt="The end of a night in Tegola: a taped postcard of the village with a sleeping moon, next to the count of roofs fixed, robots bonked and scraps swept up" width="1600" height="900" loading="lazy">
+  <figcaption>Come finisce una notte dalla 1.1 in poi.</figcaption>
+</figure>
+<section>
+  <h2>Lo stile</h2>
+  <p>La prima idea era in prima persona, stile cartone animato. Poi la telecamera è salita ed è diventato pixel art isometrica, un cottage autunnale visto dall'alto.</p>
+  <p>La notte viene da un'altra idea nei miei appunti, che si chiamava RoofBot. Lì era sempre buio, con colori pastello, una piccola chiave inglese come cursore e rottami che brillano di viola. Ho spostato tutto in Tegola e ho tenuto il nome.</p>
+  <p>L'inchiostro è arrivato per ultimo: contorni tremolanti, ombre a tratteggio, menu di carta e una lanterna su ogni tetto. È la versione che ho tenuto.</p>
+</section>
+<section>
+  <h2>Scelte e compromessi</h2>
+  <article class="choice">
+    <h3>Niente vita, niente timer, niente game over</h3>
+    <dl>
+      <div>
+        <dt>Contesto</dt>
+        <dd>La prima riga del progetto dice che è un gioco tranquillo, da giocare per rilassarsi.</dd>
+      </div>
+      <div>
+        <dt>Scelta</dt>
+        <dd>Non puoi perdere niente. L'unica pressione è raccogliere abbastanza rottami mentre i robot aprono nuovi buchi.</dd>
+      </div>
+      <div>
+        <dt>Compromesso</dt>
+        <dd>Una volta sistemati i villaggi non c'è molto che ti riporti a giocare. Ogni notte di fila inizia con un tetto rotto in più, fino a nove, e la curva di difficoltà è tutta qui. Uno script gioca notti intere per trovare i bug, ma non sa dirmi se il gioco rilassa. Per quello devo ancora guardare delle persone giocare.</dd>
+      </div>
+    </dl>
+  </article>
+  <article class="choice">
+    <h3>Codice aperto, prezzo libero</h3>
+    <dl>
+      <div>
+        <dt>Contesto</dt>
+        <dd>Volevo che chiunque potesse leggere il codice, e volevo un modo per essere pagata per il gioco.</dd>
+      </div>
+      <div>
+        <dt>Scelta</dt>
+        <dd>Il codice è MIT. Il nome, l'icona e le immagini sono riservati. Le build su itch.io sono a prezzo libero.</dd>
+      </div>
+      <div>
+        <dt>Compromesso</dt>
+        <dd>Chiunque può compilare il gioco gratis. Non può venderlo come Tegola.</dd>
+      </div>
+    </dl>
+  </article>
+</section>
+<section>
+  <h2>Prossimi passi</h2>
+  <p>La versione 1.1 è uscita il 23 dicembre 2026, con il supporto al controller, il finale di ogni notte e una ninna nanna. Gira su Windows, Linux e macOS.</p>
+  <p>Ora voglio farlo provare a giocatori veri, per regolarlo guardando quello che fanno. Non ho una data per la prossima build.</p>
+</section>
+<section>
+  <h2>Come ho usato l'AI</h2>
+  <p>Tegola è fatto con l'assistenza dell'AI, e la pagina su itch.io lo dichiara per codice, grafica e suoni. Ho lavorato con Claude Code. L'idea, il progetto e la lista di cose che il gioco non deve mai avere sono miei.</p>
+</section>

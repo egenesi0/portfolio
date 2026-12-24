@@ -1,0 +1,8 @@
+---
+import Read from '../../../components/Read.astro';
+import { bothLanguages, langOf } from '../../../data/langs';
+import { text } from '../../../data/text';
+export const getStaticPaths = bothLanguages;
+const lang = langOf(Astro.params.lang);
+---
+<Read lang={lang} path="/uses/" text={text(lang, 'uses')} pane="uses" />

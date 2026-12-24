@@ -1,0 +1,221 @@
+---
+title: WAYL
+lede: Un diario musicale self-hosted. Tieni traccia di cosa ascolti, conserva la cronologia sul tuo server e condividi playlist con gli amici che hanno il loro.
+note: Caso studio, dal 2025 al 2026
+desc: Un diario musicale self-hosted. Tieni traccia di cosa ascolti, conserva la cronologia sul tuo server e condividi playlist con gli amici.
+links: Apri il sito > https://getwayl.com | Codice > https://github.com/egenesi0/wayl
+---
+<dl class="facts">
+  <div>
+    <dt>Ruolo</dt>
+    <dd>da sola, design e full-stack</dd>
+  </div>
+  <div>
+    <dt>Stack</dt>
+    <dd>Python, Flask, SQLite, vanilla JS, Docker</dd>
+  </div>
+  <div>
+    <dt>Stato</dt>
+    <dd>v1 pubblica da novembre 2026, ancora in sviluppo</dd>
+  </div>
+  <div>
+    <dt>Tempi</dt>
+    <dd>iniziato a fine 2025, v1 a novembre 2026</dd>
+  </div>
+</dl>
+<figure>
+  <img src="/assets/projects/wayl/profile.webp" alt="WAYL profile page with total listens, minutes, saved songs and playlists, plus top songs and top artists for the last 30 days" width="1280" height="800" loading="lazy">
+  <figcaption>Profilo e statistiche di ascolto. Dati demo.</figcaption>
+</figure>
+<section>
+  <h2>In breve</h2>
+  <ul>
+    <li><strong>Cos'è.</strong> Un diario musicale personale che gira sul tuo server. Cerchi qualsiasi canzone, registri cosa ascolti, crei playlist e vedi le tue statistiche.</li>
+    <li><strong>Cosa ho fatto.</strong> È un progetto che porto avanti da sola. C'è un'API in Flask, un front end in JavaScript puro senza build, un worker che sincronizza Plex e Navidrome, il setup Docker e 115 test in CI.</li>
+    <li><strong>La parte che mi piace di più.</strong> Le istanze si condividono le playlist con link in sola lettura. Non ci sono account tra server né un server centrale.</li>
+  </ul>
+</section>
+<section>
+  <h2>Perché l'ho costruito</h2>
+  <p>Volevo tagliare le spese e scegliere meglio dove vanno i miei soldi. Pagare ogni mese per noleggiare musica che non avrei mai posseduto, cedendo in più i miei dati di ascolto, non aveva più senso.</p>
+  <p>Preferisco <strong>possedere la mia musica e sostenere gli artisti</strong> direttamente. Ma avere i file significa perdere quello che le app di streaming fanno bene, come cronologia, statistiche, playlist e la musica scoperta attraverso gli amici. WAYL è il mio modo di tenermi tutto questo senza regalare i miei dati.</p>
+</section>
+<section>
+  <h2>Cosa fa</h2>
+  <div class="halves">
+    <div>
+      <h3>Registra e cerca</h3>
+      <p>Cerchi qualsiasi canzone tramite MusicBrainz e ListenBrainz, registri cosa ascolti, salvi i preferiti, vedi brani e artisti più ascoltati. Nessuna chiave API, nessuna libreria da mantenere.</p>
+    </div>
+    <div>
+      <h3>Il tuo server musicale</h3>
+      <p>Collega Plex o Navidrome. WAYL registra gli ascolti, importa le playlist e segna le canzoni che hai già.</p>
+    </div>
+    <div>
+      <h3>Ascolta dal browser</h3>
+      <p>Riproduci i tuoi file passando da WAYL. L'indirizzo e le credenziali del tuo server non arrivano mai al browser.</p>
+    </div>
+    <div>
+      <h3>Condividi con gli amici</h3>
+      <p>Manda il link di una playlist o del tuo profilo. Gli amici con il loro WAYL si iscrivono e vedono quali canzoni hanno già.</p>
+    </div>
+  </div>
+  <figure>
+    <img src="/assets/projects/wayl/playlist.webp" alt="A WAYL playlist called Late night with six songs, its share link switched on and buttons to copy or reset the link" width="1280" height="800" loading="lazy">
+    <figcaption>Una playlist con il link di condivisione attivo. Dati demo.</figcaption>
+  </figure>
+</section>
+<section>
+  <h2>Come è fatto</h2>
+  <p>Due container dalla stessa immagine Docker: l'app web e un worker che tiene sincronizzati i server musicali. Tutti i dati stanno in un unico file SQLite, in un unico volume.</p>
+  <div class="wiring">
+    <ul class="in">
+      <li><strong>Browser</strong> l'app single-page, JS puro</li>
+      <li><strong>Il WAYL di un amico</strong> legge i tuoi link condivisi</li>
+      <li><strong>Scrobbler</strong> invia gli ascolti tramite l'API compatibile con ListenBrainz</li>
+    </ul>
+    <ul class="core">
+      <li><strong>WAYL</strong> API REST, endpoint di condivisione, proxy audio, worker di sincronizzazione</li>
+    </ul>
+    <ul class="out">
+      <li><strong>SQLite</strong> un solo file, migrazioni Alembic</li>
+      <li><strong>MusicBrainz e ListenBrainz</strong> metadati delle canzoni, gratis e senza chiave</li>
+      <li><strong>Plex o Navidrome</strong> la tua libreria, ascolti e playlist</li>
+    </ul>
+  </div>
+</section>
+<section>
+  <h2>Scelte chiave</h2>
+  <article class="choice">
+    <h3>Prima un diario personale, poi il social</h3>
+    <dl>
+      <div>
+        <dt>Contesto</dt>
+        <dd>Le prime versioni avevano follow e feed. Ma un'istanza self-hosted di solito ha un solo utente, quindi un grafo sociale al suo interno ha poco senso.</dd>
+      </div>
+      <div>
+        <dt>Opzioni</dt>
+        <dd>Tenere il social al centro, toglierlo, renderlo opzionale.</dd>
+      </div>
+      <div>
+        <dt>Scelta</dt>
+        <dd>Le funzioni social sono spente di default e si accendono con un'impostazione (<code>WAYL_SOCIAL=1</code>). Il codice principale non dipende mai da loro.</dd>
+      </div>
+      <div>
+        <dt>Compromesso</dt>
+        <dd>Due configurazioni da testare. I test coprono entrambe: quelli social sono marcati e hanno la loro istanza dell'app.</dd>
+      </div>
+    </dl>
+  </article>
+  <article class="choice">
+    <h3>Condividere senza un server centrale</h3>
+    <dl>
+      <div>
+        <dt>Contesto</dt>
+        <dd>Volevo comunque che gli amici potessero vedere la musica degli altri, senza gestire un server da cui dipendono tutti.</dd>
+      </div>
+      <div>
+        <dt>Opzioni</dt>
+        <dd>Un hub centrale, federazione completa con account tra istanze, link in sola lettura.</dd>
+      </div>
+      <div>
+        <dt>Scelta</dt>
+        <dd>Ogni condivisione è un link con un token impossibile da indovinare. Qualsiasi WAYL può iscriversi e lo ricontrolla ogni 6 ore. Tra istanze passano solo i metadati delle canzoni, mai audio, email o indirizzi dei server. Il formato è versionato e documentato.</dd>
+      </div>
+      <div>
+        <dt>Compromesso</dt>
+        <dd>Niente commenti, like o aggiornamenti in tempo reale, e la tua istanza deve essere raggiungibile, per esempio con un dominio o Tailscale. In cambio non c'è niente da moderare e niente che io debba tenere online per gli altri.</dd>
+      </div>
+    </dl>
+  </article>
+  <article class="choice">
+    <h3>Dati musicali aperti invece di Spotify</h3>
+    <dl>
+      <div>
+        <dt>Contesto</dt>
+        <dd>Un diario musicale ha bisogno dei dati delle canzoni: titoli, artisti, album, copertine, crediti.</dd>
+      </div>
+      <div>
+        <dt>Opzioni</dt>
+        <dd>Spotify, Deezer, iTunes, MusicBrainz e ListenBrainz.</dd>
+      </div>
+      <div>
+        <dt>Scelta</dt>
+        <dd>MusicBrainz e ListenBrainz. Sono gratis, senza chiave API, e i dati principali sono di pubblico dominio, quindi posso salvarli.</dd>
+      </div>
+      <div>
+        <dt>Compromesso</dt>
+        <dd>MusicBrainz accetta una richiesta al secondo, quindi WAYL si autolimita e tiene in cache le ricerche per 10 minuti. Le alternative erano peggio. Spotify ha ristretto la sua API e i termini di Deezer vietano di salvare i loro metadati.</dd>
+      </div>
+    </dl>
+  </article>
+  <article class="choice">
+    <h3>Flask, SQLite e niente build</h3>
+    <dl>
+      <div>
+        <dt>Contesto</dt>
+        <dd>Chi fa self-hosting, me compresa, vuole qualcosa che parta con un comando e sia facile da salvare.</dd>
+      </div>
+      <div>
+        <dt>Opzioni</dt>
+        <dd>Postgres e un framework JS, Flask, SQLite e JavaScript puro.</dd>
+      </div>
+      <div>
+        <dt>Scelta</dt>
+        <dd>Flask, un file SQLite e JavaScript puro. Lanci <code>docker compose up -d</code> e parte. Il backup è un volume.</dd>
+      </div>
+      <div>
+        <dt>Compromesso</dt>
+        <dd>SQLite non ama tante scritture contemporanee. Va bene per un'istanza personale o di famiglia, che è esattamente lo scopo di WAYL.</dd>
+      </div>
+    </dl>
+  </article>
+</section>
+<section>
+  <h2>Sfide</h2>
+  <div class="halves">
+    <div>
+      <h3>Abbinare nomi di brani disordinati</h3>
+      <p>Sui server i file hanno nomi come "Teardrop - 2006 Remaster" o "Artista feat. Qualcuno". Per sapere quali canzoni possiedi, WAYL toglie tag di remaster, artisti ospiti e punteggiatura da entrambi i lati prima di confrontarli, oppure usa l'id MusicBrainz se i file sono taggati. Gli ascolti che non trovano corrispondenza aspettano nelle Impostazioni, e WAYL riprova dopo una settimana.</p>
+    </div>
+    <div>
+      <h3>Evitare che un link incollato diventi un attacco</h3>
+      <p>Iscriversi significa che il tuo server scarica un URL che qualcuno ti ha dato. Su un'istanza pubblica si potrebbe sfruttare per far richiedere a WAYL indirizzi della sua rete interna. Con <code>ALLOW_PRIVATE_SERVER_URLS=0</code>, WAYL risolve prima l'host e rifiuta qualsiasi indirizzo privato, di loopback o riservato.</p>
+    </div>
+    <div>
+      <h3>Tenere segrete le credenziali dei server</h3>
+      <p>WAYL salva le credenziali di Plex e Navidrome per sincronizzare in background. Sono cifrate, l'API non le restituisce mai e l'audio passa da WAYL, così il browser non le vede. A Navidrome arriva solo un hash con salt della password.</p>
+    </div>
+  </div>
+</section>
+<section>
+  <h2>Test</h2>
+  <ul class="stats">
+    <li><strong>115</strong><span>test</span></li>
+    <li><strong>2</strong><span>versioni di Python in CI</span></li>
+    <li><strong>0</strong><span>chiamate di rete nei test</span></li>
+  </ul>
+  <p>I test girano con pytest a ogni push e pull request, e non toccano mai la rete. Risposte preimpostate sostituiscono il catalogo musicale, e server finti di Plex, plex.tv e Navidrome prendono il posto di quelli veri.</p>
+  <p>Coprono accesso e reset della password, l'API, la sincronizzazione dei server ed entrambi i lati della condivisione. È una prima versione pubblica, quindi il vero test ora è vederlo girare sull'hardware di altre persone.</p>
+</section>
+<section>
+  <h2>Prossimi passi</h2>
+  <ul>
+    <li><strong>Un'app mobile</strong>, per ascoltare la tua musica anche fuori casa.</li>
+    <li><strong>Una v1 più solida</strong>, man mano che altri la installano su configurazioni che io non ho.</li>
+    <li><strong>Un protocollo di condivisione stabile</strong>, così anche altri strumenti possono leggere i link di WAYL.</li>
+  </ul>
+</section>
+<section>
+  <h2>Come ho usato l'AI</h2>
+  <p>Ho usato Claude Code come assistente a novembre 2026, su link di condivisione, iscrizione alle playlist, configurazione della CI e restyling. A cosa serve WAYL, e le scelte in questa pagina, sono mie.</p>
+</section>
+<section>
+  <h2>Prova WAYL</h2>
+  <p>È gratis e open source, con licenza GPL-3.0. Se hai già Plex o Navidrome, si configura in pochi minuti.</p>
+  <div>
+    <a href="https://getwayl.com">getwayl.com</a>
+    <a href="https://github.com/egenesi0/wayl"><span>Codice su GitHub</span></a>
+    <a href="/#contact">Scrivimi</a>
+  </div>
+</section>

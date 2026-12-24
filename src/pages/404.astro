@@ -1,0 +1,22 @@
+---
+// GitHub Pages shows this for any address that does not exist, so it speaks both languages.
+import '../styles/read.css';
+import '../styles/lost.css';
+import { strings } from '../data/strings';
+import Page from '../components/Page.astro';
+import Pane from '../components/Pane.astro';
+const { en, it } = strings;
+---
+<Page lang="en" path="/404" title={en.nobody} description={en.nobodyText} twin={false} hidden>
+  <main id="content" class="lost">
+    <div class="front"><div class="wrap">
+      <div>
+        <h1>{en.nobody}</h1>
+        <p class="lede">{en.nobodyText}</p>
+        <p class="lede" lang="it">{it.nobody}. {it.nobodyText}</p>
+        <div class="acts"><a class="btn" href="/projects/">{en.projects}</a><a class="btn quiet" href="/it/projects/" lang="it" hreflang="it">{it.projects}</a></div>
+      </div>
+      <Pane of="shut" />
+    </div></div>
+  </main>
+</Page>

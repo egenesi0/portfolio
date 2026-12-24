@@ -1,0 +1,280 @@
+{
+  "privacy": {
+    "it": {
+      "description": "Informativa sulla privacy di WAYL, il registro musicale sociale che si installa su un proprio server.",
+      "updated": "Ultimo aggiornamento: 28 novembre 2026",
+      "intro": [
+        "WAYL è un software libero che ogni persona installa su un proprio server. Questa informativa descrive i dati che il software gestisce e il ruolo di chi lo installa."
+      ],
+      "sections": [
+        {
+          "title": "Ruoli",
+          "blocks": [
+            "Chi installa WAYL è il gestore dell'istanza: decide chi si registra, quali servizi collegare e per quanto tempo conservare i dati. Per i dati degli utenti di quell'istanza, il gestore è il titolare del trattamento.",
+            "Se usi un'istanza gestita da qualcun altro, si applica l'informativa di quel gestore. Questo sito, apps.egenesio.com, non riceve né conserva i dati di alcuna istanza di WAYL."
+          ]
+        },
+        {
+          "title": "Dati conservati da un'istanza",
+          "blocks": [
+            [
+              "**Account**: indirizzo email e password. La password è conservata solo come hash, non in chiaro.",
+              "**Cookie di sessione**: serve a restare collegati. È impostato come HttpOnly e SameSite=Lax.",
+              "**Ascolti e musica**: brani cercati e salvati, playlist, ascolti registrati e statistiche.",
+              "**Impostazioni**: per esempio tema e preferenze.",
+              "**Servizi musicali collegati**: se colleghi Plex o Navidrome, le credenziali sono conservate cifrate. Se attivi lo scrobbling su ListenBrainz, è conservato un token.",
+              "**Funzioni sociali** (solo se attivate dal gestore): seguire altri utenti e vedere il loro feed."
+            ],
+            "L'email è usata per le comunicazioni di account, come il reset della password, tramite il server di posta configurato dal gestore."
+          ]
+        },
+        {
+          "title": "Servizi esterni",
+          "blocks": [
+            "Per cercare i brani, WAYL interroga MusicBrainz e ListenBrainz, che sono servizi pubblici. Se colleghi un server musicale, WAYL interroga quel server (Plex, Navidrome o un server compatibile con Subsonic) con l'indirizzo che hai indicato.",
+            "I caratteri (Syne e DM Mono) sono ospitati sull'istanza. Il software non carica risorse da Google Fonts o da altri servizi di terze parti per il suo funzionamento.",
+            "Accedendo con Plex, si applica l'informativa di Plex."
+          ]
+        },
+        {
+          "title": "Cookie e tracciamento",
+          "blocks": [
+            "WAYL usa solo il cookie di sessione necessario per il login. Il software non include strumenti di analisi, pubblicità o tracciamento."
+          ]
+        },
+        {
+          "title": "Conservazione",
+          "blocks": [
+            "I dati restano nel database dell'istanza finché il gestore non li elimina. Il database è un file nel volume dei dati del server: chi lo gestisce decide i backup e la loro durata."
+          ]
+        },
+        {
+          "title": "Sicurezza",
+          "blocks": [
+            "La chiave segreta dell'istanza serve anche a cifrare le credenziali dei server musicali. Il gestore deve proteggerla e fare il backup del volume dei dati. Si consiglia HTTPS."
+          ]
+        },
+        {
+          "title": "I tuoi diritti",
+          "blocks": [
+            "Per accedere, correggere o cancellare i tuoi dati, rivolgiti al gestore dell'istanza che usi. Se il gestore è un'altra persona, è lei a dover rispondere. Per domande sul software o su questo sito, scrivi a egenesio@proton.me."
+          ]
+        },
+        {
+          "title": "Modifiche",
+          "blocks": [
+            "Se l'informativa cambia, la nuova versione sarà pubblicata su questa pagina con una nuova data."
+          ]
+        },
+        {
+          "title": "Contatti",
+          "blocks": [
+            "Domande su questa informativa? Scrivi a egenesio@proton.me."
+          ]
+        }
+      ]
+    },
+    "en": {
+      "description": "Privacy policy for WAYL, the social music log you install on your own server.",
+      "updated": "Last updated: 28 November 2026",
+      "intro": [
+        "WAYL is free software that each person installs on their own server. This policy describes the data the software handles and the role of whoever runs it."
+      ],
+      "sections": [
+        {
+          "title": "Roles",
+          "blocks": [
+            "Whoever installs WAYL is the operator of that instance. They decide who can sign up, which services to connect and how long to keep data. For the data of that instance's users, the operator is the data controller.",
+            "If you use an instance run by someone else, that operator's privacy policy applies. This site, apps.egenesio.com, does not receive or store data from any WAYL instance."
+          ]
+        },
+        {
+          "title": "Data an instance keeps",
+          "blocks": [
+            [
+              "**Account**: email address and password. The password is stored only as a hash, never in plain text.",
+              "**Session cookie**: keeps you signed in. It is set as HttpOnly and SameSite=Lax.",
+              "**Listening and music**: songs you search for and save, playlists, recorded plays and statistics.",
+              "**Settings**: for example theme and preferences.",
+              "**Connected music services**: if you connect Plex or Navidrome, the credentials are stored encrypted. If you turn on ListenBrainz scrobbling, a token is stored.",
+              "**Social features** (only if the operator enables them): following other users and seeing their feed."
+            ],
+            "The email address is used for account messages, such as password resets, through the mail server the operator configures."
+          ]
+        },
+        {
+          "title": "External services",
+          "blocks": [
+            "To look up songs, WAYL queries MusicBrainz and ListenBrainz, which are public services. If you connect a music server, WAYL queries that server (Plex, Navidrome or a Subsonic-compatible server) at the address you entered.",
+            "The fonts (Syne and DM Mono) are served by the instance itself. The software does not load resources from Google Fonts or other third-party services to work.",
+            "If you sign in with Plex, Plex's privacy policy applies."
+          ]
+        },
+        {
+          "title": "Cookies and tracking",
+          "blocks": [
+            "WAYL uses only the session cookie needed to sign in. The software includes no analytics, advertising or tracking tools."
+          ]
+        },
+        {
+          "title": "Retention",
+          "blocks": [
+            "Data stays in the instance's database until the operator deletes it. The database is a file in the server's data volume, so the operator decides backups and how long they are kept."
+          ]
+        },
+        {
+          "title": "Security",
+          "blocks": [
+            "The instance's secret key also encrypts the music-server credentials. The operator must protect it and back up the data volume. HTTPS is recommended."
+          ]
+        },
+        {
+          "title": "Your rights",
+          "blocks": [
+            "To access, correct or delete your data, contact the operator of the instance you use. If that operator is someone else, they are the one to answer. For questions about the software or this site, write to egenesio@proton.me."
+          ]
+        },
+        {
+          "title": "Changes",
+          "blocks": [
+            "If this policy changes, the new version will be published on this page with a new date."
+          ]
+        },
+        {
+          "title": "Contact",
+          "blocks": [
+            "Questions about this policy? Write to egenesio@proton.me."
+          ]
+        }
+      ]
+    }
+  },
+  "terms": {
+    "it": {
+      "description": "Condizioni d'uso del software WAYL.",
+      "updated": "Ultimo aggiornamento: 28 novembre 2026",
+      "intro": [
+        "Queste condizioni riguardano il sito di WAYL su apps.egenesio.com. Il software WAYL è distribuito con la sua licenza."
+      ],
+      "sections": [
+        {
+          "title": "Licenza del software",
+          "blocks": [
+            "Il codice di WAYL è rilasciato con la GNU General Public License v3.0. La licenza prevale su queste condizioni per il software. Il nome e i loghi WAYL non sono coperti dalla GPL: non usarli per fork o altri progetti senza permesso."
+          ]
+        },
+        {
+          "title": "Installazione e gestione",
+          "blocks": [
+            "Chi installa WAYL è responsabile della propria istanza: sicurezza, aggiornamenti, backup e rispetto delle leggi applicabili ai dati dei propri utenti."
+          ]
+        },
+        {
+          "title": "Musica e diritti",
+          "blocks": [
+            "WAYL non fornisce musica. Sei responsabile dei diritti sui brani che riproduci, salvi o condividi tramite i server che colleghi."
+          ]
+        },
+        {
+          "title": "Servizi di terzi",
+          "blocks": [
+            "WAYL usa servizi di terzi come MusicBrainz, ListenBrainz, Plex e Navidrome. Si applicano le loro condizioni e informative."
+          ]
+        },
+        {
+          "title": "Garanzie e responsabilità",
+          "blocks": [
+            "Il software è fornito così com'è, senza garanzie, come previsto dalla GPL v3. Nei limiti consentiti dalla legge non rispondo dei danni derivanti dal suo uso."
+          ]
+        },
+        {
+          "title": "Sito web",
+          "blocks": [
+            "Le pagine di apps.egenesio.com sono informative e non richiedono registrazione. Non garantisco la disponibilità di istanze pubbliche di WAYL."
+          ]
+        },
+        {
+          "title": "Modifiche",
+          "blocks": [
+            "Queste condizioni possono cambiare. La data in alto indica l'ultima versione."
+          ]
+        },
+        {
+          "title": "Legge applicabile",
+          "blocks": [
+            "Queste condizioni sono regolate dalla legge italiana, salvo i diritti che la legge del tuo paese ti riconosce come consumatore."
+          ]
+        },
+        {
+          "title": "Contatti",
+          "blocks": [
+            "Domande? Scrivi a egenesio@proton.me."
+          ]
+        }
+      ]
+    },
+    "en": {
+      "description": "Terms of use for the WAYL software.",
+      "updated": "Last updated: 28 November 2026",
+      "intro": [
+        "These terms cover the WAYL page on apps.egenesio.com. The WAYL software is distributed under its own licence."
+      ],
+      "sections": [
+        {
+          "title": "Software licence",
+          "blocks": [
+            "The WAYL code is released under the GNU General Public License v3.0. That licence takes precedence over these terms for the software. The WAYL name and logos are not covered by the GPL: do not use them for forks or other projects without permission."
+          ]
+        },
+        {
+          "title": "Installing and running it",
+          "blocks": [
+            "Whoever installs WAYL is responsible for their own instance: security, updates, backups and compliance with the laws that apply to their users' data."
+          ]
+        },
+        {
+          "title": "Music and rights",
+          "blocks": [
+            "WAYL does not provide music. You are responsible for the rights to the tracks you play, save or share through the servers you connect."
+          ]
+        },
+        {
+          "title": "Third-party services",
+          "blocks": [
+            "WAYL uses third-party services such as MusicBrainz, ListenBrainz, Plex and Navidrome. Their terms and privacy policies apply."
+          ]
+        },
+        {
+          "title": "Warranty and liability",
+          "blocks": [
+            "The software is provided as is, without warranties, as set out in GPL v3. To the extent the law allows, I am not liable for damage arising from its use."
+          ]
+        },
+        {
+          "title": "Website",
+          "blocks": [
+            "The pages on apps.egenesio.com are informational and need no sign-up. I do not guarantee that any public WAYL instance will be available."
+          ]
+        },
+        {
+          "title": "Changes",
+          "blocks": [
+            "These terms may change. The date at the top shows the latest version."
+          ]
+        },
+        {
+          "title": "Governing law",
+          "blocks": [
+            "These terms are governed by Italian law, without affecting the rights that the law of your country of residence gives you as a consumer."
+          ]
+        },
+        {
+          "title": "Contact",
+          "blocks": [
+            "Questions? Write to egenesio@proton.me."
+          ]
+        }
+      ]
+    }
+  }
+}

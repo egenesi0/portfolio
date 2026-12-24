@@ -1,0 +1,11 @@
+/* Closed shutters, and somebody behind them after all. */
+[data-kind='quiet']:has(.lost) body { background: var(--wall); }
+.lost .front { border: 0; }
+.lost .front .wrap { min-height: calc(100svh - 64px); }
+.lost .front .pane { width: 100%; max-width: 460px; }
+.pane .behind { fill: #17112a; stroke: none; }
+.lost .left { transform: scaleX(0.84); transform-origin: 18px 60px; animation: open 1.1s cubic-bezier(0.77, 0, 0.175, 1) 900ms backwards; }
+.lost .watch { animation: blink 5.5s linear 2.4s infinite; transform-origin: 80px 62px; }
+@keyframes open { from { transform: none; } }
+@keyframes blink { 0%, 5% { transform: scaleY(1); } 2.5% { transform: scaleY(0.08); } }
+@media (prefers-reduced-motion: reduce) { .lost .left, .lost .watch { animation: none; } }

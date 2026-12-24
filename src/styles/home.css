@@ -1,0 +1,256 @@
+/* The home page is the plan of the house. The drawing reads its measures from these boxes. */
+.casa { position: absolute; inset: 0; overflow: clip; z-index: 0; pointer-events: none; }
+.casa canvas { position: absolute; top: 0; left: 0; display: block; opacity: 0; }
+[data-casa='on'] .casa canvas { opacity: 1; }
+.house { position: relative; z-index: 1; display: block; }
+
+.top { --tiles: clamp(180px, 31svh, 300px); position: relative; isolation: isolate; height: clamp(560px, calc(100svh - 184px), 880px); display: flex; flex-direction: column; }
+.say { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; padding-top: clamp(20px, 4svh, 48px); }
+.statement { font-size: clamp(24px, 2.6vw, 38px); line-height: 1.18; font-weight: 500; max-width: 19ch; text-wrap: balance; }
+.say .acts { margin: 0; }
+.sign { font-size: min(calc((100vw - var(--gutter) * 2) / 8.96), 142px); line-height: 1; white-space: nowrap; margin-top: auto; padding-bottom: clamp(28px, 4.4vw, 60px); letter-spacing: 0; }
+.tiles { position: relative; height: var(--tiles); flex: none; touch-action: manipulation; background: var(--roof); }
+
+.floor { position: relative; background: var(--wall); }
+.floor + .floor { border-top: 2px solid var(--ink); }
+.win { position: relative; }
+
+/* --- the flat house --- */
+/* Until the house is drawn, and where it cannot be, the same house is flat: a sky, a roof, and a frame around a small picture. */
+.top::before { content: ''; position: absolute; inset: 0 0 var(--tiles); z-index: -1; background: var(--sky); }
+html:not([data-casa='on']) .win { background: #3c3358; }
+.win::before { content: ''; position: absolute; inset: 0; pointer-events: none; box-shadow: 0 0 0 2px var(--ink), 0 0 0 12px var(--stone), 0 0 0 14px var(--ink); }
+.tiles::before { content: ''; position: absolute; inset: 0; border-block: 2px solid var(--ink); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='68' fill='none' stroke='%231d1633' stroke-width='2'%3E%3Cpath d='M0 0v8a24 24 0 0 0 48 0V0M-24 34v8a24 24 0 0 0 48 0v-8a0 0 0 0 1 0 0v8a24 24 0 0 0 48 0v-8'/%3E%3C/svg%3E") 50% 0; }
+/* the same measures as in src/casa/toys/sudoku.ts, so that nothing moves when one takes the place of the other */
+.nine { --bar: 13px; position: absolute; inset: 0; container-type: size; display: grid; grid-template: repeat(3, 1fr) / repeat(3, 1fr); gap: var(--bar); padding: var(--bar); background: #fffaf0; }
+.nine b { display: grid; place-items: center; border: 1px solid var(--ink); background: #cfeee0; color: #1d1633; font: 900 calc((min(100cqw, 100cqh) - var(--bar) * 2) / 3 * 0.92)/1 Mattone, sans-serif; }
+[data-theme='dark'] .nine { background: #dfe2f2; }
+[data-theme='dark'] .nine b { background: #ffe3a6; }
+/* No games without the drawing, so nothing on the page talks about them. */
+[data-casa='off'] :is(.tip:not(:has([data-say='hints'])), .cover, .blocks, .keys-only, [data-paint], .cat) { display: none; }
+/* When the drawing is ready the walls go at once, and only what lies on top of them fades. Two fades over each other would turn to mud. */
+[data-casa='on'] :is(.floor, .road) { background: none; }
+[data-casa='on'] .floor + .floor { border-color: transparent; }
+.top::before, .tiles, .win::before { transition: opacity 240ms ease; }
+.nine { transition: opacity 240ms ease, visibility 0s 240ms; }
+[data-casa='on'] :is(.top, .win)::before { opacity: 0; }
+[data-casa='on'] .tiles { opacity: 0; } /* still there for the clicks */
+[data-casa='on'] .nine { opacity: 0; visibility: hidden; }
+[data-theme='dark'] .sign { color: var(--plate); } /* lit, as in the drawing */
+[data-casa='on'] .sign { color: transparent; transition: color 160ms ease 80ms; } /* the letters leave last, or the name would blink */
+
+/* What is written next to each window */
+.plate :is(h1, h2) { width: fit-content; } /* a name that travels to the next page is as wide as its letters */
+.plate h2 { font-size: clamp(42px, 5.2vw, 74px); }
+.plate h2 a { text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 5px no-repeat; transition: background-size 260ms var(--out); }
+.line { font-size: clamp(20px, 1.65vw, 24px); line-height: 1.36; margin-top: 16px; max-width: 25ch; text-wrap: pretty; }
+.runs { margin-top: 12px; }
+.acts { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; margin-top: 28px; }
+.say .acts { gap: 12px; }
+.tip { position: relative; display: grid; margin-top: 28px; padding-left: 48px; max-width: 34ch; min-height: 3em; }
+.tip span, .tip::after { grid-area: 1 / 1; }
+.tip::after { content: attr(data-room); visibility: hidden; }
+/* a drawn arrow that points at the window the line is about */
+.tip::before { content: ''; position: absolute; left: 0; top: 2px; width: 34px; height: 24px; background: currentColor; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M32 5C25 16 14 19 3 14M10 8 3 14l7 7'/%3E%3C/svg%3E") center / contain no-repeat; }
+.tip.right::before { transform: scaleX(-1); }
+.tip.up::before { transform: rotate(68deg); }
+.tip.down::before { transform: rotate(-62deg); }
+@media (hover: hover) and (pointer: fine) {
+  .plate h2 a:hover { background-size: 100% 5px; }
+}
+
+/* A window you can press. Its label is a small enamel plate on the sill. */
+.cover { position: absolute; inset: 0; display: grid; place-items: end center; width: 100%; padding: 0 0 16px; border: 0; background: none; cursor: pointer; }
+/* The same plate by day and by night: at night the room behind it is as yellow as a night button. */
+.cover span { padding: 10px 16px; border-radius: 4px; background: #1d1633; color: #ffe2a1; font-weight: 500; line-height: 1.2; transition: transform 160ms var(--out); }
+.cover:active span { transform: scale(0.96); }
+.cover:focus-visible { outline-offset: -8px; }
+
+.attic .wrap { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 48px; padding-block: 100px 72px; }
+.attic .line { max-width: 34ch; }
+.eyes { display: flex; gap: 80px; padding-right: 24px; justify-content: flex-end; }
+.eyes .win { width: 92px; height: 104px; }
+.attic .side { display: grid; gap: 64px; justify-items: end; }
+.attic .tip { margin: 0; }
+.keys-only { position: absolute; right: 0; bottom: 20px; display: flex; gap: 8px; opacity: 0; pointer-events: none; }
+.keys-only:focus-within { opacity: 1; pointer-events: auto; }
+
+.one .wrap { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1fr); gap: clamp(40px, 9vw, 132px); align-items: center; padding-block: 128px 176px; }
+.w-sudoku { height: 520px; }
+.blocks { position: absolute; top: calc(100% + 36px); left: 0; right: 0; display: flex; justify-content: center; gap: 24px; }
+.blocks button { width: 64px; height: 64px; padding: 0; border: 2px solid var(--ink); background: #ffd046; color: #1d1633; font: 900 41px/1 Mattone, sans-serif; cursor: pointer; }
+[data-casa='on'] .blocks button { background: none; border-color: transparent; color: transparent; }
+
+.two .wrap { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(40px, 9vw, 132px); align-items: start; padding-block: 132px 120px; }
+.unit { display: grid; gap: 60px; }
+/* Two windows on one floor stand on the same line, and so do their names. */
+@media (min-width: 700px) {
+  .two .wrap { row-gap: 60px; }
+  .two .unit { grid-row: span 2; grid-template-rows: subgrid; }
+  .two .win { align-self: end; }
+}
+.w-palette { height: 420px; }
+.w-color { width: min(100%, 440px); aspect-ratio: 1; }
+.panes { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(var(--n, 2), 1fr); }
+.panes button { padding: 0; border: 0; background: none; cursor: pointer; }
+.panes button:focus-visible { outline-offset: -9px; outline-width: 4px; }
+/* As wide as its longer label, so the row under it does not break somewhere else when the label changes. */
+button[data-paint] { display: inline-grid; align-content: center; justify-items: center; }
+button[data-paint]::after { content: attr(data-room); visibility: hidden; height: 0; }
+.chips { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin-top: 24px; max-width: 520px; }
+.chips button { display: grid; gap: 8px; justify-items: start; width: 100%; padding: 0 0 4px; border: 0; background: none; font-size: 15px; font-variant-numeric: tabular-nums; cursor: copy; }
+.chips button::before { content: ''; width: 100%; height: 52px; background: var(--c); border-block: 2px solid var(--ink); border-right: 2px solid var(--ink); transition: transform 160ms var(--out); transform-origin: 50% 100%; }
+.chips li:first-child button::before { border-left: 2px solid var(--ink); }
+.chips button:active::before { transform: scaleY(0.86); }
+@media (hover: hover) and (pointer: fine) { .chips button:hover::before { transform: scaleY(1.12); } }
+
+.flip .win { order: 2; }
+.w-wayl { height: 432px; margin-right: 100px; }
+
+.w-hints { height: 500px; }
+.tty { position: absolute; inset: 60px 56px 112px; overflow: auto; overscroll-behavior: contain; scrollbar-width: none; color: #a8f0b8; background: #12241c; }
+.tty pre { margin: 0; padding: 12px 16px; font: 400 14px/1.55 ui-monospace, 'Cascadia Code', 'DejaVu Sans Mono', Menlo, Consolas, monospace; white-space: pre; }
+.tty:focus-visible { outline-color: #a8f0b8; }
+.cmds { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.cmds button { min-height: 44px; padding: 0 16px; border: 0; border-radius: 4px; background: #12241c; color: #a8f0b8; font: 500 15px/1 ui-monospace, 'Cascadia Code', 'DejaVu Sans Mono', Menlo, Consolas, monospace; cursor: pointer; transition: transform 160ms var(--out); }
+.cmds button:active { transform: scale(0.97); }
+
+.wash .wrap { padding-block: 116px 84px; }
+.wash .plate { display: grid; grid-template-columns: auto 1fr auto; align-items: end; gap: 28px 56px; }
+.wash .line { margin: 0; max-width: 30ch; }
+.wash .acts { margin: 0; }
+.week { position: relative; height: 400px; margin-top: 112px; }
+.days { position: absolute; inset: auto 0 calc(100% + 16px); display: flex; font-weight: 500; }
+.days li { flex: 1; text-align: center; }
+[data-cloth] { position: absolute; left: 0; top: 0; padding: 12px 8px; border: 0; background: none; color: var(--text); font-size: 19px; font-weight: 500; line-height: 1.2; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+/* Cream at night, but ink on the cloths that stay light. */
+[data-cloth]:nth-of-type(3n + 2) { color: var(--ink); }
+[data-cloth][data-held] { cursor: grabbing; }
+html:not([data-casa='on']) .week { display: grid; grid-template-columns: repeat(7, 1fr); align-items: start; border-top: 2px solid var(--ink); }
+html:not([data-casa='on']) [data-cloth] { position: static; margin-inline: 8px; border: 2px solid var(--ink); background: #9db8f2; color: #1d1633; height: 192px; }
+html:not([data-casa='on']) [data-cloth]:nth-of-type(2) { background: #fffaf0; height: 332px; }
+html:not([data-casa='on']) [data-cloth]:nth-of-type(3) { grid-column: 4; background: #f08a3c; height: 120px; }
+html:not([data-casa='on']) [data-cloth]:nth-of-type(4) { grid-column: 5; background: #8fd19e; height: 160px; }
+html:not([data-casa='on']) [data-cloth]:nth-of-type(5) { grid-column: 7; background: #ffd046; height: 232px; }
+.wash .tip { margin-top: 32px; min-height: 1.5em; max-width: none; }
+
+.pair .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(40px, 8vw, 112px); align-items: end; padding-block: 120px 112px; }
+.pair .plate h2 { font-size: clamp(38px, 4vw, 56px); }
+.a { gap: 64px; }
+.w-poesie { width: min(100%, 360px); height: 312px; }
+.b { grid-template-columns: 236px minmax(0, 1fr); gap: 128px; align-items: center; }
+.w-flat { height: 448px; }
+.cat { position: absolute; left: -72px; bottom: 88px; width: 92px; height: 100px; padding: 0; border: 0; background: none; cursor: pointer; }
+.b .line + .line { margin-top: 12px; }
+.b .line { font-size: 20px; max-width: 30ch; }
+
+.street { background: var(--stone); }
+.street .wrap { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: clamp(48px, 8vw, 112px); align-items: end; padding-top: 96px; }
+.w-door { height: 452px; }
+.street .plate { margin-bottom: 72px; padding: 36px 40px 40px; background: #fff6e2; }
+[data-theme='dark'] .street .plate { background: #39426c; }
+.street .plate { transition: background-color 240ms ease; }
+html[data-casa='on'] .street .plate { background-color: transparent; }
+.street .line { max-width: 44ch; }
+.bells { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; margin-top: 28px; }
+.bells li:first-child { grid-column: 1 / -1; }
+.bells a { display: grid; grid-template-columns: auto 1fr 22px; align-items: center; gap: 12px; min-height: 52px; border-bottom: 1.5px solid currentColor; text-decoration: none; }
+.bells span { font-weight: 500; }
+.bells small { font-size: 16px; text-align: right; overflow: hidden; text-overflow: ellipsis; }
+.bells a::after { content: ''; width: 24px; height: 24px; border-radius: 50%; border: 2px solid currentColor; background: radial-gradient(currentColor 34%, transparent 36%); transition: transform 160ms var(--out), background-size 160ms var(--out); }
+.bells a:active::after { transform: scale(0.82); }
+@media (hover: hover) and (pointer: fine) { .bells a:hover { background: linear-gradient(currentColor, currentColor) 0 100% / 100% 3px no-repeat; } }
+.road { background: var(--road); height: max(120px, min(176px, 36svh)); }
+@media not (any-pointer: fine) { .road li:has([data-keys]) { display: none; } } /* no keys, no shortcuts */
+.road .wrap { display: flex; flex-wrap: wrap; align-items: center; align-content: flex-end; justify-content: space-between; gap: 0 28px; height: 100%; padding-bottom: 24px; }
+.road ul { display: flex; flex-wrap: wrap; gap: 0 24px; }
+.road a, .road button { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; padding: 0; border: 0; background: none; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
+@media (min-width: 1181px) { .street .wrap { padding-left: 300px; } }
+
+@media (max-width: 1180px) {
+  .w-wayl { margin-inline: 40px 96px; }
+  .w-color { width: min(100%, 372px); }
+  .term .wrap { grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 64px; }
+  .tty { inset: 52px 40px 100px; }
+  .tty pre { font-size: 13px; }
+  .pair .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 56px; }
+  .b { grid-template-columns: 184px minmax(0, 1fr); gap: 108px; }
+  .wash .plate { grid-template-columns: auto 1fr; }
+  .street .wrap { grid-template-columns: 210px minmax(0, 1fr); gap: 56px; }
+}
+
+@media (max-width: 900px) {
+  .top { height: auto; }
+  .nine { --bar: 9px; }
+  .say { display: grid; gap: 24px; padding-top: 20px; }
+  .statement { font-size: 27px; max-width: 16ch; }
+  .sign { font-size: min(calc((100vw - var(--gutter) * 2) / 5.42), 150px); line-height: 0.98; padding-block: 60px 24px; white-space: normal; }
+  .sign span { display: block; }
+  .top { --tiles: 212px; }
+  .floor .wrap, .one .wrap, .two .wrap, .pair .wrap, .street .wrap { grid-template-columns: minmax(0, 1fr); gap: 44px; padding-block: 64px 60px; }
+  .plate h2, .pair .plate h2 { font-size: clamp(42px, 12vw, 64px); }
+  .win { margin-inline: 16px; }
+  .attic .wrap { padding-top: 88px; }
+  .attic .side { justify-items: start; gap: 56px; } /* the sills throw a shadow this long */
+  .eyes { gap: min(48px, (100vw - 264px) / 2); padding-right: 0; justify-content: flex-start; }
+  .eyes .win { width: 68px; height: 80px; margin: 0; }
+  .eyes .win:first-child { margin-left: 16px; }
+  .tip { margin-top: 20px; }
+  .tip::before, .tip.right::before { transform: rotate(68deg); }
+  .one .wrap { gap: 64px; }
+  .w-sudoku { height: auto; aspect-ratio: 1; }
+  .one:has(.blocks) .wrap { gap: 124px; }
+  .blocks button { width: 48px; height: 48px; font-size: 30px; }
+  .unit { gap: 60px; }
+  .two .wrap { gap: 104px; padding-top: 84px; }
+  .w-palette { height: 300px; }
+  .w-color { width: auto; margin-inline: 16px; }
+  .flip .win { order: 0; }
+  .flip .wrap { padding-bottom: 152px; }
+  .w-wayl { height: 292px; margin-inline: 16px; }
+  .w-hints { height: 372px; margin-inline: 0; }
+  .tty { inset: 36px 24px 84px; }
+  .tty pre { padding: 8px; font-size: 11.6px; }
+  .wash .plate { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .wash .acts { margin-top: 8px; }
+  .week { height: 300px; margin: 80px 0 0; }
+  html:not([data-casa='on']) .week { grid-template-columns: repeat(5, 1fr); }
+  html:not([data-casa='on']) [data-cloth] { margin-inline: 3px; }
+  html:not([data-casa='on']) [data-cloth]:nth-of-type(2) { height: 272px; }
+  .days li:nth-child(n + 6), html .wide-only.wide-only { display: none; }
+  [data-cloth] { font-size: 15px; padding: 12px 2px; }
+  .a, .b { grid-template-columns: minmax(0, 1fr); gap: 52px; }
+  .pair .wrap { gap: 92px; }
+  .w-poesie { width: auto; height: 292px; }
+  .b { gap: 84px; }
+  .w-flat { width: min(212px, 100vw - 152px); height: 332px; margin-left: auto; margin-right: 60px; } /* leaves room for the cat on the narrowest phones */
+  .chips button { font-size: clamp(11.5px, 3.4vw, 14px); }
+  .street .wrap { padding-bottom: 0; }
+  .street .plate { order: -1; margin: 0; padding: 24px 20px 28px; }
+  .bells { grid-template-columns: minmax(0, 1fr); }
+  .w-door { width: 212px; height: 360px; margin: 0 auto; }
+  .road { height: max(140px, min(236px, 36svh)); }
+}
+
+/* A phone held sideways: the sentence and the buttons share a row and the name takes one line, so the roof still shows. */
+@media (min-width: 600px) and (max-width: 900px) and (max-height: 500px) {
+  .top { --tiles: 140px; }
+  .say { display: flex; align-items: center; gap: 24px; padding-top: 12px; }
+  .statement { font-size: 22px; max-width: 24ch; }
+  .say .acts { flex-wrap: nowrap; }
+  .sign { font-size: calc((100vw - var(--gutter) * 2) / 8.96); line-height: 1; padding-block: 28px 24px; white-space: nowrap; }
+  .sign span { display: inline; }
+}
+
+/* Tablets held upright: two windows side by side where there are two, and none wider than a real one. */
+@media (min-width: 700px) and (max-width: 900px) {
+  .one .win { max-width: 540px; }
+  .two .wrap, .pair .wrap { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px; }
+  .two .plate h2, .pair .plate h2 { font-size: clamp(40px, 7vw, 64px); }
+  .w-color { margin-inline: 0; }
+  .chips button { font-size: clamp(12px, 1.72vw, 14px); }
+  .tty pre { font-size: 14px; }
+  .b .w-flat { margin-inline: 60px auto; }
+  .street .plate { padding: 32px 36px 36px; }
+  .bells { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

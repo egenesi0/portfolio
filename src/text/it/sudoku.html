@@ -1,0 +1,99 @@
+---
+title: Sudoku
+lede: Una libreria di puzzle, un gioco web e un'app Android, con un'app nativa per iPhone in arrivo. Nessun account, e i progressi restano sul tuo dispositivo.
+note: Caso studio, dal 2025 al 2026
+desc: Sudoku: una libreria di puzzle, un gioco web e app per telefono, di Elisa Genesio.
+links: Gioca sul web > https://sudoku.egenesio.com | Google Play > https://play.google.com/store/apps/details?id=com.egenesio.sudoku
+more: Codice: <a href="https://github.com/egenesi0/sudoku-game">gioco web</a>, <a href="https://github.com/egenesi0/sudoku-android">app Android</a>, <a href="https://github.com/egenesi0/sudoku-ios">app iPhone</a>, <a href="https://www.npmjs.com/package/@acrazypie/sudoku.js">libreria npm</a>
+---
+<figure>
+  <img src="/assets/projects/sudoku/hint.webp" alt="The Sudoku web game explaining a hint: gold numbers show why only 5 fits in the selected cell" width="1600" height="1000">
+  <figcaption>Un aiuto sul puzzle del 24 dicembre. I numeri dorati sono il motivo.</figcaption>
+</figure>
+<section>
+  <h2>Cosa ho costruito</h2>
+  <ul>
+    <li><strong>La libreria.</strong> sudoku.js genera, risolve e controlla puzzle 9×9 senza dipendenze. Li valuta anche in base alla tecnica più difficile che richiedono, da un singolo nudo a un X-wing.</li>
+    <li><strong>Il gioco.</strong> Sei livelli, una sfida del giorno con calendario mensile, note, annulla e un limite di errori che puoi disattivare. Hai tre aiuti a partita, e ognuno spiega la mossa. Si installa e funziona offline.</li>
+    <li><strong>L'app Android.</strong> Lo stesso gioco in un guscio nativo, con vibrazione, promemoria giornalieri e trofei. È su Google Play. Il sito non ha pubblicità. L'app offre video facoltativi, per altri aiuti o per una seconda possibilità dopo un game over.</li>
+  </ul>
+</section>
+<section>
+  <h2>Scelte e compromessi</h2>
+  <article class="choice">
+    <h3>Valutare i puzzle in base alle tecniche</h3>
+    <dl>
+      <div>
+        <dt>Contesto</dt>
+        <dd>Contare i numeri dati dice poco sulla difficoltà. Un puzzle con molti numeri può comunque richiedere una logica difficile.</dd>
+      </div>
+      <div>
+        <dt>Scelta</dt>
+        <dd>Il generatore della libreria continua a provare puzzle finché uno corrisponde al livello richiesto.</dd>
+      </div>
+      <div>
+        <dt>Compromesso</dt>
+        <dd>I livelli rari richiedono più tempo. Nella versione 2.4.0 ho dovuto alzare il limite da 50 a 300 tentativi.</dd>
+      </div>
+    </dl>
+  </article>
+  <article class="choice">
+    <h3>Incapsulare il gioco su Android</h3>
+    <dl>
+      <div>
+        <dt>Contesto</dt>
+        <dd>Non volevo mantenere due copie dello stesso gioco.</dd>
+      </div>
+      <div>
+        <dt>Scelta</dt>
+        <dd>Il repo dell'app include il gioco web come submodule git e aggiunge solo le parti native, con Capacitor. Da lì non modifico mai il gioco.</dd>
+      </div>
+      <div>
+        <dt>Compromesso</dt>
+        <dd>Ogni modifica al gioco richiede di aggiornare il submodule e ricompilare l'app.</dd>
+      </div>
+    </dl>
+  </article>
+  <article class="choice">
+    <h3>Ricominciare da capo su iPhone</h3>
+    <dl>
+      <div>
+        <dt>Contesto</dt>
+        <dd>All'inizio anche iPhone aveva lo stesso guscio, e io volevo che sembrasse un'app per iPhone.</dd>
+      </div>
+      <div>
+        <dt>Scelta</dt>
+        <dd>A dicembre 2026 ho abbandonato il guscio e ho iniziato un'app nativa in SwiftUI. Il motore è una versione in Swift di quello web.</dd>
+      </div>
+      <div>
+        <dt>Compromesso</dt>
+        <dd>Ora i motori sono due, e il puzzle del giorno deve essere identico su entrambi. Il gioco web esporta dei puzzle di prova, compresi 400 del giorno, e i test in Swift devono riprodurli tutti.</dd>
+      </div>
+    </dl>
+  </article>
+  <article class="choice">
+    <h3>Tenere i progressi sul dispositivo</h3>
+    <dl>
+      <div>
+        <dt>Contesto</dt>
+        <dd>Account e server mi sembravano troppo solo per ricordare una griglia a metà.</dd>
+      </div>
+      <div>
+        <dt>Scelta</dt>
+        <dd>Il gioco web e l'app Android salvano sul dispositivo. Puoi esportare i progressi e importarli altrove.</dd>
+      </div>
+      <div>
+        <dt>Compromesso</dt>
+        <dd>Non si sincronizzano, quindi passare a un telefono nuovo richiede un passaggio a mano.</dd>
+      </div>
+    </dl>
+  </article>
+</section>
+<section>
+  <h2>Prossimi passi</h2>
+  <p>L'app per iPhone. Il motore è pronto e le schermate sono in prova con le build di TestFlight. Poi vengono il passaggio dei vecchi salvataggi e l'uscita sull'App Store.</p>
+</section>
+<section>
+  <h2>Come ho usato l'AI</h2>
+  <p>Ho costruito Sudoku con Claude Code come assistente, e il README di ogni repo lo dice. Ha fatto di più sull'app per iPhone, dove ha scritto la maggior parte dello Swift. Cosa è il gioco, che aspetto ha e cosa esce lo decido io.</p>
+</section>

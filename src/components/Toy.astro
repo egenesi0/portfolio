@@ -1,0 +1,38 @@
+---
+// The part of a project you can play with. The house is drawn over these boxes, and the buttons in them are real.
+// Until it is up, or where it cannot be drawn, the flat window shows instead.
+import { START } from '../casa/swatches';
+import type { Lang } from '../data/projects';
+import { strings } from '../data/strings';
+import Pane from './Pane.astro';
+import Tip from './Tip.astro';
+type Props = { of: string; lang: Lang };
+const { of, lang } = Astro.props;
+const s = strings[lang];
+const blocks = s.slateBlocks.split(',');
+const days = s.slateDays.split(',');
+---
+{of === 'tegola' && <>
+  <div class="eyes" aria-hidden="true"><div class="win" data-win="a1"><Pane of="attic" crop="0 0 50.5 57" /></div><div class="win" data-win="a2"></div><div class="win" data-win="a3"></div></div>
+  <Tip of="tegola" text={s.tegolaTip} points="up" />
+  <p class="keys-only"><button type="button" data-bonk>{s.tegolaBonk}</button> <button type="button" data-patch>{s.tegolaPatch}</button></p>
+</>}
+{of === 'sudoku' && <div class="win w-sudoku" data-win="sudoku" role="group" data-nine={s.sudokuNine} aria-label={s.sudokuNine.replace('{n}', '5, 8, 9, 1, 7, 3, 4, 2')}>
+  <div class="nine" aria-hidden="true">{['5', '8', '9', '1', '', '7', '3', '4', '2'].map((n) => <b>{n}</b>)}</div>
+  <div class="blocks"><button type="button" data-block>6</button><button type="button" data-block>4</button><button type="button" data-block>8</button></div>
+</div>}
+{of === 'palette' && <div class="win w-palette" data-win="palette"><Pane of="palette" crop /><button type="button" class="cover" data-pull><span>{s.palettePull}</span></button></div>}
+{of === 'chips' && <>
+  <ul class="chips" data-chips aria-label={s.paletteList}>{START.map((c) => <li><button type="button" style={`--c:${c.hex}`}>{c.hex}</button></li>)}</ul>
+</>}
+{of === 'color' && <div class="win w-color" data-win="color"><Pane of="color" crop /><div class="panes" data-panes={s.colorPane} role="group" aria-label={s.colorTip}></div></div>}
+{of === 'wayl' && <div class="win w-wayl" data-win="wayl" data-shutters><Pane of="wayl" crop /><button type="button" class="cover" data-play><span>{s.waylPlay}</span></button></div>}
+{of === 'hints' && <div class="win w-hints" data-win="hints"><div class="tty" data-tty role="log" aria-label="hints" tabindex="0"><pre data-screen></pre></div></div>}
+{of === 'cmds' && <div class="cmds"><button type="button" data-cmd="scan">hints scan</button><button type="button" data-cmd="recs">hints recs</button><button type="button" data-cmd="playlist">hints export</button></div>}
+{of === 'slate' && <div class="week" data-win="slate" data-hole="no" data-days={days.join(',')}>
+  <ol class="days" aria-hidden="true">{days.map((d) => <li>{d}</li>)}</ol>
+  {blocks.map((b, i) => <button type="button" data-cloth inert class={i === 4 ? 'wide-only' : ''}>{b}</button>)}
+</div>}
+{of === 'poesie' && <div class="win w-poesie" data-win="poesie"><Pane of="poesie" crop /><button type="button" class="cover" data-lamp aria-pressed="false"><span>{s.poesieLamp}</span></button></div>}
+{of === 'flat' && <div class="win w-flat" data-win="flat" data-balcony data-door><Pane of="flat" crop="54 8 52 96" /><button type="button" class="cat" data-cat aria-label={s.catLabel}></button></div>}
+{of === 'door' && <div class="win w-door" data-win="door" data-door aria-hidden="true"><Pane of="door" crop="49 9 62 103" /></div>}

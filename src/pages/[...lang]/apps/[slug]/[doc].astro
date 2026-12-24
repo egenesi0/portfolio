@@ -1,0 +1,14 @@
+---
+// Privacy, terms and support of every app, at the same addresses as always.
+import Read from '../../../../components/Read.astro';
+import { langOf } from '../../../../data/langs';
+import { legal, legalText } from '../../../../data/legal';
+import { strings } from '../../../../data/strings';
+export const getStaticPaths = () => [undefined, 'it'].flatMap((lang) => legal.map(({ slug, kind, name }) => ({ params: { lang, slug, doc: kind }, props: { slug, kind, name } })));
+const lang = langOf(Astro.params.lang);
+const { slug, kind, name } = Astro.props;
+const doc = legalText(lang, slug, kind);
+const title = strings[lang][`${kind}Title`];
+const text = { title, lede: name, note: doc.updated === name ? undefined : doc.updated, desc: doc.desc, links: [], body: doc.body };
+---
+<Read lang={lang} path={`/apps/${slug}/${kind}`} title={`${name}, ${title.toLowerCase()}`} text={text} />

@@ -1,0 +1,7 @@
+---
+// The line beside a window. It says what to do, and later what happened. It keeps the room its first words
+// needed: if a shorter message made the page shorter, the whole house would have to be drawn again.
+type Props = { of: string; text: string; points?: 'up' | 'down' | 'right' };
+const { of, text, points } = Astro.props;
+---
+<p class:list={['tip', points]} data-room={text} role="status"><span data-say={of}>{text}</span></p>

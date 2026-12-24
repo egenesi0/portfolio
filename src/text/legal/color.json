@@ -1,0 +1,302 @@
+{
+  "privacy": {
+    "it": {
+      "description": "Informativa sulla privacy di Color Game, per iOS, Android e web.",
+      "updated": "Ultimo aggiornamento: 28 novembre 2026",
+      "intro": [
+        "Questa informativa descrive come Color Game tratta i dati personali, nell'app per iOS e Android e nella versione web."
+      ],
+      "sections": [
+        {
+          "title": "In breve",
+          "blocks": [
+            "Color Game non raccoglie, non conserva su server e non condivide dati personali. Quello che fai nel gioco resta sul tuo dispositivo."
+          ]
+        },
+        {
+          "title": "Chi siamo",
+          "blocks": [
+            "Color Game è sviluppato e pubblicato da Elisa Genesio, sviluppatrice indipendente. Contatto: egenesio@proton.me."
+          ]
+        },
+        {
+          "title": "Dati salvati sul dispositivo",
+          "blocks": [
+            "Per funzionare, il gioco salva in locale:",
+            [
+              "il tuo punteggio migliore e le statistiche di base (partite giocate, punteggio totale);",
+              "le impostazioni, come aspetto, colore d'accento, lingua, suoni, vibrazione e modalità per il daltonismo;",
+              "se hai chiuso il messaggio di sostegno di Ko-fi."
+            ],
+            "Nella versione web questi dati sono salvati nella memoria locale del browser. Non lasciano il dispositivo, non li ricevo e vengono cancellati disinstallando l'app o cancellando i dati del sito o dell'app."
+          ]
+        },
+        {
+          "title": "Condivisione del punteggio",
+          "blocks": [
+            "Dopo una partita puoi condividere il punteggio. Si apre la finestra di condivisione del sistema con un breve messaggio, e scegli tu a quale app inviarlo. Il messaggio è poi trattato da quell'app secondo la sua informativa. Il gioco non invia nulla da solo."
+          ]
+        },
+        {
+          "title": "Permessi",
+          "blocks": [
+            [
+              "**Internet**: usato solo per aprire i link esterni descritti sotto. Il gioco funziona offline.",
+              "**Vibrazione** (Android): per il feedback tattile, disattivabile nelle impostazioni."
+            ],
+            "I suoni sono generati dall'app sul dispositivo. Il microfono non viene usato."
+          ]
+        },
+        {
+          "title": "Link esterni",
+          "blocks": [
+            "Il gioco contiene link facoltativi al mio sito (egenesio.com), al codice sorgente su GitHub e alla mia pagina Ko-fi. Si aprono nel browser solo se li tocchi. Quei siti hanno le proprie informative."
+          ]
+        },
+        {
+          "title": "Sito e store",
+          "blocks": [
+            "Questo sito è ospitato su GitHub Pages: GitHub può registrare dati tecnici delle richieste, come l'indirizzo IP, secondo la propria informativa. L'app è distribuita tramite Apple App Store e Google Play, che possono raccogliere dati su download e prestazioni secondo le proprie informative; io vedo solo statistiche aggregate e anonime."
+          ]
+        },
+        {
+          "title": "Minori",
+          "blocks": [
+            "Il gioco è adatto a tutte le età. Non raccogliendo dati personali, non raccoglie consapevolmente dati di minori."
+          ]
+        },
+        {
+          "title": "Modifiche",
+          "blocks": [
+            "Se l'informativa cambia, la nuova versione sarà pubblicata su questa pagina con una nuova data."
+          ]
+        },
+        {
+          "title": "Contatti",
+          "blocks": [
+            "Domande su questa informativa? Scrivi a egenesio@proton.me."
+          ]
+        }
+      ]
+    },
+    "en": {
+      "description": "Privacy policy for Color Game, for iOS, Android and the web.",
+      "updated": "Last updated: 28 November 2026",
+      "intro": [
+        "This policy describes how Color Game handles personal data, in the iOS and Android apps and in the web version."
+      ],
+      "sections": [
+        {
+          "title": "In short",
+          "blocks": [
+            "Color Game does not collect, store on a server or share any personal data. Everything you do in the game stays on your device."
+          ]
+        },
+        {
+          "title": "Who we are",
+          "blocks": [
+            "Color Game is developed and published by Elisa Genesio, an independent developer. Contact: egenesio@proton.me."
+          ]
+        },
+        {
+          "title": "Data stored on your device",
+          "blocks": [
+            "To work, the game saves the following locally:",
+            [
+              "your best score and basic statistics (games played, total score);",
+              "your settings, such as appearance, accent colour, language, sounds, haptic feedback and colour-blind mode;",
+              "whether you have dismissed the Ko-fi support message."
+            ],
+            "In the web version this data is kept in the browser's local storage. It never leaves your device, I have no access to it, and it is deleted when you uninstall the app or clear the site or app data."
+          ]
+        },
+        {
+          "title": "Sharing your score",
+          "blocks": [
+            "After a game you can share your score. The system share sheet opens with a short message, and you choose the app it goes to. That app then handles the message under its own privacy policy. The game does not send anything by itself."
+          ]
+        },
+        {
+          "title": "Permissions",
+          "blocks": [
+            [
+              "**Internet**: used only to open the external links below. The game works offline.",
+              "**Vibration** (Android): for haptic feedback, which you can turn off in Settings."
+            ],
+            "Sounds are generated by the app on your device. The microphone is not used."
+          ]
+        },
+        {
+          "title": "External links",
+          "blocks": [
+            "The game contains optional links to my website (egenesio.com), the source code on GitHub and my Ko-fi page. They open in a browser only when you tap them. Those sites have their own privacy policies."
+          ]
+        },
+        {
+          "title": "This site and the stores",
+          "blocks": [
+            "This site is hosted on GitHub Pages. GitHub may record technical request data, such as your IP address, under its own privacy statement. The app is distributed through the Apple App Store and Google Play, which may collect download and performance data under their own policies; I only see aggregated, anonymous statistics."
+          ]
+        },
+        {
+          "title": "Children",
+          "blocks": [
+            "The game is suitable for all ages. Because it collects no personal data, it does not knowingly collect information from children."
+          ]
+        },
+        {
+          "title": "Changes",
+          "blocks": [
+            "If this policy changes, the new version will be published on this page with a new date."
+          ]
+        },
+        {
+          "title": "Contact",
+          "blocks": [
+            "Questions about this policy? Write to egenesio@proton.me."
+          ]
+        }
+      ]
+    }
+  },
+  "terms": {
+    "it": {
+      "description": "Condizioni d'uso di Color Game.",
+      "updated": "Ultimo aggiornamento: 28 novembre 2026",
+      "intro": [
+        "Queste condizioni regolano l'uso di Color Game, nell'app per iOS e Android e nella versione web."
+      ],
+      "sections": [
+        {
+          "title": "Accettazione",
+          "blocks": [
+            "Usando Color Game accetti queste condizioni. Se non sei d'accordo, non usare il gioco."
+          ]
+        },
+        {
+          "title": "Uso consentito",
+          "blocks": [
+            "Il gioco è gratuito e puoi usarlo per il tuo uso personale. Non usarlo per attività illecite e non tentare di comprometterne il funzionamento."
+          ]
+        },
+        {
+          "title": "Codice sorgente",
+          "blocks": [
+            "Il codice è pubblicato su GitHub con licenza MIT. Per il codice si applica quella licenza, che prevale su queste condizioni."
+          ]
+        },
+        {
+          "title": "Marchi e contenuti",
+          "blocks": [
+            "Il nome Color Game e la grafica sono di Elisa Genesio, salvo dove la licenza del codice dice diversamente."
+          ]
+        },
+        {
+          "title": "Store",
+          "blocks": [
+            "Se scarichi l'app da App Store o Google Play, si applicano anche le condizioni di quegli store."
+          ]
+        },
+        {
+          "title": "Sostegno volontario",
+          "blocks": [
+            "Il link a Ko-fi è un sostegno volontario e facoltativo."
+          ]
+        },
+        {
+          "title": "Garanzie e responsabilità",
+          "blocks": [
+            "Il gioco è fornito così com'è, senza garanzie. Nei limiti consentiti dalla legge non rispondo dei danni derivanti dall'uso dell'app."
+          ]
+        },
+        {
+          "title": "Modifiche",
+          "blocks": [
+            "Queste condizioni possono cambiare. La data in alto indica l'ultima versione."
+          ]
+        },
+        {
+          "title": "Legge applicabile",
+          "blocks": [
+            "Queste condizioni sono regolate dalla legge italiana. Restano validi i diritti che la legge del tuo paese di residenza ti riconosce come consumatore."
+          ]
+        },
+        {
+          "title": "Contatti",
+          "blocks": [
+            "Domande? Scrivi a egenesio@proton.me."
+          ]
+        }
+      ]
+    },
+    "en": {
+      "description": "Terms of use for Color Game.",
+      "updated": "Last updated: 28 November 2026",
+      "intro": [
+        "These terms govern the use of Color Game, in the iOS and Android apps and in the web version."
+      ],
+      "sections": [
+        {
+          "title": "Acceptance",
+          "blocks": [
+            "By using Color Game you accept these terms. If you do not agree, do not use the game."
+          ]
+        },
+        {
+          "title": "Permitted use",
+          "blocks": [
+            "The game is free and you may use it for personal purposes. Do not use it for unlawful activity or try to disrupt how it works."
+          ]
+        },
+        {
+          "title": "Source code",
+          "blocks": [
+            "The code is published on GitHub under the MIT licence. That licence applies to the code and takes precedence over these terms."
+          ]
+        },
+        {
+          "title": "Names and content",
+          "blocks": [
+            "The name Color Game and its artwork belong to Elisa Genesio, except where the code licence says otherwise."
+          ]
+        },
+        {
+          "title": "Stores",
+          "blocks": [
+            "If you download the app from the App Store or Google Play, their terms also apply."
+          ]
+        },
+        {
+          "title": "Voluntary support",
+          "blocks": [
+            "The Ko-fi link is an optional, voluntary way to support the project."
+          ]
+        },
+        {
+          "title": "Warranty and liability",
+          "blocks": [
+            "The game is provided as is, without warranties. To the extent the law allows, I am not liable for damage arising from using the app."
+          ]
+        },
+        {
+          "title": "Changes",
+          "blocks": [
+            "These terms may change. The date at the top shows the latest version."
+          ]
+        },
+        {
+          "title": "Governing law",
+          "blocks": [
+            "These terms are governed by Italian law. Consumers keep the rights that the law of their country of residence gives them."
+          ]
+        },
+        {
+          "title": "Contact",
+          "blocks": [
+            "Questions? Write to egenesio@proton.me."
+          ]
+        }
+      ]
+    }
+  }
+}
