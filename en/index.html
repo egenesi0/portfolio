@@ -20,7 +20,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png?v=2">
 <link rel="manifest" href="/assets/webmanifest/site.webmanifest">
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
-<link rel="stylesheet" href="/apps/css/site.css?v=60">
+<link rel="stylesheet" href="/apps/css/site.css?v=61">
 <script type="speculationrules">
 {"prerender": [{"urls": ["/", "/apps/wayl/case", "/apps/sudoku", "/apps/sudoku/privacy", "/apps/sudoku/terms", "/apps/color", "/apps/color/privacy", "/apps/color/terms", "/apps/palette", "/apps/palette/privacy", "/apps/palette/terms", "/apps/slate", "/apps/slate/privacy", "/apps/slate/terms", "/apps/hints", "/apps/hints/privacy", "/apps/hints/terms", "/apps/wayl", "/apps/wayl/privacy", "/apps/wayl/terms"], "eagerness": "eager"}]}
 </script>
@@ -29,17 +29,21 @@
 <div class="shell">
     <header class="top">
       <a class="name logo-eg" href="/" aria-label="egenesio, home">eg</a>
+      <span class="top__meta" data-i18n="heroTag">developer · italy · 2026</span>
     </header>
     <main class="home-main">
       <section class="home-hero" aria-labelledby="hero-name">
-        <p class="hero__tag" data-i18n="heroTag">developer · italy · 2026</p>
+        <div class="hero__head">
         <h1 class="hero__name" id="hero-name">Elisa <em>Genesio</em></h1>
+        <div class="hero__line">
         <p class="hero__desc" data-i18n-html="heroDesc">I build web apps, tools and small games in Milan.</p>
         <div class="hero__actions">
           <a class="pill solid" href="/projects/" data-i18n="navProjects">Projects</a>
           <a class="pill" href="/cv/">CV</a>
         </div>
-        <a class="scroll-cue" href="#apps"><span class="scroll-cue__line" aria-hidden="true"></span><span data-i18n="scrollCue">scroll</span></a>
+        </div>
+        </div>
+        <ol class="crate" id="crate" data-i18n-aria="crateLabel" aria-label="Sleeves"></ol>
       </section>
 
       <section class="home-sec" id="apps" aria-labelledby="apps-title">
@@ -96,7 +100,7 @@
     </dialog>
 </div>
 <script src="/apps/js/apps.js?v=19"></script>
-<script src="/apps/js/site.js?v=36"></script>
+<script src="/apps/js/site.js?v=37"></script>
 <script src="/apps/js/keys.js?v=4"></script>
 </body>
 </html>

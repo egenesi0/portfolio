@@ -9,7 +9,7 @@
       navHome: "Home",
       navProjects: "Projects",
       navNow: "Now",
-      scrollCue: "scroll",
+      crateLabel: "Project sleeves",
       aboutTitle: "About",
       stackTitle: "Stack",
       contactEmail: "Email",
@@ -91,7 +91,7 @@
       navHome: "Home",
       navProjects: "Progetti",
       navNow: "Now",
-      scrollCue: "scorri",
+      crateLabel: "Copertine dei progetti",
       aboutTitle: "Chi sono",
       stackTitle: "Stack",
       contactEmail: "Email",
@@ -314,9 +314,12 @@
       a.dataset.slug = app.slug;
       a.setAttribute('aria-label', app.name);
 
-      const num = document.createElement('span');
-      num.className = 'num';
-      num.textContent = String(i + 1).padStart(2, '0');
+      const thumb = document.createElement('img');
+      thumb.className = 'row-thumb';
+      thumb.src = '/assets/sleeves/' + app.slug + '-200.webp';
+      thumb.alt = '';
+      thumb.width = thumb.height = 200;
+      thumb.loading = 'lazy';
 
       const mid = document.createElement('span');
       mid.className = 'row-mid';
@@ -332,12 +335,7 @@
       stage.className = 'stage stage-' + app.stage;
       stage.dataset.stageFor = app.slug;
 
-      const arrow = document.createElement('span');
-      arrow.className = 'row-arrow';
-      arrow.setAttribute('aria-hidden', 'true');
-      arrow.textContent = '→';
-
-      a.append(num, mid, stage, arrow);
+      a.append(thumb, mid, stage);
       a.addEventListener('click', () => nameLetters(title));
       // Start loading the app page as soon as the reader points at it.
       const warm = () => { if (app.path.startsWith('/')) prefetchPage(app.path); };
@@ -345,6 +343,57 @@
       a.addEventListener('touchstart', warm, { passive: true });
       li.appendChild(a);
       list.appendChild(li);
+    });
+  }
+
+  // ---------- Crate: the sleeves on the first screen ----------
+  // The order is chosen by colour, so neighbours stand apart. The list below keeps its own order.
+  const CRATE = ['sudoku', 'palette', 'tegola', 'slate', 'color', 'hints', 'poesie', 'wayl'];
+  function buildCrate() {
+    const crate = $('crate');
+    if (!crate) return;
+    CRATE.map(findApp).filter(Boolean).forEach((app, i) => {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.href = app.path;
+      a.setAttribute('aria-label', app.name);
+      const img = document.createElement('img');
+      img.src = '/assets/sleeves/' + app.slug + '.webp';
+      img.alt = '';
+      img.width = img.height = 800;
+      img.draggable = false;
+      img.style.setProperty('--i', i);
+      a.appendChild(img);
+      // The sleeve you pick is the one that travels to the next page.
+      a.addEventListener('click', () => {
+        crate.querySelectorAll('img').forEach(x => { x.style.viewTransitionName = ''; });
+        img.style.viewTransitionName = 'sleeve';
+      });
+      const warm = () => { if (app.path.startsWith('/')) prefetchPage(app.path); };
+      a.addEventListener('pointerenter', warm);
+      a.addEventListener('touchstart', warm, { passive: true });
+      li.appendChild(a);
+      crate.appendChild(li);
+    });
+    // They drop into the crate once per session, together with the name being typed.
+    if (!reducedMotion.matches && !sessionGet('name-typed')) crate.classList.add('is-arriving');
+  }
+
+  // ---------- Projects: the big sleeve follows the track under the pointer or the focus ----------
+  function bindAlbum() {
+    const art = $('album-art');
+    if (!art) return;
+    const img = art.querySelector('img');
+    const show = slug => {
+      if (art.dataset.disc === slug) return;
+      art.dataset.disc = slug;
+      img.src = '/assets/sleeves/' + slug + '.webp';
+    };
+    document.querySelectorAll('.track[data-slug]').forEach(track => {
+      const slug = track.dataset.slug;
+      new Image().src = '/assets/sleeves/' + slug + '.webp';
+      track.addEventListener('pointerenter', () => show(slug));
+      track.addEventListener('focus', () => show(slug));
     });
   }
 
@@ -666,6 +715,8 @@
     const storedTheme = safeGet('theme');
     applyTheme(['light', 'dark', 'system'].includes(storedTheme) ? storedTheme : 'system');
     buildHomeList();
+    buildCrate();
+    bindAlbum();
 
     const allowed = allowedLangs();
     const storedLang = safeGet('lang');
