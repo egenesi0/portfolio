@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <script>(function(){try{var p=localStorage.getItem("theme");if(p!=="light"&&p!=="dark"&&p!=="system")p="system";var h=document.documentElement;h.dataset.pref=p;h.dataset.theme=p==="system"?(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):p;}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Elisa Genesio — uses</title>
+<title>Elisa Genesio · uses</title>
 <meta name="description" content="The tools Elisa Genesio uses to build games, apps and this site.">
-<meta property="og:title" content="Elisa Genesio — uses">
+<meta property="og:title" content="Elisa Genesio · uses">
 <meta property="og:description" content="The tools Elisa Genesio uses to build games, apps and this site.">
 <link rel="canonical" href="https://egenesio.com/uses/">
 <link rel="icon" href="/assets/icons/favicon.svg?v=2" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
-<link rel="stylesheet" href="/apps/css/site.css?v=59">
+<link rel="stylesheet" href="/apps/css/site.css?v=60">
 </head>
-<body class="sub-page" data-page="uses">
+<body class="sub-page" data-copy="uses" data-page="uses">
 <div class="shell">
 <header class="top">
 <a class="name logo-eg" href="/" aria-label="egenesio, home">eg</a>
@@ -21,49 +21,49 @@
 <main class="case uses">
   <a class="pill back" href="/">← egenesio.com</a>
   <header class="case-hero">
-    <p class="meta">uses · december 2026</p>
-    <h1 class="case-title">Tools</h1>
-    <p class="case-tagline">What I use to build things. Things change, so this page is a snapshot, not a list of favourites.</p>
+    <p class="meta" data-i18n-html="uses.meta">uses · december 2026</p>
+    <h1 class="case-title" data-i18n-html="uses.title">Tools</h1>
+    <p class="case-tagline" data-i18n-html="uses.tagline">What I build things with, as of this month.</p>
   </header>
 
   <section class="case-sec">
-    <p class="sec-label">01 // machine and system</p>
+    <h2 class="sec-label" data-i18n-html="uses.s1">Machine and system</h2>
     <ul class="bullets">
-      <li><strong>Fedora Linux</strong> on my own machine, where I build most of what is on this site.</li>
-      <li><strong>Git</strong> and <strong>GitHub</strong> for the code. This site is published with GitHub Pages.</li>
+      <li data-i18n-html="uses.a1"><strong>Fedora Linux</strong> on my own machine, where I build most of what is on this site.</li>
+      <li data-i18n-html="uses.a2"><strong>Git</strong> and <strong>GitHub</strong> for the code. GitHub Pages serves this site.</li>
     </ul>
   </section>
 
   <section class="case-sec">
-    <p class="sec-label">02 // languages and frameworks</p>
+    <h2 class="sec-label" data-i18n-html="uses.s2">Languages and frameworks</h2>
     <ul class="bullets">
-      <li><strong>Python</strong> and <strong>Flask</strong>, for WAYL and the tools I write in Python.</li>
-      <li><strong>JavaScript</strong>, plain, with no build step, for the web games and this site.</li>
-      <li><strong>C#</strong> in <strong>Unity</strong>, from my VR and AR work.</li>
-      <li><strong>GDScript</strong> in <strong>Godot 4.7</strong>, for Tegola.</li>
+      <li data-i18n-html="uses.b1"><strong>Python</strong> and <strong>Flask</strong> for WAYL and hints.</li>
+      <li data-i18n-html="uses.b2"><strong>JavaScript</strong> with no framework and no build step, for the web games and this site.</li>
+      <li data-i18n-html="uses.b3"><strong>C#</strong> in <strong>Unity</strong>, from my VR and AR work.</li>
+      <li data-i18n-html="uses.b4"><strong>GDScript</strong> in <strong>Godot 4.7</strong> for Tegola.</li>
     </ul>
   </section>
 
   <section class="case-sec">
-    <p class="sec-label">03 // data and deployment</p>
+    <h2 class="sec-label" data-i18n-html="uses.s3">Data and deployment</h2>
     <ul class="bullets">
-      <li><strong>SQLite</strong> for small apps, <strong>PostgreSQL</strong> where it fits better.</li>
-      <li><strong>Docker</strong> and Docker Compose, to run WAYL on a home server.</li>
-      <li><strong>itch.io</strong> for game builds. <strong>npm</strong> for the sudoku library.</li>
+      <li data-i18n-html="uses.c1"><strong>SQLite</strong> for small apps, <strong>PostgreSQL</strong> when many people write at once.</li>
+      <li data-i18n-html="uses.c2"><strong>Docker</strong> Compose to run WAYL on a home server.</li>
+      <li data-i18n-html="uses.c3"><strong>itch.io</strong> for game builds, <strong>npm</strong> for the sudoku library.</li>
     </ul>
   </section>
 
   <section class="case-sec">
-    <p class="sec-label">04 // mobile</p>
+    <h2 class="sec-label" data-i18n-html="uses.s4">Mobile</h2>
     <ul class="bullets">
-      <li><strong>Capacitor</strong> to wrap the Sudoku web game for Android. <strong>Android Studio</strong> to build it.</li>
-      <li><strong>Xcode</strong> is set up for the iOS build, which I haven't tested on a device yet.</li>
+      <li data-i18n-html="uses.d1"><strong>Capacitor</strong> and <strong>Android Studio</strong> for the Android version of Sudoku.</li>
+      <li data-i18n-html="uses.d2"><strong>SwiftUI</strong> for the iPhone apps. I don't need a Mac: GitHub Actions builds them, takes the screenshots and sends them to TestFlight.</li>
     </ul>
   </section>
 
   <section class="case-sec">
-    <p class="sec-label">05 // AI</p>
-    <p>I use <strong>Claude Code</strong> on some projects. Where it did the work, the case study says so.</p>
+    <h2 class="sec-label" data-i18n-html="uses.s5">AI</h2>
+    <p data-i18n-html="uses.e1"><strong>Claude Code</strong>, on this site too. Each case study says what it did.</p>
   </section>
 </main>
 <nav class="statusline" aria-label="Status and navigation">
@@ -80,22 +80,22 @@
       <span class="statusline__lang" role="group" aria-label="Language"></span>
       <button class="statusline__btn" id="theme" type="button" aria-label="Switch theme"><span class="statusline__val"></span></button>
       <span class="statusline__date" aria-hidden="true">2026-12</span>
-      <button class="statusline__btn" id="kbd-open" type="button" aria-controls="kbd-help">? keys</button>
+      <button class="statusline__btn" id="kbd-open" type="button" aria-controls="kbd-help" data-i18n="kbdOpen">? keys</button>
     </nav>
     <dialog id="kbd-help" class="kbd" aria-labelledby="kbd-title">
-      <h2 id="kbd-title">Keys</h2>
+      <h2 id="kbd-title" data-i18n="kbdTitle">Keys</h2>
       <dl>
-        <div><dt><kbd>g</kbd> then <kbd>h</kbd> <kbd>p</kbd> <kbd>a</kbd> <kbd>n</kbd> <kbd>c</kbd></dt><dd>go to home, projects, about, now, contacts</dd></div>
-        <div><dt><kbd>j</kbd> / <kbd>k</kbd></dt><dd>move down / up the project list</dd></div>
-        <div><dt><kbd>enter</kbd></dt><dd>open the focused project</dd></div>
-        <div><dt><kbd>l</kbd></dt><dd>switch language, en / it</dd></div>
-        <div><dt><kbd>t</kbd></dt><dd>switch theme</dd></div>
-        <div><dt><kbd>?</kbd></dt><dd>show or hide this list</dd></div>
-        <div><dt><kbd>esc</kbd></dt><dd>close</dd></div>
+        <div><dt><kbd>g</kbd> <span data-i18n="kbdThen">then</span> <kbd>h</kbd> <kbd>p</kbd> <kbd>a</kbd> <kbd>n</kbd> <kbd>c</kbd></dt><dd data-i18n="kbdGo">go to home, projects, about, now, contacts</dd></div>
+        <div><dt><kbd>j</kbd> <kbd>k</kbd></dt><dd data-i18n="kbdMove">move down or up the project list</dd></div>
+        <div><dt><kbd>enter</kbd></dt><dd data-i18n="kbdEnter">open the focused project</dd></div>
+        <div><dt><kbd>l</kbd></dt><dd data-i18n="kbdLang">switch language</dd></div>
+        <div><dt><kbd>t</kbd></dt><dd data-i18n="kbdTheme">switch theme</dd></div>
+        <div><dt><kbd>?</kbd></dt><dd data-i18n="kbdHelp">show or hide this list</dd></div>
+        <div><dt><kbd>esc</kbd></dt><dd data-i18n="kbdEsc">close</dd></div>
       </dl>
     </dialog>
 </div>
-<script src="/apps/js/site.js?v=35"></script>
-<script src="/apps/js/keys.js?v=3"></script>
+<script src="/apps/js/site.js?v=36"></script>
+<script src="/apps/js/keys.js?v=4"></script>
 </body>
 </html>

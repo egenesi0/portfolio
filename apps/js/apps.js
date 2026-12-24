@@ -7,39 +7,39 @@ window.APPS = [
     "slug": "sudoku",
     "name": "Sudoku",
     "path": "/apps/sudoku",
-    "repo": "egenesi0/sudoku-mobile",
+    "repo": "egenesi0/sudoku-android",
     "web": "https://sudoku.egenesio.com",
     "tagline": {
-      "en": "Sudoku with a clean board and smooth moves.",
-      "it": "Sudoku con una griglia pulita e mosse fluide."
+      "en": "Six levels, graded by the logic you need to solve them.",
+      "it": "Sei livelli, valutati in base alla logica che serve per risolverli."
     },
     "features": {
       "en": [
         {
-          "t": "Clean grid",
-          "d": "A focused board with nothing in the way of the numbers."
+          "t": "Hints that explain",
+          "d": "Three hints per game. Each one shows the numbers behind the move."
         },
         {
-          "t": "Smooth play",
-          "d": "Quick input and clear feedback on every move."
+          "t": "A puzzle every day",
+          "d": "The daily challenge fills a monthly calendar, and everyone gets the same grid."
         },
         {
-          "t": "Web and Android",
-          "d": "Play in the browser or install the Android app."
+          "t": "Works offline",
+          "d": "Install it from the browser or get the Android app. Your progress stays on your device."
         }
       ],
       "it": [
         {
-          "t": "Griglia pulita",
-          "d": "Una tavola essenziale, senza nulla che distragga dai numeri."
+          "t": "Aiuti che spiegano",
+          "d": "Tre aiuti a partita. Ognuno mostra i numeri che portano alla mossa."
         },
         {
-          "t": "Gioco fluido",
-          "d": "Inserimento rapido e riscontro chiaro a ogni mossa."
+          "t": "Un puzzle al giorno",
+          "d": "La sfida del giorno riempie un calendario mensile, e la griglia è uguale per tutti."
         },
         {
-          "t": "Web e Android",
-          "d": "Gioca nel browser o installa l’app Android."
+          "t": "Funziona offline",
+          "d": "Installalo dal browser o prendi l'app Android. I progressi restano sul tuo dispositivo."
         }
       ]
     },
@@ -60,29 +60,29 @@ window.APPS = [
       "en": [
         {
           "t": "Bonk",
-          "d": "Click a robot to swing the hammer. Scuttlers pop in one hit, Pryers take two, Bruisers four."
+          "d": "Tap a robot with the wrench. Scuttlers pop in one hit, Pryers take two, Bruisers four."
         },
         {
           "t": "Sweep",
-          "d": "Robots and crates burst into scraps. Run the cursor over them to pick them up."
+          "d": "Robots and crates burst into scraps. Run the wrench over them to pick them up."
         },
         {
           "t": "Fix",
-          "d": "Hold on a broken roof for a second and three scraps patch it. No health, no timer, no game over."
+          "d": "Hold on a broken roof for about a second and three scraps patch it. No health, no timer, no game over."
         }
       ],
       "it": [
         {
           "t": "Colpisci",
-          "d": "Clicca su un robot per colpire con il martello. Gli Scuttler cadono con un colpo, i Pryer con due, i Bruiser con quattro."
+          "d": "Tocca un robot con la chiave inglese. Agli Scuttler basta un colpo, ai Pryer due, ai Bruiser quattro."
         },
         {
-          "t": "Spazza",
-          "d": "Robot e casse esplodono in frammenti. Passaci sopra con il cursore per raccoglierli."
+          "t": "Raccogli",
+          "d": "Robot e casse esplodono in rottami. Passaci sopra con la chiave per raccoglierli."
         },
         {
           "t": "Ripara",
-          "d": "Tieni premuto su un tetto rotto per un secondo e tre frammenti lo riparano. Niente vita, niente timer, niente game over."
+          "d": "Tieni premuto su un tetto rotto per circa un secondo e tre rottami lo sistemano. Niente vita, niente timer, niente game over."
         }
       ]
     },
@@ -128,14 +128,14 @@ window.APPS = [
           "d": "Salva le playlist ed esportale in M3U, CSV o JSON."
         },
         {
-          "t": "Utilizzabile da script",
+          "t": "Per gli script",
           "d": "Ogni comando di elenco può stampare JSON, utile per altri strumenti."
         }
       ]
     },
     "tagline": {
       "en": "Music recommendations from the files you own, in the terminal.",
-      "it": "Raccomandazioni musicali dai file che possiedi, dal terminale."
+      "it": "Consigli musicali a partire dai file che possiedi, nel terminale."
     },
     "stage": "evergreen"
   },
@@ -185,8 +185,8 @@ window.APPS = [
       ]
     },
     "tagline": {
-      "en": "A small social music log that you run on your own server.",
-      "it": "Un piccolo registro musicale sociale che gestisci sul tuo server."
+      "en": "A music log that you run on your own server.",
+      "it": "Un diario musicale che gira sul tuo server."
     },
     "stage": "budding"
   },
@@ -199,7 +199,10 @@ window.APPS = [
       "en": "Poetry written in the terminal, one poem at a time.",
       "it": "Poesia scritta nel terminale, una poesia alla volta."
     },
-    "features": { "en": [], "it": [] },
+    "features": {
+      "en": [],
+      "it": []
+    },
     "stage": "budding"
   },
   {
@@ -209,8 +212,8 @@ window.APPS = [
     "repo": "egenesi0/slate-mobile",
     "web": "https://slate.egenesio.com",
     "tagline": {
-      "en": "A weekly time-block planner for students and young workers.",
-      "it": "Un pianificatore settimanale a blocchi orari per studenti e giovani lavoratori."
+      "en": "A weekly planner made of time blocks, for students and people at their first job.",
+      "it": "Un planner settimanale a blocchi orari, per chi studia o è al primo lavoro."
     },
     "features": {
       "en": [
@@ -238,7 +241,7 @@ window.APPS = [
         },
         {
           "t": "Web e Android",
-          "d": "Usalo nel browser o installa l’app Android."
+          "d": "Usalo nel browser o installa l'app Android."
         }
       ]
     },
@@ -252,8 +255,8 @@ window.APPS = [
     "source": "egenesi0/colorPaletteGenerator",
     "web": "https://palette.egenesio.com",
     "tagline": {
-      "en": "Harmonious palette generator with instant hex export.",
-      "it": "Generatore di palette armoniche con esportazione immediata in esadecimale."
+      "en": "Colour palettes from one tap or a photo, with contrast checks.",
+      "it": "Palette di colori da un tocco o da una foto, con controllo del contrasto."
     },
     "features": {
       "en": [
@@ -277,7 +280,7 @@ window.APPS = [
         },
         {
           "t": "Da una foto qualsiasi",
-          "d": "Scegli i colori da un’immagine. La foto viene analizzata sul dispositivo e non viene mai caricata."
+          "d": "Scegli i colori da un'immagine. La foto viene analizzata sul dispositivo e non viene mai caricata."
         },
         {
           "t": "Esporta ovunque",
@@ -294,8 +297,8 @@ window.APPS = [
     "repo": "egenesi0/color-game-mobile",
     "web": "https://colorgame.egenesio.com",
     "tagline": {
-      "en": "A quick color game that trains your eye one shade at a time.",
-      "it": "Un gioco di colori veloce che allena l’occhio, una sfumatura alla volta."
+      "en": "One shade is off. Find it before it gets too close to the others.",
+      "it": "Una sfumatura è diversa. Trovala prima che somigli troppo alle altre."
     },
     "features": {
       "en": [
@@ -318,12 +321,12 @@ window.APPS = [
           "d": "Brevi partite da finire in uno o due minuti."
         },
         {
-          "t": "Allena l’occhio",
+          "t": "Allena l'occhio",
           "d": "Riconosci piccole differenze tra sfumature quasi identiche."
         },
         {
           "t": "Web e Android",
-          "d": "Gioca nel browser o installa l’app Android."
+          "d": "Gioca nel browser o installa l'app Android."
         }
       ]
     },

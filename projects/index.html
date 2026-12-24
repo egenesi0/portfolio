@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <script>(function(){try{var p=localStorage.getItem("theme");if(p!=="light"&&p!=="dark"&&p!=="system")p="system";var h=document.documentElement;h.dataset.pref=p;h.dataset.theme=p==="system"?(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):p;}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Elisa Genesio — projects</title>
-<meta name="description" content="Projects by Elisa Genesio, with status: shipped, budding or in progress.">
-<meta property="og:title" content="Elisa Genesio — projects">
-<meta property="og:description" content="Projects by Elisa Genesio, with status: shipped, budding or in progress.">
+<title>Elisa Genesio · projects</title>
+<meta name="description" content="Apps, tools and games by Elisa Genesio, with how far along each one is.">
+<meta property="og:title" content="Elisa Genesio · projects">
+<meta property="og:description" content="Apps, tools and games by Elisa Genesio, with how far along each one is.">
 <link rel="canonical" href="https://egenesio.com/projects/">
 <link rel="icon" href="/assets/icons/favicon.svg?v=2" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
-<link rel="stylesheet" href="/apps/css/site.css?v=59">
+<link rel="stylesheet" href="/apps/css/site.css?v=60">
 </head>
-<body class="sub-page" data-page="projects">
+<body class="sub-page" data-copy="projects" data-page="projects">
 <div class="shell">
 <header class="top">
 <a class="name logo-eg" href="/" aria-label="egenesio, home">eg</a>
@@ -21,21 +21,33 @@
 <main class="case projects">
   <a class="pill back" href="/">← egenesio.com</a>
   <header class="case-hero">
-    <p class="meta">projects · 2025 — 2026</p>
-    <h1 class="case-title">Projects</h1>
-    <p class="case-tagline">Each one has a status, and I keep it honest. Side A is for using. Side B is for playing.</p>
+    <p class="meta" data-i18n-html="projects.meta">projects · 2025 to 2026</p>
+    <h1 class="case-title" data-i18n-html="projects.title">Projects</h1>
+    <p class="case-tagline" data-i18n-html="projects.tagline">Side A is for using, side B is for playing. The tag says how far along each one is: a seedling is early, budding still grows, evergreen is done and looked after.</p>
   </header>
+
   <section class="side" aria-labelledby="side-a">
-    <h2 class="side__title" id="side-a">Side A <span>· things you can use</span></h2>
-    <ol class="tracklist"><li><a class="track" href="/projects/wayl"><span class="track__num">A1</span><span class="track__name" style="view-transition-name: vt-wayl">WAYL</span><span class="track__desc">self-hosted music log</span><span class="stage stage-budding">budding</span></a></li><li><a class="track" href="/apps/hints"><span class="track__num">A2</span><span class="track__name">hints</span><span class="track__desc">music recommendations, in the terminal</span><span class="stage stage-evergreen">evergreen</span></a></li><li><a class="track" href="/apps/palette"><span class="track__num">A3</span><span class="track__name">Palette</span><span class="track__desc">colour palettes with contrast checks</span><span class="stage stage-evergreen">evergreen</span></a></li><li><a class="track" href="/apps/slate"><span class="track__num">A4</span><span class="track__name">Slate</span><span class="track__desc">a time-block planner</span><span class="stage stage-evergreen">evergreen</span></a></li></ol>
+    <h2 class="side__title" id="side-a"><b data-i18n-html="projects.a">Side A</b> <span data-i18n-html="projects.as">things you can use</span></h2>
+    <ol class="tracklist">
+      <li><a class="track" href="/projects/wayl"><span class="track__num">A1</span><span class="track__name" style="view-transition-name: vt-wayl">WAYL</span><span class="track__desc" data-i18n-html="projects.a1">a music log on your own server</span><span class="stage stage-budding" data-i18n="stage_budding">budding</span></a></li>
+      <li><a class="track" href="/apps/hints"><span class="track__num">A2</span><span class="track__name">hints</span><span class="track__desc" data-i18n-html="projects.a2">music recommendations, in the terminal</span><span class="stage stage-evergreen" data-i18n="stage_evergreen">evergreen</span></a></li>
+      <li><a class="track" href="/apps/palette"><span class="track__num">A3</span><span class="track__name">Palette</span><span class="track__desc" data-i18n-html="projects.a3">colour palettes with contrast checks</span><span class="stage stage-evergreen" data-i18n="stage_evergreen">evergreen</span></a></li>
+      <li><a class="track" href="/apps/slate"><span class="track__num">A4</span><span class="track__name">Slate</span><span class="track__desc" data-i18n-html="projects.a4">a weekly planner made of time blocks</span><span class="stage stage-evergreen" data-i18n="stage_evergreen">evergreen</span></a></li>
+    </ol>
   </section>
+
   <section class="side" aria-labelledby="side-b">
-    <h2 class="side__title" id="side-b">Side B <span>· things you can play</span></h2>
-    <ol class="tracklist"><li><a class="track" href="/projects/sudoku"><span class="track__num">B1</span><span class="track__name" style="view-transition-name: vt-sudoku">Sudoku</span><span class="track__desc">puzzles, a web game and an Android app</span><span class="stage stage-evergreen">evergreen</span></a></li><li><a class="track" href="/projects/tegola"><span class="track__num">B2</span><span class="track__name" style="view-transition-name: vt-tegola">Tegola</span><span class="track__desc">fixing roofs and bonking robots</span><span class="stage stage-seedling">seedling</span></a></li><li><a class="track" href="/apps/color"><span class="track__num">B3</span><span class="track__name">Color Game</span><span class="track__desc">find the different colour</span><span class="stage stage-evergreen">evergreen</span></a></li></ol>
+    <h2 class="side__title" id="side-b"><b data-i18n-html="projects.b">Side B</b> <span data-i18n-html="projects.bs">things you can play</span></h2>
+    <ol class="tracklist">
+      <li><a class="track" href="/projects/sudoku"><span class="track__num">B1</span><span class="track__name" style="view-transition-name: vt-sudoku">Sudoku</span><span class="track__desc" data-i18n-html="projects.b1">a library, a web game and an Android app</span><span class="stage stage-evergreen" data-i18n="stage_evergreen">evergreen</span></a></li>
+      <li><a class="track" href="/projects/tegola"><span class="track__num">B2</span><span class="track__name" style="view-transition-name: vt-tegola">Tegola</span><span class="track__desc" data-i18n-html="projects.b2">fixing roofs and bonking robots</span><span class="stage stage-seedling" data-i18n="stage_seedling">seedling</span></a></li>
+      <li><a class="track" href="/apps/color"><span class="track__num">B3</span><span class="track__name">Color</span><span class="track__desc" data-i18n-html="projects.b3">find the shade that doesn't match</span><span class="stage stage-evergreen" data-i18n="stage_evergreen">evergreen</span></a></li>
+    </ol>
   </section>
+
   <section class="case-sec">
-    <p class="sec-label">also made</p>
-    <p><a class="textlink-inline" href="https://poesie.egenesio.com" target="_blank" rel="noopener">poesie</a> — poetry, written in the terminal. It is a publication of its own, not an app.</p>
+    <h2 class="sec-label" data-i18n-html="projects.also">Also made</h2>
+    <p data-i18n-html="projects.al1"><a class="textlink-inline" href="https://poesie.egenesio.com" target="_blank" rel="noopener">poesie</a>, my poems, written in the terminal. It's a publication, so it doesn't get a side.</p>
   </section>
 </main>
 <nav class="statusline" aria-label="Status and navigation">
@@ -52,22 +64,22 @@
       <span class="statusline__lang" role="group" aria-label="Language"></span>
       <button class="statusline__btn" id="theme" type="button" aria-label="Switch theme"><span class="statusline__val"></span></button>
       <span class="statusline__date" aria-hidden="true">2026-12</span>
-      <button class="statusline__btn" id="kbd-open" type="button" aria-controls="kbd-help">? keys</button>
+      <button class="statusline__btn" id="kbd-open" type="button" aria-controls="kbd-help" data-i18n="kbdOpen">? keys</button>
     </nav>
     <dialog id="kbd-help" class="kbd" aria-labelledby="kbd-title">
-      <h2 id="kbd-title">Keys</h2>
+      <h2 id="kbd-title" data-i18n="kbdTitle">Keys</h2>
       <dl>
-        <div><dt><kbd>g</kbd> then <kbd>h</kbd> <kbd>p</kbd> <kbd>a</kbd> <kbd>n</kbd> <kbd>c</kbd></dt><dd>go to home, projects, about, now, contacts</dd></div>
-        <div><dt><kbd>j</kbd> / <kbd>k</kbd></dt><dd>move down / up the project list</dd></div>
-        <div><dt><kbd>enter</kbd></dt><dd>open the focused project</dd></div>
-        <div><dt><kbd>l</kbd></dt><dd>switch language, en / it</dd></div>
-        <div><dt><kbd>t</kbd></dt><dd>switch theme</dd></div>
-        <div><dt><kbd>?</kbd></dt><dd>show or hide this list</dd></div>
-        <div><dt><kbd>esc</kbd></dt><dd>close</dd></div>
+        <div><dt><kbd>g</kbd> <span data-i18n="kbdThen">then</span> <kbd>h</kbd> <kbd>p</kbd> <kbd>a</kbd> <kbd>n</kbd> <kbd>c</kbd></dt><dd data-i18n="kbdGo">go to home, projects, about, now, contacts</dd></div>
+        <div><dt><kbd>j</kbd> <kbd>k</kbd></dt><dd data-i18n="kbdMove">move down or up the project list</dd></div>
+        <div><dt><kbd>enter</kbd></dt><dd data-i18n="kbdEnter">open the focused project</dd></div>
+        <div><dt><kbd>l</kbd></dt><dd data-i18n="kbdLang">switch language</dd></div>
+        <div><dt><kbd>t</kbd></dt><dd data-i18n="kbdTheme">switch theme</dd></div>
+        <div><dt><kbd>?</kbd></dt><dd data-i18n="kbdHelp">show or hide this list</dd></div>
+        <div><dt><kbd>esc</kbd></dt><dd data-i18n="kbdEsc">close</dd></div>
       </dl>
     </dialog>
 </div>
-<script src="/apps/js/site.js?v=35"></script>
-<script src="/apps/js/keys.js?v=3"></script>
+<script src="/apps/js/site.js?v=36"></script>
+<script src="/apps/js/keys.js?v=4"></script>
 </body>
 </html>

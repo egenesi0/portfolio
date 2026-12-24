@@ -3,7 +3,6 @@
   // Interface strings. Every key must exist in both languages.
   const STRINGS = {
     en: {
-      navHome: "Home",
       navApps: "Apps",
       navAbout: "About",
       navContacts: "Contacts",
@@ -11,16 +10,15 @@
       navProjects: "Projects",
       navNow: "Now",
       scrollCue: "scroll",
-      heroGithub: "GitHub Profile",
       aboutTitle: "About",
       stackTitle: "Stack",
       contactEmail: "Email",
       heroTag: "developer · italy · 2026",
-      heroDesc: "I build web apps, tools and small games.<br>Milan.",
-      aboutP1: "Developer with a tendency to go deep into rabbit holes. I build things to <strong>learn</strong> — and I learn by breaking things first.",
-      aboutP2: "Passionate about Python, web development, and anything that makes a computer do something <strong>interesting</strong>. From steganography tools to REST APIs, each project is an excuse to explore a new technology.",
-      contactsHeading: "Contact<br><em>me.</em>",
-      contactsSub: "Direct lines and social profiles.",
+      heroDesc: "I build web apps, tools and small games in Milan.",
+      aboutP1: "I go deep into rabbit holes. I build things to learn, and I learn by breaking them first.",
+      aboutP2: "I like Python and the web, and anything that makes a computer do something odd. I also write poems in the terminal, which is where poesie comes from.",
+      contactsHeading: "Contact",
+      contactsSub: "Write to me in Italian or English.",
       contactGithub: "GitHub",
       contactLinkedin: "LinkedIn",
       contactInstagram: "Instagram",
@@ -28,7 +26,7 @@
       footerCredit: "Elisa Genesio · egenesio.com",
       footerCopyright: "© 2026 · all rights reserved",
       appsTitle: 'Apps and projects',
-      bio: 'A small studio of apps: a planner, a puzzle, a game and a palette, for the browser and Android.',
+      bio: "Eight things I made. Most run in the browser, some are on Android too, and two are for people who own their music.",
       extEgenesio: 'egenesio.com',
       extKofi: 'Ko-fi',
       donate: 'Donate on Ko-fi ↗',
@@ -37,7 +35,7 @@
       themeToDark: 'Dark',
       langLabel: 'Language',
       themeLabel: 'Switch theme',
-      linkWeb: 'Web App',
+      linkWeb: "Open the web app",
       linkSource: 'Code',
       linkApk: 'Download APK',
       linkSite: 'Site',
@@ -45,10 +43,10 @@
       linkCase: 'Case study',
       metaSlate: 'Time-block planner · Web and Android',
       metaSudoku: 'Logic grid · Web and Android',
-      metaColor: 'Color game · Web and Android',
-      metaPalette: 'Palette generator · Web',
-      metaWayl: 'Social music log · Self-hosted',
-      metaTegola: 'Cozy pixel-art game · Windows, Linux, macOS',
+      metaColor: "Colour game · Web and Android",
+      metaPalette: "Palette generator · Web and Android",
+      metaWayl: "Music log · Self-hosted",
+      metaTegola: "Isometric game · Windows, Linux, macOS",
       linkItch: 'Play on itch.io',
       metaHints: 'Command-line tool · Open source',
       back: '← All apps',
@@ -65,10 +63,28 @@
       stage_seedling: 'seedling',
       stage_budding: 'budding',
       stage_evergreen: 'evergreen',
-      cvLink: 'CV and downloads →'
+      cvLink: 'CV and downloads →',
+      lblContext: "context",
+      lblChoice: "choice",
+      lblTradeoff: "trade-off",
+      allProjects: "← All projects",
+      theme_light: "light",
+      theme_dark: "dark",
+      theme_system: "system",
+      kbdOpen: "? keys",
+      kbdTitle: "Keys",
+      kbdThen: "then",
+      kbdGo: "go to home, projects, about, now, contacts",
+      kbdMove: "move down or up the project list",
+      kbdEnter: "open the focused project",
+      kbdLang: "switch language",
+      kbdTheme: "switch theme",
+      kbdHelp: "show or hide this list",
+      kbdEsc: "close",
+      notFoundTitle: "Nothing here",
+      notFoundText: "This page moved or never existed. The projects are all in one place."
     },
     it: {
-      navHome: "Home",
       navApps: "App",
       navAbout: "Chi sono",
       navContacts: "Contatti",
@@ -76,16 +92,15 @@
       navProjects: "Progetti",
       navNow: "Now",
       scrollCue: "scorri",
-      heroGithub: "GitHub Profile",
       aboutTitle: "Chi sono",
       stackTitle: "Stack",
       contactEmail: "Email",
       heroTag: "sviluppatrice · italia · 2026",
-      heroDesc: "Costruisco app web, strumenti e piccoli giochi.<br>Milano.",
-      aboutP1: "Sviluppatrice con la tendenza a esplorare a fondo i dettagli. Costruisco cose per <strong>imparare</strong> e imparo rompendo le cose per prima.",
-      aboutP2: "Appassionata di Python, sviluppo web e di qualsiasi cosa che faccia fare qualcosa di <strong>interessante</strong> a un computer. Dagli strumenti di steganografia alle API REST, ogni progetto è un'occasione per esplorare una nuova tecnologia.",
-      contactsHeading: "Contattami<br><em>pure.</em>",
-      contactsSub: "Contatti diretti e profili social.",
+      heroDesc: "Costruisco app web, strumenti e piccoli giochi a Milano.",
+      aboutP1: "Quando una cosa mi incuriosisce, ci finisco dentro fino in fondo. Costruisco per imparare, e imparo rompendo le cose.",
+      aboutP2: "Mi piacciono Python, il web e tutto quello che fa fare a un computer qualcosa di strano. Scrivo anche poesie nel terminale, ed è da lì che viene poesie.",
+      contactsHeading: "Contatti",
+      contactsSub: "Scrivimi in italiano o in inglese.",
       contactGithub: "GitHub",
       contactLinkedin: "LinkedIn",
       contactInstagram: "Instagram",
@@ -93,7 +108,7 @@
       footerCredit: "Elisa Genesio · egenesio.com",
       footerCopyright: "© 2026 · tutti i diritti riservati",
       appsTitle: 'App e progetti',
-      bio: 'Un piccolo studio di app: un pianificatore, un gioco di enigmi, un gioco di colori e una tavolozza, per il browser e Android.',
+      bio: "Otto cose che ho fatto. Quasi tutte girano nel browser, alcune anche su Android, e due sono per chi possiede la propria musica.",
       extEgenesio: 'egenesio.com',
       extKofi: 'Ko-fi',
       donate: 'Dona su Ko-fi ↗',
@@ -102,7 +117,7 @@
       themeToDark: 'Scuro',
       langLabel: 'Lingua',
       themeLabel: 'Cambia tema',
-      linkWeb: 'Web App',
+      linkWeb: "Apri la web app",
       linkSource: 'Codice',
       linkApk: 'Scarica APK',
       linkSite: 'Sito',
@@ -110,10 +125,10 @@
       linkCase: 'Caso studio',
       metaSlate: 'Pianificatore a blocchi orari · Web e Android',
       metaSudoku: 'Griglia logica · Web e Android',
-      metaColor: 'Gioco di colori · Web e Android',
-      metaPalette: 'Generatore di palette · Web',
-      metaWayl: 'Registro musicale sociale · Self-hosted',
-      metaTegola: 'Gioco pixel art rilassante · Windows, Linux, macOS',
+      metaColor: "Gioco di colori · Web e Android",
+      metaPalette: "Generatore di palette · Web e Android",
+      metaWayl: "Diario musicale · Self-hosted",
+      metaTegola: "Gioco isometrico · Windows, Linux, macOS",
       linkItch: 'Gioca su itch.io',
       metaHints: 'Strumento da riga di comando · Open source',
       back: '← Tutte le app',
@@ -123,14 +138,33 @@
       termsTitle: 'Termini di servizio',
       supportTitle: 'Assistenza',
       features: 'Cosa fa',
-      androidNote: 'Android: potrebbe essere necessario consentire l’installazione da questa fonte la prima volta.',
-      checking: 'Controllo l’ultima versione',
+      androidNote: "Android: potrebbe essere necessario consentire l'installazione da questa fonte la prima volta.",
+      checking: "Controllo l'ultima versione",
       releasePage: 'pagina della release',
       githubLatest: 'Ultima release su GitHub',
       stage_seedling: 'seme',
       stage_budding: 'in crescita',
       stage_evergreen: 'maturo',
-      cvLink: 'CV e download →'
+      cvLink: 'CV e download →',
+      lblContext: "contesto",
+      lblChoice: "scelta",
+      lblTradeoff: "compromesso",
+      allProjects: "← Tutti i progetti",
+      theme_light: "chiaro",
+      theme_dark: "scuro",
+      theme_system: "sistema",
+      kbdOpen: "? tasti",
+      kbdTitle: "Tasti",
+      kbdThen: "poi",
+      kbdGo: "vai a home, progetti, chi sono, now, contatti",
+      kbdMove: "scorri la lista dei progetti",
+      kbdEnter: "apri il progetto selezionato",
+      kbdLang: "cambia lingua",
+      kbdTheme: "cambia tema",
+      kbdHelp: "mostra o nascondi questa lista",
+      kbdEsc: "chiudi",
+      notFoundTitle: "Qui non c'è niente",
+      notFoundText: "Questa pagina si è spostata o non è mai esistita. I progetti sono tutti in un posto solo."
     }
   };
 
@@ -189,7 +223,7 @@
     safeSet('lang', lang);
   }
 
-  // ---------- Theme (dark by default) ----------
+  // ---------- Theme ----------
   // Theme: light, dark, or system (follows the device). The stored value is the choice.
   const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
   const NEXT_THEME = { light: 'dark', dark: 'system', system: 'light' };
@@ -211,7 +245,7 @@
     const t = STRINGS[currentLang()];
     btn.setAttribute('aria-label', t.themeLabel);
     const val = btn.querySelector('.statusline__val');
-    if (val) val.textContent = currentPref();
+    if (val) val.textContent = t['theme_' + currentPref()];
   }
 
   // Circle reveal from the click point. Falls back to an instant switch.
@@ -385,7 +419,7 @@
     });
     if (!res.ok) throw new Error('HTTP ' + res.status);
     const rel = await res.json();
-    const apks = (rel.assets || []).filter(a => /\.apk$/i.test(a.name));
+    const apks = (rel.assets || []).filter(a => /\.apk$/i.test(a.name) && !/^dev-/i.test(a.name));
     // Prefer a versioned file (e.g. app-1.2.apk) over a generic one.
     apks.sort((a, b) => Number(/\d+\.\d+/.test(b.name)) - Number(/\d+\.\d+/.test(a.name)));
     const data = {
@@ -421,6 +455,11 @@
   }
 
   function loadAppApk() {
+    // A prerendered page waits until the reader opens it before it calls GitHub.
+    if (document.prerendering) {
+      document.addEventListener('prerenderingchange', loadAppApk, { once: true });
+      return;
+    }
     const app = findApp(document.body.dataset.app);
     if (!app || app.apk === false || !$('dl-apk')) return;
     apkState = { status: 'loading' };
@@ -522,8 +561,6 @@
       });
     }).catch(() => { /* keep the English text */ });
   }
-
-  // ---------- Dock: the green pill sits behind the current page; it glides between pages ----------
 
   // ---------- Name: types out once per session, like a poem being written ----------
   // Reduced motion and a repeat visit in the same session show the name at once.
