@@ -1,6 +1,6 @@
 // Keyboard shortcuts. Ignored while typing in a field, and with Ctrl, Cmd or Alt held.
 //   g then h / p / a / n / c   go to home, projects, about, now, contacts
-//   j / k                      move through the project list (home)
+//   j / k                      move through the project list (home and projects)
 //   enter                      open the focused project
 //   l                          switch language
 //   t                          switch theme
@@ -29,7 +29,7 @@
     // A key press has no pointer, so the circle reveal starts from the middle of the screen.
     if (btn) btn.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: innerWidth / 2, clientY: innerHeight / 2 }));
   }
-  const rows = () => Array.from(document.querySelectorAll('.app-row'));
+  const rows = () => Array.from(document.querySelectorAll('.app-row, .track'));
 
   if (helpButton) helpButton.addEventListener('click', toggleHelp);
 

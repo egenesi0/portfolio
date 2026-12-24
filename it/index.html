@@ -4,8 +4,14 @@
 <meta charset="utf-8">
 <script>(function(){try{var p=localStorage.getItem("theme");if(p!=="light"&&p!=="dark"&&p!=="system")p="system";var h=document.documentElement;h.dataset.pref=p;h.dataset.theme=p==="system"?(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):p;}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>eg</title>
-<meta name="description" content="Elisa Genesio — developer, builder of small things.">
+<title>Elisa Genesio</title>
+<meta name="description" content="Elisa Genesio costruisce app web, strumenti e piccoli giochi a Milano. Progetti, casi studio e CV.">
+<meta property="og:title" content="Elisa Genesio">
+<meta property="og:description" content="Elisa Genesio costruisce app web, strumenti e piccoli giochi a Milano. Progetti, casi studio e CV.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://egenesio.com/it/">
+<meta property="og:image" content="https://egenesio.com/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" hreflang="en" href="https://egenesio.com/en/">
 <link rel="alternate" hreflang="it" href="https://egenesio.com/it/">
 <link rel="alternate" hreflang="x-default" href="https://egenesio.com/">
@@ -14,7 +20,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png?v=2">
 <link rel="manifest" href="/assets/webmanifest/site.webmanifest">
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
-<link rel="stylesheet" href="/apps/css/site.css?v=59">
+<link rel="stylesheet" href="/apps/css/site.css?v=60">
 <script type="speculationrules">
 {"prerender": [{"urls": ["/", "/apps/wayl/case", "/apps/sudoku", "/apps/sudoku/privacy", "/apps/sudoku/terms", "/apps/color", "/apps/color/privacy", "/apps/color/terms", "/apps/palette", "/apps/palette/privacy", "/apps/palette/terms", "/apps/slate", "/apps/slate/privacy", "/apps/slate/terms", "/apps/hints", "/apps/hints/privacy", "/apps/hints/terms", "/apps/wayl", "/apps/wayl/privacy", "/apps/wayl/terms"], "eagerness": "eager"}]}
 </script>
@@ -26,37 +32,37 @@
     </header>
     <main class="home-main">
       <section class="home-hero" aria-labelledby="hero-name">
-        <p class="hero__tag" data-i18n="heroTag">developer · italy · 2026</p>
+        <p class="hero__tag" data-i18n="heroTag">sviluppatrice · italia · 2026</p>
         <h1 class="hero__name" id="hero-name">Elisa <em>Genesio</em></h1>
-        <p class="hero__desc" data-i18n-html="heroDesc">Builder of small things.<br>Always curious, always caffeinated.</p>
+        <p class="hero__desc" data-i18n-html="heroDesc">Costruisco app web, strumenti e piccoli giochi a Milano.</p>
         <div class="hero__actions">
-          <a class="pill solid" href="/projects/">Progetti</a>
+          <a class="pill solid" href="/projects/" data-i18n="navProjects">Progetti</a>
           <a class="pill" href="/cv/">CV</a>
         </div>
-        <a class="scroll-cue" href="#apps"><span class="scroll-cue__line" aria-hidden="true"></span><span data-i18n="scrollCue">scroll</span></a>
+        <a class="scroll-cue" href="#apps"><span class="scroll-cue__line" aria-hidden="true"></span><span data-i18n="scrollCue">scorri</span></a>
       </section>
 
       <section class="home-sec" id="apps" aria-labelledby="apps-title">
-        <div class="sec-head"><h2 class="sec-title" id="apps-title" data-i18n="appsTitle">Apps and projects</h2></div>
-        <p class="bio" data-i18n="bio"></p>
+        <div class="sec-head"><h2 class="sec-title" id="apps-title" data-i18n="appsTitle">App e progetti</h2></div>
+        <p class="bio" data-i18n="bio">Otto cose che ho fatto. Quasi tutte girano nel browser, alcune anche su Android, e due sono per chi possiede la propria musica.</p>
         <ol class="app-list" id="app-list" aria-label="Apps"></ol>
       </section>
 
       <section class="home-sec" id="about" aria-labelledby="about-title">
-        <div class="sec-head"><h2 class="sec-title" id="about-title" data-i18n="aboutTitle">About</h2></div>
+        <div class="sec-head"><h2 class="sec-title" id="about-title" data-i18n="aboutTitle">Chi sono</h2></div>
         <div class="page__text">
-          <p data-i18n-html="aboutP1"></p>
-          <p data-i18n-html="aboutP2"></p>
+          <p data-i18n-html="aboutP1">Quando una cosa mi incuriosisce, ci finisco dentro fino in fondo. Costruisco per imparare, e imparo rompendo le cose.</p>
+          <p data-i18n-html="aboutP2">Mi piacciono Python, il web e tutto quello che fa fare a un computer qualcosa di strano. Scrivo anche poesie nel terminale, ed è da lì che viene poesie.</p>
         </div>
         <h3 class="page__sub" data-i18n="stackTitle">Stack</h3>
         <ul class="chips"><li>Python</li><li>Flask</li><li>JavaScript</li><li>Docker</li><li>PostgreSQL</li><li>Linux</li><li>Git</li><li>REST APIs</li></ul>
       </section>
 
       <section class="home-sec" id="contact" aria-labelledby="contact-title">
-        <div class="sec-head"><h2 class="sec-title" id="contact-title" data-i18n-html="contactsHeading">Contact<br><em>me.</em></h2></div>
-        <p class="page__text"><span data-i18n="contactsSub">Direct lines and social profiles.</span></p>
+        <div class="sec-head"><h2 class="sec-title" id="contact-title" data-i18n="contactsHeading">Contatti</h2></div>
+        <p class="page__text"><span data-i18n="contactsSub">Scrivimi in italiano o in inglese.</span></p>
         <ul class="linklist"><li><a href="mailto:egenesio@proton.me"><span data-i18n="contactEmail">Email</span><small>egenesio@proton.me</small></a></li><li><a href="https://github.com/egenesi0" target="_blank" rel="noopener"><span data-i18n="contactGithub">GitHub</span><small>egenesi0</small></a></li><li><a href="https://www.linkedin.com/in/egenesi0" target="_blank" rel="noopener"><span data-i18n="contactLinkedin">LinkedIn</span><small>egenesi0</small></a></li><li><a href="https://www.instagram.com/egenesio_" target="_blank" rel="noopener"><span data-i18n="contactInstagram">Instagram</span><small>egenesio_</small></a></li><li><a href="https://bsky.app/profile/egenesio.com" target="_blank" rel="noopener"><span>Bluesky</span><small>@egenesio.com</small></a></li><li><a href="https://ko-fi.com/egenesio" target="_blank" rel="noopener"><span data-i18n="contactKofi">Ko-fi</span><small>egenesio</small></a></li></ul>
-        <p class="cv-link"><a class="textlink" href="/cv/" data-i18n="cvLink">CV and downloads →</a></p>
+        <p class="cv-link"><a class="textlink" href="/cv/" data-i18n="cvLink">CV e download →</a></p>
       </section>
       <footer class="home-foot"><a href="/it/privacy/">Privacy</a></footer>
     </main>
@@ -74,23 +80,23 @@
       <span class="statusline__lang" role="group" aria-label="Language"></span>
       <button class="statusline__btn" id="theme" type="button" aria-label="Switch theme"><span class="statusline__val"></span></button>
       <span class="statusline__date" aria-hidden="true">2026-12</span>
-      <button class="statusline__btn" id="kbd-open" type="button" aria-controls="kbd-help">? keys</button>
+      <button class="statusline__btn" id="kbd-open" type="button" aria-controls="kbd-help" data-i18n="kbdOpen">? keys</button>
     </nav>
     <dialog id="kbd-help" class="kbd" aria-labelledby="kbd-title">
-      <h2 id="kbd-title">Keys</h2>
+      <h2 id="kbd-title" data-i18n="kbdTitle">Keys</h2>
       <dl>
-        <div><dt><kbd>g</kbd> then <kbd>h</kbd> <kbd>p</kbd> <kbd>a</kbd> <kbd>n</kbd> <kbd>c</kbd></dt><dd>go to home, projects, about, now, contacts</dd></div>
-        <div><dt><kbd>j</kbd> / <kbd>k</kbd></dt><dd>move down / up the project list</dd></div>
-        <div><dt><kbd>enter</kbd></dt><dd>open the focused project</dd></div>
-        <div><dt><kbd>l</kbd></dt><dd>switch language, en / it</dd></div>
-        <div><dt><kbd>t</kbd></dt><dd>switch theme</dd></div>
-        <div><dt><kbd>?</kbd></dt><dd>show or hide this list</dd></div>
-        <div><dt><kbd>esc</kbd></dt><dd>close</dd></div>
+        <div><dt><kbd>g</kbd> <span data-i18n="kbdThen">then</span> <kbd>h</kbd> <kbd>p</kbd> <kbd>a</kbd> <kbd>n</kbd> <kbd>c</kbd></dt><dd data-i18n="kbdGo">go to home, projects, about, now, contacts</dd></div>
+        <div><dt><kbd>j</kbd> <kbd>k</kbd></dt><dd data-i18n="kbdMove">move down or up the project list</dd></div>
+        <div><dt><kbd>enter</kbd></dt><dd data-i18n="kbdEnter">open the focused project</dd></div>
+        <div><dt><kbd>l</kbd></dt><dd data-i18n="kbdLang">switch language</dd></div>
+        <div><dt><kbd>t</kbd></dt><dd data-i18n="kbdTheme">switch theme</dd></div>
+        <div><dt><kbd>?</kbd></dt><dd data-i18n="kbdHelp">show or hide this list</dd></div>
+        <div><dt><kbd>esc</kbd></dt><dd data-i18n="kbdEsc">close</dd></div>
       </dl>
     </dialog>
 </div>
-<script src="/apps/js/apps.js?v=18"></script>
-<script src="/apps/js/site.js?v=35"></script>
-<script src="/apps/js/keys.js?v=3"></script>
+<script src="/apps/js/apps.js?v=19"></script>
+<script src="/apps/js/site.js?v=36"></script>
+<script src="/apps/js/keys.js?v=4"></script>
 </body>
 </html>
