@@ -1,0 +1,12 @@
+{
+  "name": "Elisa Genesio",
+  "short_name": "egenesio",
+  "start_url": "/",
+  "icons": [
+    { "src": "/assets/icons/web-app-manifest-192x192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/assets/icons/web-app-manifest-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ],
+  "theme_color": "#8fd19e",
+  "background_color": "#f5b83d",
+  "display": "browser"
+}

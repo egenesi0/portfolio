@@ -1,0 +1,15 @@
+---
+import Read from '../../../components/Read.astro';
+import { bothLanguages, langOf } from '../../../data/langs';
+import { text } from '../../../data/text';
+export const getStaticPaths = bothLanguages;
+const lang = langOf(Astro.params.lang);
+const t = text(lang, 'cv');
+const pdf = (l: string) => `/cv/Elisa-Genesio-CV-${l}.pdf`;
+---
+<Read lang={lang} path="/cv/" title="CV" text={t}>
+  <Fragment slot="head">
+    <ul class="contacts" set:html={t.contact} />
+    <div class="acts"><a class="btn" href={pdf(lang.toUpperCase())}>{lang === 'it' ? 'PDF in italiano' : 'PDF in English'}</a><a class="btn quiet" href={pdf(lang === 'it' ? 'EN' : 'IT')}>{lang === 'it' ? 'PDF in inglese' : 'PDF in Italian'}</a></div>
+  </Fragment>
+</Read>

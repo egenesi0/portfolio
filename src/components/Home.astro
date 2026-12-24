@@ -1,0 +1,167 @@
+---
+import '../styles/home.css';
+import { contacts, to } from '../data/links';
+import { project, type Lang } from '../data/projects';
+import { strings } from '../data/strings';
+import Page from './Page.astro';
+import Tip from './Tip.astro';
+import Toy from './Toy.astro';
+type Props = { lang: Lang };
+const { lang } = Astro.props;
+const s = strings[lang];
+const go = (path: string) => to(lang, path);
+const p = project;
+// How grown a project is. The first time each word comes up it is explained.
+const known = new Set<string>();
+const runs = (slug: string) => {
+  const { stage } = p(slug);
+  const line = `${s[`runs_${slug}` as keyof typeof s]}, ${s[stage]}`;
+  return known.has(stage) ? line : (known.add(stage), `${line}. ${s[`means_${stage}`]}`);
+};
+---
+<Page lang={lang} path="/" description={s.homeDesc} kind="house">
+<div class="casa" aria-hidden="true"><canvas></canvas></div>
+<main class="house" id="content" data-house>
+  <section class="top">
+    <div class="wrap say">
+      <p class="statement" data-quiet>{s.statement}</p>
+      <div class="acts" data-quiet><a class="btn" href="#tegola">{s.seeProjects}</a><a class="btn quiet" href="#contact">{s.writeMe}</a></div>
+    </div>
+    <h1 class="sign wrap" data-part="sign"><span>Elisa</span> <span>Genesio</span></h1>
+    <div class="tiles" data-part="roof"></div>
+  </section>
+
+  <section class="floor attic" id="tegola" data-floor="tegola" aria-labelledby="t-tegola">
+    <div class="wrap">
+      <div class="plate">
+        <h2 id="t-tegola" style="view-transition-name: t-tegola"><a data-row href={go('/apps/tegola')}>Tegola</a></h2>
+        <p class="line">{p('tegola').tagline[lang]}</p>
+        <p class="runs">{runs('tegola')}</p>
+        <div class="acts"><a class="btn" href={p('tegola').web}>{s.itch}</a><a class="more" href={go('/projects/tegola/')}>{s.how}</a></div>
+      </div>
+      <div class="side">
+        <Toy of="tegola" lang={lang} />
+      </div>
+    </div>
+  </section>
+
+  <section class="floor one" id="sudoku" data-floor="sudoku" aria-labelledby="t-sudoku">
+    <div class="wrap">
+      <Toy of="sudoku" lang={lang} />
+      <div class="plate">
+        <h2 id="t-sudoku" style="view-transition-name: t-sudoku"><a data-row href={go('/apps/sudoku')}>Sudoku</a></h2>
+        <p class="line">{p('sudoku').tagline[lang]}</p>
+        <p class="runs">{runs('sudoku')}</p>
+        <div class="acts"><a class="btn" href={p('sudoku').web}>{s.openPlay}</a><a class="more" href={go('/projects/sudoku/')}>{s.how}</a></div>
+        <Tip of="sudoku" text={s.sudokuTip} />
+      </div>
+    </div>
+  </section>
+
+  <section class="floor two" data-floor="palette">
+    <div class="wrap">
+      <article class="unit" aria-labelledby="t-palette">
+        <Toy of="palette" lang={lang} />
+        <div class="plate">
+          <h2 id="t-palette" style="view-transition-name: t-palette"><a data-row href={go('/apps/palette')}>Palette</a></h2>
+          <p class="line">{p('palette').tagline[lang]}</p>
+          <p class="runs">{runs('palette')}</p>
+          <Toy of="chips" lang={lang} />
+          <div class="acts"><button type="button" class="btn" data-paint data-room={s.paletteHouse}>{s.paletteHouse}</button><a class="more" href={p('palette').web}>{s.openWeb}</a></div>
+          <Tip of="palette" text={s.paletteTip} points="up" />
+        </div>
+      </article>
+      <article class="unit" aria-labelledby="t-color">
+        <Toy of="color" lang={lang} />
+        <div class="plate">
+          <h2 id="t-color" style="view-transition-name: t-color"><a data-row href={go('/apps/color')}>Color</a></h2>
+          <p class="line">{p('color').tagline[lang]}</p>
+          <p class="runs">{runs('color')}</p>
+          <div class="acts"><a class="btn" href={p('color').web}>{s.openPlay}</a></div>
+          <Tip of="color" text={s.colorTip} points="up" />
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="floor one flip" id="wayl" data-floor="wayl" data-balcony="full" aria-labelledby="t-wayl">
+    <div class="wrap">
+      <Toy of="wayl" lang={lang} />
+      <div class="plate">
+        <h2 id="t-wayl" style="view-transition-name: t-wayl"><a data-row href={go('/apps/wayl')}>WAYL</a></h2>
+        <p class="line">{p('wayl').tagline[lang]}</p>
+        <p class="runs">{runs('wayl')}</p>
+        <div class="acts"><a class="btn" href={p('wayl').web}>{s.site}</a><a class="more" href={go('/apps/wayl/case')}>{s.how}</a></div>
+        <Tip of="wayl" text={s.waylTip} points="right" />
+      </div>
+    </div>
+  </section>
+
+  <section class="floor one term" id="hints" data-floor="hints" aria-labelledby="t-hints">
+    <div class="wrap">
+      <Toy of="hints" lang={lang} />
+      <div class="plate">
+        <h2 id="t-hints" style="view-transition-name: t-hints"><a data-row href={go('/apps/hints')}>hints</a></h2>
+        <p class="line">{p('hints').tagline[lang]}</p>
+        <p class="runs">{runs('hints')}</p>
+        <div class="acts"><a class="btn" href={p('hints').web}>{s.setup}</a><a class="more" href={`https://github.com/${p('hints').source}`}>{s.code}</a></div>
+        <Toy of="cmds" lang={lang} />
+        <Tip of="hints" text={s.hintsTip} />
+      </div>
+    </div>
+  </section>
+
+  <section class="floor wash" id="slate" data-floor="slate" aria-labelledby="t-slate">
+    <div class="wrap">
+      <div class="plate">
+        <h2 id="t-slate" style="view-transition-name: t-slate"><a data-row href={go('/apps/slate')}>Slate</a></h2>
+        <div><p class="line">{p('slate').tagline[lang]}</p><p class="runs">{runs('slate')}</p></div>
+        <div class="acts"><a class="btn" href={p('slate').web}>{s.openWeb}</a></div>
+      </div>
+      <Toy of="slate" lang={lang} />
+      <Tip of="slate" text={s.slateTip} points="up" />
+    </div>
+  </section>
+
+  <section class="floor pair" data-floor="flat" aria-label={s.aboutTitle}>
+    <div class="wrap">
+      <article class="unit a" aria-labelledby="t-poesie">
+        <Toy of="poesie" lang={lang} />
+        <div class="plate small">
+          <h2 id="t-poesie"><a data-row href="https://poesie.egenesio.com">poesie</a></h2>
+          <p class="line">{p('poesie').tagline[lang]}</p>
+          <p class="runs">{runs('poesie')}</p>
+          <div class="acts"><a class="btn" href="https://poesie.egenesio.com">{s.read}</a></div>
+        </div>
+      </article>
+      <article class="unit b" id="about" aria-labelledby="t-about">
+        <Toy of="flat" lang={lang} />
+        <div class="plate small">
+          <h2 id="t-about"><a href={go('/about/')}>{s.aboutTitle}</a></h2>
+          <p class="line">{s.aboutP1}</p>
+          <p class="line">{s.aboutP2}</p>
+          <div class="acts"><a class="btn" href={go('/about/')}>{s.aboutMe}</a><a class="more" href={go('/now/')}>{s.nowLink}</a></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="floor street" id="contact" data-floor="ground" aria-labelledby="t-contact">
+    <div class="wrap">
+      <Toy of="door" lang={lang} />
+      <div class="plate" data-plaque>
+        <h2 id="t-contact">{s.contact}</h2>
+        <p class="line">{s.job} {s.contactSub}</p>
+        <ul class="bells">{contacts.map((c) => <li><a href={c.href} rel="me" data-bell><span>{c.key === 'email' ? s.email : c.name}</span><small>{c.value}</small></a></li>)}</ul>
+        <div class="acts"><a class="btn" href={go('/cv/')} data-bell>{s.cvRead}</a><a class="more" href={`/cv/Elisa-Genesio-CV-${lang.toUpperCase()}.pdf`} data-bell>{s.pdf}</a></div>
+      </div>
+    </div>
+  </section>
+  <footer class="road"><div class="wrap"><p>Elisa Genesio, {s.milan}</p><ul><li><a href={go('/uses/')}>{s.uses}</a></li><li><a href={go('/privacy/')}>{s.privacy}</a></li><li><button type="button" data-keys>{s.keys}</button></li></ul></div></footer>
+</main>
+  <script type="application/json" id="words" set:html={JSON.stringify(s)}></script>
+<script>
+  import { start } from '../scripts/home';
+  start();
+</script>
+</Page>

@@ -1,0 +1,75 @@
+---
+// The document every page shares: head, bar, language and theme.
+import '../styles/base.css';
+import { SITE, to } from '../data/links';
+import type { Lang } from '../data/projects';
+import Bar from './Bar.astro';
+import Keys from './Keys.astro';
+type Props = { lang: Lang; path: string; title?: string; description: string; kind?: string; twin?: boolean; hidden?: boolean };
+const { lang, path, title, description, kind = 'quiet', twin = true, hidden = false } = Astro.props;
+const full = title ? `${title} | Elisa Genesio` : 'Elisa Genesio';
+const url = SITE + to(lang, path);
+---
+<!doctype html>
+<html lang={lang} data-theme="light" data-pref="system" data-kind={kind}>
+  <head>
+    <meta charset="utf-8" />
+    <style is:inline>@view-transition { navigation: auto; }</style>
+    <script is:inline define:vars={{ twin: twin && lang === 'en' ? to('it', path) : '', home: path === '/' }}>
+      (function () {
+        var h = document.documentElement, get = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
+        // Pages change without a transition when the keyboard asked for it. Cutting one short is fine, and not an error.
+        var typed = false;
+        addEventListener('click', function (e) { typed = !e.detail; }, true);
+        ['pageswap', 'pagereveal'].forEach(function (n) { addEventListener(n, function (e) {
+          var t = e.viewTransition;
+          if (!t) return;
+          [t.ready, t.finished, t.updateCallbackDone].forEach(function (p) { p && p.catch(Object); });
+          if (typed) t.skipTransition();
+          typed = false;
+        }); });
+        // Italian readers go to the Italian page. Anyone can switch, and the choice is kept.
+        // Who comes from a page of this site has chosen already, also in a new tab or where nothing can be stored.
+        var l = get('lang'), o = location.origin, r = document.referrer, from = r.indexOf(o + '/') ? '' : r.slice(o.length);
+        if (from) {
+          if (/^\/(cv\/)?it(\/|$)/.test(from) !== (h.lang === 'it')) try { localStorage.setItem('lang', h.lang); } catch (e) {}
+        } else if (twin && (l === 'it' || (!l && home && /^it\b/i.test(navigator.language)))) return location.replace(twin + location.search + location.hash);
+        var p = get('theme');
+        if (p !== 'light' && p !== 'dark') p = 'system';
+        h.dataset.pref = p;
+        h.dataset.theme = p === 'system' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : p;
+      })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{full}</title>
+    <meta name="description" content={description} />
+    {hidden && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={url} />
+    {twin && (['en', 'it'] as const).map((l) => <link rel="alternate" hreflang={l} href={SITE + to(l, path)} />)}
+    {twin && <link rel="alternate" hreflang="x-default" href={SITE + path} />}
+    <meta property="og:title" content={full} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={url} />
+    <meta property="og:locale" content={lang === 'it' ? 'it_IT' : 'en_GB'} />
+    <meta property="og:image" content={`${SITE}/assets/og.png`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#8fd19e" />
+    <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/assets/webmanifest/site.webmanifest" />
+    <link rel="preload" href="/fonts/Mattone-Black.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/Ronzino-Medium.woff2" as="font" type="font/woff2" crossorigin />
+    {path !== '/' && <link rel="preload" href="/fonts/Ronzino-Regular.woff2" as="font" type="font/woff2" crossorigin />}
+    <noscript><style>.tip, .cover, .blocks, .keys-only, .chips, .cmds, .tty, [data-paint], .cat, .hour { display: none !important; }</style></noscript>
+    <slot name="head" />
+  </head>
+  <body>
+    <Bar lang={lang} path={path} twin={twin} />
+    <slot />
+    <Keys lang={lang} />
+    <script>
+      import '../scripts/site';
+    </script>
+  </body>
+</html>

@@ -1,0 +1,75 @@
+/* A project page: one floor of the house, then plain ground. */
+[data-kind='house']:has(.visit) body { background: var(--page); }
+.visit { position: relative; z-index: 1; }
+.visit .plate h1 { font-size: clamp(52px, 7vw, 100px); }
+.visit .one .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding-block: 124px 120px; min-height: min(760px, 100svh - 64px); }
+.visit .one:has(.blocks) .wrap { padding-bottom: 168px; }
+.visit .one .w-color { margin: 0 auto; width: min(100%, 460px); }
+.visit .one .w-palette { height: 460px; }
+.visit .version { margin-top: 16px; min-height: 1.5em; }
+.visit .attic .wrap { padding-block: 72px 84px; }
+.visit .wash .wrap { padding-block: 92px 72px; }
+.visit .wash .acts { justify-content: flex-end; max-width: 420px; }
+.visit .wash .version { grid-column: 3; margin: 0; justify-self: end; }
+.top.low { --tiles: clamp(220px, 33svh, 320px); height: auto; padding-top: clamp(112px, 17svh, 172px); }
+.more.plain { padding: 0; border: 0; background: none; cursor: pointer; text-decoration: underline; text-decoration-thickness: 0.08em; text-underline-offset: 0.2em; }
+
+.ground { background: var(--page); border-top: 2px solid var(--ink); padding-block: 80px 72px; }
+.does { display: grid; grid-template-columns: clamp(200px, 24vw, 300px) minmax(0, 1fr); gap: 24px clamp(32px, 5vw, 72px); }
+.does h2 { font-size: clamp(26px, 2.6vw, 36px); }
+.does dl div { display: grid; grid-template-columns: minmax(0, 0.55fr) minmax(0, 1fr); gap: 4px 32px; padding-block: 20px; border-top: 1px solid var(--rule); }
+.does dl div:first-child { border-top: 0; padding-top: 8px; }
+.does dt { font-size: 21px; font-weight: 500; line-height: 1.3; }
+.does dd { max-width: 48ch; }
+.shots { display: grid; gap: clamp(16px, 2.4vw, 32px); margin-top: 72px; }
+.shots img { width: 100%; border: 2px solid var(--edge); border-radius: 6px; }
+.shots.tall { grid-template-columns: repeat(3, minmax(0, 300px)); justify-content: space-between; }
+.shots.tall img { border-radius: 14px; }
+.shots.wide { grid-template-columns: 2fr 1fr; }
+.shots.wide img { height: 100%; object-fit: cover; }
+.shots.wide img:first-child { grid-row: span 2; }
+.papers { margin-top: 56px; }
+.papers ul { display: flex; flex-wrap: wrap; gap: 0 28px; }
+.papers a { display: inline-flex; align-items: center; min-height: 44px; }
+
+@media (max-width: 1100px) {
+  .visit .wash .acts, .visit .wash .version { grid-column: 1 / -1; justify-self: start; justify-content: flex-start; }
+}
+@media (max-width: 900px) {
+  /* name first, then the window, then the rest */
+  .visit .one .wrap { display: flex; flex-direction: column; align-items: stretch; gap: 0; min-height: 0; padding-block: 60px; }
+  .visit .one .plate { display: contents; }
+  .visit .plate h1 { order: -2; font-size: clamp(46px, 15vw, 84px); }
+  .visit .one .said { order: -1; margin-bottom: 48px; }
+  .visit .one .acts { margin-top: 60px; }
+  .visit .one .chips { margin-top: 40px; }
+  .visit .one .chips ~ .acts { margin-top: 24px; }
+  .visit .one:has(.blocks) .wrap { padding-bottom: 60px; }
+  .visit .one:has(.blocks) .acts { margin-top: 140px; }
+  .visit .one .w-palette { height: 300px; }
+  .visit .one .w-color { width: auto; margin-inline: 16px; }
+  .visit .line { max-width: 28ch; }
+  .visit .wash .wrap { padding-block: 60px; }
+  .visit .attic .wrap { padding-top: 88px; }
+  .top.low { --tiles: 212px; padding-top: 96px; }
+  .ground { padding-block: 48px 40px; }
+  .does { grid-template-columns: minmax(0, 1fr); }
+  .does dl div { grid-template-columns: minmax(0, 1fr); padding-block: 16px; }
+  .shots { margin-top: 44px; }
+  .shots.tall { display: flex; justify-content: flex-start; width: 100%; margin-inline: 0; padding-inline: var(--gutter); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); scrollbar-width: none; }
+  .shots.tall img { width: 62vw; max-width: 280px; flex: none; scroll-snap-align: start; }
+  .shots.wide { grid-template-columns: minmax(0, 1fr); }
+  .papers { margin-top: 36px; }
+}
+
+/* About */
+.me .one .wrap { min-height: min(740px, 100svh - 64px); padding-block: 96px 108px; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); }
+.me .w-flat { width: 264px; height: 500px; margin: 0 auto; }
+.me .plate h1 { font-size: clamp(52px, 6.6vw, 96px); }
+.me .line { max-width: 34ch; }
+.me .ground { padding-block: 0; }
+@media (max-width: 900px) {
+  .me .w-flat { width: min(212px, 100vw - 152px); height: 352px; margin: 0 60px 0 auto; order: 1; }
+  .me .one .said { margin-bottom: 0; }
+  .me .one .acts { margin: 28px 0 64px; }
+}

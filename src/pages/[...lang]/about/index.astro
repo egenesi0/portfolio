@@ -1,0 +1,39 @@
+---
+// Elisa's own flat, with the cat, then the text.
+import '../../../styles/home.css';
+import '../../../styles/visit.css';
+import '../../../styles/read.css';
+import { bothLanguages, langOf } from '../../../data/langs';
+import { to } from '../../../data/links';
+import { strings } from '../../../data/strings';
+import { text } from '../../../data/text';
+import Page from '../../../components/Page.astro';
+import Toy from '../../../components/Toy.astro';
+export const getStaticPaths = bothLanguages;
+const lang = langOf(Astro.params.lang);
+const s = strings[lang];
+const t = text(lang, 'about');
+---
+<Page lang={lang} path="/about/" title={s.about} description={t.desc} kind="house">
+  <div class="casa" aria-hidden="true"><canvas></canvas></div>
+  <main id="content" class="visit me">
+    <div class="house" data-house>
+      <section class="floor one flip" data-floor="flat">
+        <div class="wrap">
+          <Toy of="flat" lang={lang} />
+          <div class="plate">
+            <h1>{t.title}</h1>
+            <div class="said"><p class="line">{t.lede}</p></div>
+            <div class="acts"><a class="btn" href={to(lang, '/cv/')}>{s.cvRead}</a><a class="btn quiet" href={to(lang, '/') + '#contact'}>{s.writeMe}</a></div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div class="ground"><div class="wrap prose" set:html={t.body} /></div>
+  </main>
+  <script type="application/json" id="words" set:html={JSON.stringify(s)}></script>
+  <script>
+    import { start } from '../../../scripts/home';
+    start();
+  </script>
+</Page>

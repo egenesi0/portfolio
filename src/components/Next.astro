@@ -1,0 +1,21 @@
+---
+// The neighbours: the project before this one and the one after it.
+import '../styles/next.css';
+import { to } from '../data/links';
+import { projects, type Lang } from '../data/projects';
+import { strings } from '../data/strings';
+import Pane from './Pane.astro';
+type Props = { lang: Lang; of: string };
+const { lang, of } = Astro.props;
+const s = strings[lang];
+const order = ['tegola', 'sudoku', 'palette', 'color', 'wayl', 'hints', 'slate'].map((slug) => projects.find((p) => p.slug === slug)!);
+const i = order.findIndex((p) => p.slug === of);
+const beside = [order[(i + order.length - 1) % order.length], order[(i + 1) % order.length]];
+---
+<nav class="next" aria-labelledby="next">
+  <div class="wrap">
+    <h2 id="next">{s.next}</h2>
+    <ul>{beside.map((p) => <li><a href={to(lang, p.path)} data-row><Pane of={p.slug} stage={p.stage} /><span><strong>{p.name}</strong> {p.tagline[lang]}</span></a></li>)}</ul>
+    <a class="more" href={to(lang, '/projects/')}>{s.all}</a>
+  </div>
+</nav>

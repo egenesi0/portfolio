@@ -1,0 +1,150 @@
+---
+// The windows of the house as flat drawings. The quiet pages use them, and so does the home page before the real house is up.
+import '../styles/pane.css';
+import type { Stage } from '../data/projects';
+type Props = { of: string; stage?: Stage; class?: string; crop?: boolean | string };
+const { of, stage, class: name = '', crop } = Astro.props;
+const bare = ['tegola', 'attic', 'slate', 'flat', 'door'].includes(of);
+const digits = [5, 8, 9, 1, 0, 7, 3, 4, 2];
+const awning = ['green', 'shutter', 'yellow', 'roof', 'cream', 'green', 'shutter', 'yellow', 'roof', 'cream'];
+const cloths = [['denim', 8, 26, 40], ['white', 40, 28, 62], ['orange', 74, 28, 30], ['green', 104, 27, 44], ['yellow', 134, 24, 52]] as const;
+const rows = [0, 1, 2, 3, 4, 5];
+---
+<svg class:list={['pane', name, crop && 'crop']} viewBox={crop ? (crop === true ? '18 18 124 86' : crop) : '0 0 160 124'} preserveAspectRatio={crop ? 'xMidYMid slice' : undefined} aria-hidden="true" focusable="false">
+  {!bare && <>
+    <path class="cast" d="M14 14h144v104H14z" />
+    <rect class="stone" x="6" y="5" width="148" height="7" />
+    <rect class="stone" x="11" y="12" width="138" height="94" />
+    <rect class="room" x="18" y="18" width="124" height="86" />
+  </>}
+
+  {of === 'sudoku' && <>
+    <rect class="white" x="18" y="18" width="124" height="86" />
+    {digits.map((d, i) => {
+      const x = 21.5 + (i % 3) * 40.2;
+      const y = 21.5 + Math.floor(i / 3) * 27.6;
+      return <><rect class="glass thin" x={x} y={y} width="36.6" height="24" />{d ? <text class="digit" x={x + 18.3} y={y + 19.6}>{d}</text> : <path class="line" d={`M${x + 6} ${y + 13}l7-7M${x + 6} ${y + 18}l12-12`} />}</>;
+    })}
+  </>}
+
+  {of === 'hints' && <>
+    <rect class="screen" x="27" y="26" width="106" height="70" />
+    <path class="glow" d="M36 38l7 6-7 6M49 51h12" />
+    <path class="glow soft" d="M36 63h40M84 63h34M36 72h28M72 72h22M36 81h46M90 81h18" />
+  </>}
+
+  {of === 'wayl' && <>
+    <rect class="wood" x="18" y="86" width="124" height="18" />
+    <rect class="wood" x="22" y="48" width="22" height="38" /><rect class="wood" x="116" y="48" width="22" height="38" />
+    <circle class="room" cx="33" cy="58" r="4" /><circle class="room" cx="33" cy="74" r="7" />
+    <circle class="room" cx="127" cy="58" r="4" /><circle class="room" cx="127" cy="74" r="7" />
+    <rect class="white" x="50" y="26" width="60" height="60" />
+    <g class="spin"><circle class="ink" cx="77" cy="56" r="25" /><path class="shine" d="M61 40a23 23 0 0 1 8-5M93 72a23 23 0 0 1-8 5M65 44a17 17 0 0 1 6-4M89 68a17 17 0 0 1-6 4" /><circle class="green" cx="77" cy="56" r="8" /><circle class="ink" cx="77" cy="56" r="1.4" /></g>
+    <path class="arm" d="M103 33v22l-9 13" /><circle class="stone thin" cx="103" cy="33" r="3.4" />
+  </>}
+
+  {of === 'poesie' && <>
+    <path class="line" d="M52 18v20" /><path class="shutter" d="M44 38h16l12 14H32z" /><path class="yellow" d="M46 52h12a6 6 0 0 1-12 0z" />
+    <path class="line" d="M64 52v12" /><circle class="red thin" cx="64" cy="66" r="2" />
+    <rect class="wood" x="18" y="86" width="124" height="6" /><path class="wood" d="M32 92h6v12h-6zM122 92h6v12h-6z" />
+    <rect class="red" x="28" y="80" width="42" height="6" /><rect class="leaf" x="31" y="74" width="38" height="6" /><rect class="yellow" x="30" y="68" width="34" height="6" />
+    <rect class="screen" x="82" y="44" width="50" height="38" /><path class="glow" d="M89 52v6" /><path class="glow soft" d="M97 55h22M89 65h26M89 72h18" />
+    <rect class="stone thin" x="78" y="82" width="58" height="4" />
+  </>}
+
+  {of === 'palette' && <>
+    <rect class="wood" x="18" y="80" width="124" height="4" /><rect class="wood" x="18" y="94" width="124" height="10" />
+    {(['green', 'shutter', 'yellow', 'red', 'cream'] as const).map((c, i) => <><rect class={c} x={26 + i * 23} y={60 - (i % 2 ? 0 : 5)} width="17" height={20 + (i % 2 ? 0 : 5)} rx="2" /><rect class="white thin" x={29 + i * 23} y={56 - (i % 2 ? 0 : 5)} width="11" height="4" /></>)}
+    {awning.map((c, i) => <path class={c} d={`M${11 + i * 13.8} 12h13.8L${22 + (i + 1) * 13.8 - 21.4} 34v5a7.6 6 0 0 1 -15 0v-5z`} />)}
+  </>}
+
+  {of === 'color' && <>
+    <rect class="white" x="18" y="18" width="124" height="86" />
+    {[0, 1, 2, 3].map((i) => <rect class={i === 1 ? 'odd' : 'even'} x={23 + (i % 2) * 59.5} y={23 + Math.floor(i / 2) * 40} width="54.5" height="35.5" />)}
+  </>}
+
+  {of === 'tegola' && <>
+    <path class="cast" d="M2 108h158v10H8z" />
+    <rect class="roof" x="1" y="16" width="158" height="92" />
+    {rows.map((r) => Array.from({ length: 9 }, (_, i) => {
+      const x = 1 + i * 19.75 - (r % 2 ? 9.875 : 0);
+      const y = 16 + (5 - r) * 14.6;
+      const a = Math.max(1, x), b = Math.min(159, x + 19.75);
+      if (b - a < 2) return null;
+      const hole = r === 3 && i === 6;
+      return b - a < 19 ? <path class={(r + i) % 3 ? 'roof' : 'rooflight'} d={`M${a} ${y}H${b}V${y + 18.6}H${a}z`} /> : <path class={hole ? 'hole' : (r * 5 + i * 7) % 4 ? 'roof' : 'rooflight'} d={hole ? `M${a} ${y + 5}H${b}V${y + 16}H${a}z` : `M${a} ${y}H${b}v9.4a9.87 9.2 0 0 1-19.75 0z`} />;
+    }))}
+    <rect class="wood" x="1" y="104" width="158" height="6" />
+    <rect class="roof" x="1" y="11" width="158" height="7" />
+    <g class="hop" transform="translate(56 44)">
+      <path class="line" d="M12 0L8-9M20 0l6-9" /><path class="arm" d="M34 12l8-8M0 14l-7 6" />
+      <rect class="teal" x="0" y="0" width="34" height="24" rx="2" /><rect class="ink" x="4" y="4" width="19" height="16" /><circle class="red" cx="13" cy="12" r="4.6" />
+      <circle class="yellow thin" cx="28.6" cy="8" r="2.4" /><circle class="yellow thin" cx="28.6" cy="16" r="2.4" />
+      <rect class="robot" x="8" y="24" width="18" height="9" /><path class="blue" d="M5 33h10v5H5zM19 33h10v5H19z" />
+    </g>
+  </>}
+
+  {of === 'attic' && <g transform="translate(8.3 30.3)">
+    <rect class="robot thin" x="9" y="23" width="16" height="8" /><path class="line thin" d="M14 0L6-12M16 0l7-13" />
+    <rect class="teal thin" x="0" y="0" width="34" height="24" /><rect class="robot thin" x="3" y="3" width="21" height="18" /><circle class="red thin" cx="13.4" cy="12" r="5.7" />
+    <circle class="yellow thin" cx="29" cy="7" r="2.5" /><circle class="yellow thin" cx="29" cy="14.2" r="2.5" />
+  </g>}
+
+  {of === 'slate' && <>
+    {cloths.map(([, x, w, h]) => <path class="cast" d={`M${x + 8} 27h${w}v${h}h-${w}z`} />)}
+    <path class="line" d="M0 17q80 9 160 0" />
+    {cloths.map(([c, x, w, h], i) => <g class="sway" style={`--i:${i}`}><path class={c} d={`M${x} 20h${w}l-1 ${h}h-${w - 1}z`} /><path class="line" d={`M${x} ${20 + h - 4}h${w - 1}`} /><path class="wood thin" d={`M${x + 4} 15h3v9h-3zM${x + w - 7} 15h3v9h-3z`} /></g>)}
+  </>}
+
+  {of === 'flat' && <>
+    <path class="cast" d="M50 6h66v100H50z" transform="translate(6 6)" />
+    <rect class="stone" x="48" y="2" width="64" height="102" /><rect class="room" x="54" y="8" width="52" height="96" />
+    <rect class="wood" x="62" y="44" width="36" height="4" />
+    {(['red', 'denim', 'white', 'green', 'yellow'] as const).map((c, i) => <rect class={`${c} thin`} x={64 + i * 4.6} y={30 + (i % 3) * 2} width="4.6" height={14 - (i % 3) * 2} />)}
+    <path class="leaf thin" d="M93 44c-6-4-7-12-3-15 1 4 2 5 3 7 1-5 4-8 7-9 0 7-2 13-5 17z" />
+    <rect class="white thin" x="68" y="16" width="20" height="11" /><circle class="red thin" cx="78" cy="21.5" r="3" />
+    <rect class="stone" x="22" y="104" width="116" height="8" />
+    <path class="rail" d="M26 78h108M28 98h104" />{Array.from({ length: 14 }, (_, i) => <path class="line" d={`M${28 + i * 8} 78v26`} />)}
+    <g class="cat"><path class="ink" d="M30 78c-1-9 1-15 5-17-3-3-4-7-3-13l5 4h6l5-4c1 6 0 10-3 13 4 3 6 9 5 17z" /><path class="tail" d="M31 77c-9 1-12 9-10 18" /><circle class="yellow thin" cx="37" cy="57" r="2.3" /><circle class="yellow thin" cx="43.6" cy="57" r="2.3" /></g>
+  </>}
+
+  {of === 'door' && <>
+    <path class="cast" d="M46 8h72v104H46z" transform="translate(6 2)" />
+    <rect class="stone" x="42" y="2" width="76" height="110" /><rect class="room" x="49" y="9" width="62" height="15" />
+    <rect class="shutter" x="49" y="24" width="31" height="88" /><rect class="shutter" x="80" y="24" width="31" height="88" />
+    {[0, 1, 2].map((r) => <><rect class="slat" x="54" y={30 + r * 27} width="21" height="21" /><rect class="slat" x="85" y={30 + r * 27} width="21" height="21" /></>)}
+    <circle class="yellow" cx="76.6" cy="70" r="2.4" /><circle class="yellow" cx="83.4" cy="70" r="2.4" />
+  </>}
+
+  {of === 'now' && <>
+    <rect class="wood" x="18" y="88" width="124" height="16" />
+    <path class="arm" d="M52 88V66l16-20" /><path class="yellow" d="M62 36l22 13-8 8-18-11z" /><path class="stone" d="M42 84h20v4H42z" />
+    <rect class="white" x="72" y="83" width="40" height="5" /><rect class="cream" x="76" y="78" width="34" height="5" />
+    <path class="red" d="M118 74h14v14h-14z" /><path class="line" d="M132 77h4v7h-4M122 70c-2-3 2-4 0-7M128 70c-2-3 2-4 0-7" />
+    <path class="line" d="M96 26h34v28H96zM96 34h34M104 41h5M113 41h5M104 47h5" />
+  </>}
+
+  {of === 'uses' && <>
+    <path class="wrench" d="M52 74L44 44a10 10 0 1 1 12-6l9 30z" />
+    <path class="yellow" d="M84 46h9l-1 24h-7z" /><path class="line" d="M88.500 46V30" /><path class="stone thin" d="M86.500 26h4v8h-4z" />
+    <path class="wood" d="M106 40h24v9h-24zM115 49h6v24h-6z" />
+    <path class="line" d="M60 70V58h42v12" stroke-width="4" />
+    <rect class="red" x="34" y="70" width="94" height="32" /><path class="line" d="M34 80h94" /><rect class="yellow thin" x="75" y="76" width="12" height="9" />
+  </>}
+
+  {of === 'shut' && <>
+    <rect class="behind" x="18" y="18" width="124" height="86" />
+    <g class="watch"><circle class="yellow thin" cx="73.200" cy="62" r="2.600" /><circle class="yellow thin" cx="78.200" cy="62" r="1.500" /></g>
+    <g class="left"><rect class="shutter" x="18" y="18" width="62" height="86" />{Array.from({ length: 11 }, (_, i) => <path class="louvre" d={`M23 ${27 + i * 6.9}h52`} />)}</g>
+    <g class="right"><rect class="shutter" x="80" y="18" width="62" height="86" />{Array.from({ length: 11 }, (_, i) => <path class="louvre" d={`M85 ${27 + i * 6.9}h52`} />)}</g>
+  </>}
+
+  {!bare && <rect class="stone" x="5" y="103" width="150" height="8" />}
+  {stage && of === 'slate' && <><path class="cast" d="M136 114h24v6h-24z" /><rect class="stone" x="131" y="112" width="29" height="5" /></>}
+  {stage && <g transform={bare ? of === 'slate' ? 'translate(146 112)' : 'translate(142 104)' : 'translate(148 103)'}>
+    {stage === 'evergreen' && <path class="leaf" d="M0-12c-9 1-14-4-13-10 1-5 5-6 8-5 0-6 10-8 13-2 5-2 10 2 8 7 3 6-4 12-16 10z" />}
+    {stage === 'budding' && <><path class="line" d="M-1-10c-1-5-4-8-7-9M1-10c0-6 1-9 2-13M2-10c2-4 5-6 8-7" /><path class="leaf thin" d="M-2-12c-5 0-7-3-6-6 4 0 6 2 6 6zM3-12c5 0 8-2 8-5-4-1-7 1-8 5z" /><circle class="red thin" cx="-8" cy="-21" r="3.600" /><circle class="red thin" cx="3" cy="-25" r="3.800" /><circle class="red thin" cx="11" cy="-19" r="3.400" /></>}
+    {stage === 'seedling' && <><path class="line" d="M0-10v-8" /><path class="leaf thin" d="M0-17c-6 0-8-3-8-6 5-1 8 2 8 6zM0-18c0-5 3-7 7-7 0 5-3 7-7 7z" /></>}
+    <path class="roof" d="M-8-12H8L6 0H-6z" />
+  </g>}
+</svg>

@@ -1,0 +1,29 @@
+---
+import '../../../styles/list.css';
+import { bothLanguages, langOf } from '../../../data/langs';
+import { to } from '../../../data/links';
+import { projects } from '../../../data/projects';
+import { strings } from '../../../data/strings';
+import Page from '../../../components/Page.astro';
+import Pane from '../../../components/Pane.astro';
+export const getStaticPaths = bothLanguages;
+const lang = langOf(Astro.params.lang);
+const s = strings[lang];
+const order = ['tegola', 'sudoku', 'palette', 'color', 'wayl', 'hints', 'slate', 'poesie'].map((slug) => projects.find((p) => p.slug === slug)!);
+const story: Record<string, string> = { sudoku: '/projects/sudoku/', tegola: '/projects/tegola/', wayl: '/apps/wayl/case' };
+---
+<Page lang={lang} path="/projects/" title={s.projects} description={s.projectsDesc}>
+  <main id="content" class="list">
+    <header class="wrap"><h1>{s.projects}</h1><p>{s.projectsLede}</p></header>
+    <ul class="wrap">
+      {order.map((p) => <li>
+        <a data-row href={p.path.startsWith('/') ? to(lang, p.path) : p.path}>
+          <Pane of={p.slug} stage={p.stage} />
+          <span class="who"><strong style={`view-transition-name: t-${p.slug}`}>{p.name}</strong><span>{p.tagline[lang]}</span></span>
+          <span class="where">{s[`runs_${p.slug}` as keyof typeof s]}, {s[p.stage]}</span>
+        </a>
+        {story[p.slug] && <a class="more" href={to(lang, story[p.slug])}>{s.how}</a>}
+      </li>)}
+    </ul>
+  </main>
+</Page>

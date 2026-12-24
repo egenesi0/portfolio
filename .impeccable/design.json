@@ -1,0 +1,1335 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-24T17:43:38Z",
+  "title": "Design System: egenesio.com",
+  "extensions": {
+    "colorMeta": {
+      "sky": {
+        "role": "secondary",
+        "displayName": "Sky green",
+        "canonical": "#8fd19e",
+        "tonalRamp": [
+          "oklch(15% 0.037 151)",
+          "oklch(26% 0.065 151)",
+          "oklch(38% 0.093 151)",
+          "oklch(49% 0.098 151)",
+          "oklch(61% 0.098 151)",
+          "oklch(72% 0.091 151)",
+          "oklch(84% 0.054 151)",
+          "oklch(95% 0.016 151)"
+        ],
+        "night": "#1b2a4e"
+      },
+      "sky-night": {
+        "role": "secondary",
+        "displayName": "Night sky blue",
+        "canonical": "#1b2a4e",
+        "tonalRamp": [
+          "oklch(15% 0.026 265)",
+          "oklch(26% 0.045 265)",
+          "oklch(38% 0.065 265)",
+          "oklch(49% 0.069 265)",
+          "oklch(61% 0.069 265)",
+          "oklch(72% 0.064 265)",
+          "oklch(84% 0.038 265)",
+          "oklch(95% 0.011 265)"
+        ]
+      },
+      "wall": {
+        "role": "primary",
+        "displayName": "Plaster yellow",
+        "canonical": "#f5b83d",
+        "tonalRamp": [
+          "oklch(15% 0.056 81)",
+          "oklch(26% 0.099 81)",
+          "oklch(38% 0.142 81)",
+          "oklch(49% 0.150 81)",
+          "oklch(61% 0.150 81)",
+          "oklch(72% 0.139 81)",
+          "oklch(84% 0.082 81)",
+          "oklch(95% 0.025 81)"
+        ],
+        "night": "#3f4a86"
+      },
+      "wall-night": {
+        "role": "primary",
+        "displayName": "Moonlit plaster",
+        "canonical": "#3f4a86",
+        "tonalRamp": [
+          "oklch(15% 0.037 274)",
+          "oklch(26% 0.066 274)",
+          "oklch(38% 0.094 274)",
+          "oklch(49% 0.100 274)",
+          "oklch(61% 0.100 274)",
+          "oklch(72% 0.093 274)",
+          "oklch(84% 0.055 274)",
+          "oklch(95% 0.017 274)"
+        ]
+      },
+      "trim": {
+        "role": "neutral",
+        "displayName": "Pale moulding",
+        "canonical": "#ffe2a1",
+        "tonalRamp": [
+          "oklch(15% 0.033 87)",
+          "oklch(26% 0.058 87)",
+          "oklch(38% 0.083 87)",
+          "oklch(49% 0.088 87)",
+          "oklch(61% 0.088 87)",
+          "oklch(72% 0.082 87)",
+          "oklch(84% 0.048 87)",
+          "oklch(95% 0.015 87)"
+        ],
+        "night": "#56619c"
+      },
+      "trim-night": {
+        "role": "neutral",
+        "displayName": "Moonlit moulding",
+        "canonical": "#56619c",
+        "tonalRamp": [
+          "oklch(15% 0.035 275)",
+          "oklch(26% 0.062 275)",
+          "oklch(38% 0.089 275)",
+          "oklch(49% 0.095 275)",
+          "oklch(61% 0.095 275)",
+          "oklch(72% 0.088 275)",
+          "oklch(84% 0.052 275)",
+          "oklch(95% 0.016 275)"
+        ]
+      },
+      "shade": {
+        "role": "neutral",
+        "displayName": "Shaded plaster",
+        "canonical": "#d98f2b",
+        "tonalRamp": [
+          "oklch(15% 0.053 69)",
+          "oklch(26% 0.093 69)",
+          "oklch(38% 0.133 69)",
+          "oklch(49% 0.140 69)",
+          "oklch(61% 0.140 69)",
+          "oklch(72% 0.130 69)",
+          "oklch(84% 0.077 69)",
+          "oklch(95% 0.023 69)"
+        ],
+        "night": "#2f376b"
+      },
+      "shade-night": {
+        "role": "neutral",
+        "displayName": "Night shade",
+        "canonical": "#2f376b",
+        "tonalRamp": [
+          "oklch(15% 0.034 274)",
+          "oklch(26% 0.059 274)",
+          "oklch(38% 0.085 274)",
+          "oklch(49% 0.090 274)",
+          "oklch(61% 0.090 274)",
+          "oklch(72% 0.083 274)",
+          "oklch(84% 0.049 274)",
+          "oklch(95% 0.015 274)"
+        ]
+      },
+      "stone": {
+        "role": "neutral",
+        "displayName": "Warm stone",
+        "canonical": "#e9dfc6",
+        "tonalRamp": [
+          "oklch(15% 0.013 89)",
+          "oklch(26% 0.023 89)",
+          "oklch(38% 0.033 89)",
+          "oklch(49% 0.035 89)",
+          "oklch(61% 0.035 89)",
+          "oklch(72% 0.032 89)",
+          "oklch(84% 0.019 89)",
+          "oklch(95% 0.006 89)"
+        ],
+        "night": "#4f5984"
+      },
+      "stone-night": {
+        "role": "neutral",
+        "displayName": "Moonlit stone",
+        "canonical": "#4f5984",
+        "tonalRamp": [
+          "oklch(15% 0.027 273)",
+          "oklch(26% 0.047 273)",
+          "oklch(38% 0.067 273)",
+          "oklch(49% 0.071 273)",
+          "oklch(61% 0.071 273)",
+          "oklch(72% 0.066 273)",
+          "oklch(84% 0.039 273)",
+          "oklch(95% 0.012 273)"
+        ]
+      },
+      "road": {
+        "role": "neutral",
+        "displayName": "Road grey",
+        "canonical": "#9a90a6",
+        "tonalRamp": [
+          "oklch(15% 0.013 306)",
+          "oklch(26% 0.022 306)",
+          "oklch(38% 0.032 306)",
+          "oklch(49% 0.034 306)",
+          "oklch(61% 0.034 306)",
+          "oklch(72% 0.032 306)",
+          "oklch(84% 0.019 306)",
+          "oklch(95% 0.006 306)"
+        ],
+        "night": "#33365f"
+      },
+      "road-night": {
+        "role": "neutral",
+        "displayName": "Night road",
+        "canonical": "#33365f",
+        "tonalRamp": [
+          "oklch(15% 0.027 279)",
+          "oklch(26% 0.047 279)",
+          "oklch(38% 0.067 279)",
+          "oklch(49% 0.071 279)",
+          "oklch(61% 0.071 279)",
+          "oklch(72% 0.066 279)",
+          "oklch(84% 0.039 279)",
+          "oklch(95% 0.012 279)"
+        ]
+      },
+      "page": {
+        "role": "neutral",
+        "displayName": "Pale green ground",
+        "canonical": "#e6f4e8",
+        "tonalRamp": [
+          "oklch(15% 0.008 150)",
+          "oklch(26% 0.014 150)",
+          "oklch(38% 0.021 150)",
+          "oklch(49% 0.022 150)",
+          "oklch(61% 0.022 150)",
+          "oklch(72% 0.020 150)",
+          "oklch(84% 0.012 150)",
+          "oklch(95% 0.004 150)"
+        ],
+        "night": "#141b38"
+      },
+      "page-night": {
+        "role": "neutral",
+        "displayName": "Night ground",
+        "canonical": "#141b38",
+        "tonalRamp": [
+          "oklch(15% 0.021 271)",
+          "oklch(26% 0.037 271)",
+          "oklch(38% 0.054 271)",
+          "oklch(49% 0.057 271)",
+          "oklch(61% 0.057 271)",
+          "oklch(72% 0.053 271)",
+          "oklch(84% 0.031 271)",
+          "oklch(95% 0.009 271)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Violet black ink",
+        "canonical": "#1d1633",
+        "tonalRamp": [
+          "oklch(15% 0.021 293)",
+          "oklch(26% 0.036 293)",
+          "oklch(38% 0.052 293)",
+          "oklch(49% 0.055 293)",
+          "oklch(61% 0.055 293)",
+          "oklch(72% 0.051 293)",
+          "oklch(84% 0.030 293)",
+          "oklch(95% 0.009 293)"
+        ],
+        "night": "#100d22"
+      },
+      "ink-night": {
+        "role": "neutral",
+        "displayName": "Night ink",
+        "canonical": "#100d22",
+        "tonalRamp": [
+          "oklch(15% 0.016 288)",
+          "oklch(26% 0.028 288)",
+          "oklch(38% 0.040 288)",
+          "oklch(49% 0.042 288)",
+          "oklch(61% 0.042 288)",
+          "oklch(72% 0.039 288)",
+          "oklch(84% 0.023 288)",
+          "oklch(95% 0.007 288)"
+        ]
+      },
+      "edge": {
+        "role": "neutral",
+        "displayName": "Picture edge",
+        "canonical": "#1d1633",
+        "tonalRamp": [
+          "oklch(15% 0.021 293)",
+          "oklch(26% 0.036 293)",
+          "oklch(38% 0.052 293)",
+          "oklch(49% 0.055 293)",
+          "oklch(61% 0.055 293)",
+          "oklch(72% 0.051 293)",
+          "oklch(84% 0.030 293)",
+          "oklch(95% 0.009 293)"
+        ],
+        "night": "#56619c"
+      },
+      "edge-night": {
+        "role": "neutral",
+        "displayName": "Picture edge at night",
+        "canonical": "#56619c",
+        "tonalRamp": [
+          "oklch(15% 0.035 275)",
+          "oklch(26% 0.062 275)",
+          "oklch(38% 0.089 275)",
+          "oklch(49% 0.095 275)",
+          "oklch(61% 0.095 275)",
+          "oklch(72% 0.088 275)",
+          "oklch(84% 0.052 275)",
+          "oklch(95% 0.016 275)"
+        ]
+      },
+      "text": {
+        "role": "neutral",
+        "displayName": "Violet black text",
+        "canonical": "#1d1633",
+        "tonalRamp": [
+          "oklch(15% 0.021 293)",
+          "oklch(26% 0.036 293)",
+          "oklch(38% 0.052 293)",
+          "oklch(49% 0.055 293)",
+          "oklch(61% 0.055 293)",
+          "oklch(72% 0.051 293)",
+          "oklch(84% 0.030 293)",
+          "oklch(95% 0.009 293)"
+        ],
+        "night": "#fff1cf"
+      },
+      "text-night": {
+        "role": "neutral",
+        "displayName": "Cream text",
+        "canonical": "#fff1cf",
+        "tonalRamp": [
+          "oklch(15% 0.018 88)",
+          "oklch(26% 0.031 88)",
+          "oklch(38% 0.044 88)",
+          "oklch(49% 0.047 88)",
+          "oklch(61% 0.047 88)",
+          "oklch(72% 0.043 88)",
+          "oklch(84% 0.026 88)",
+          "oklch(95% 0.008 88)"
+        ]
+      },
+      "quiet": {
+        "role": "neutral",
+        "displayName": "Quiet violet",
+        "canonical": "#4d4663",
+        "tonalRamp": [
+          "oklch(15% 0.018 295)",
+          "oklch(26% 0.032 295)",
+          "oklch(38% 0.046 295)",
+          "oklch(49% 0.048 295)",
+          "oklch(61% 0.048 295)",
+          "oklch(72% 0.045 295)",
+          "oklch(84% 0.027 295)",
+          "oklch(95% 0.008 295)"
+        ],
+        "night": "#c9c4d6"
+      },
+      "quiet-night": {
+        "role": "neutral",
+        "displayName": "Quiet lilac",
+        "canonical": "#c9c4d6",
+        "tonalRamp": [
+          "oklch(15% 0.010 299)",
+          "oklch(26% 0.017 299)",
+          "oklch(38% 0.024 299)",
+          "oklch(49% 0.025 299)",
+          "oklch(61% 0.025 299)",
+          "oklch(72% 0.024 299)",
+          "oklch(84% 0.014 299)",
+          "oklch(95% 0.004 299)"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Thin divider",
+        "canonical": "#1d163333",
+        "tonalRamp": [
+          "oklch(15% 0.021 293)",
+          "oklch(26% 0.036 293)",
+          "oklch(38% 0.052 293)",
+          "oklch(49% 0.055 293)",
+          "oklch(61% 0.055 293)",
+          "oklch(72% 0.051 293)",
+          "oklch(84% 0.030 293)",
+          "oklch(95% 0.009 293)"
+        ],
+        "night": "#fff1cf38"
+      },
+      "rule-night": {
+        "role": "neutral",
+        "displayName": "Thin divider at night",
+        "canonical": "#fff1cf38",
+        "tonalRamp": [
+          "oklch(15% 0.018 88)",
+          "oklch(26% 0.031 88)",
+          "oklch(38% 0.044 88)",
+          "oklch(49% 0.047 88)",
+          "oklch(61% 0.047 88)",
+          "oklch(72% 0.043 88)",
+          "oklch(84% 0.026 88)",
+          "oklch(95% 0.008 88)"
+        ]
+      },
+      "plate": {
+        "role": "neutral",
+        "displayName": "Violet black plate",
+        "canonical": "#1d1633",
+        "tonalRamp": [
+          "oklch(15% 0.021 293)",
+          "oklch(26% 0.036 293)",
+          "oklch(38% 0.052 293)",
+          "oklch(49% 0.055 293)",
+          "oklch(61% 0.055 293)",
+          "oklch(72% 0.051 293)",
+          "oklch(84% 0.030 293)",
+          "oklch(95% 0.009 293)"
+        ],
+        "night": "#ffd27a"
+      },
+      "plate-night": {
+        "role": "tertiary",
+        "displayName": "Lamp yellow plate",
+        "canonical": "#ffd27a",
+        "tonalRamp": [
+          "oklch(15% 0.044 83)",
+          "oklch(26% 0.078 83)",
+          "oklch(38% 0.112 83)",
+          "oklch(49% 0.118 83)",
+          "oklch(61% 0.118 83)",
+          "oklch(72% 0.110 83)",
+          "oklch(84% 0.065 83)",
+          "oklch(95% 0.020 83)"
+        ]
+      },
+      "on-plate": {
+        "role": "neutral",
+        "displayName": "Cream on plate",
+        "canonical": "#ffe2a1",
+        "tonalRamp": [
+          "oklch(15% 0.033 87)",
+          "oklch(26% 0.058 87)",
+          "oklch(38% 0.083 87)",
+          "oklch(49% 0.088 87)",
+          "oklch(61% 0.088 87)",
+          "oklch(72% 0.082 87)",
+          "oklch(84% 0.048 87)",
+          "oklch(95% 0.015 87)"
+        ],
+        "night": "#1d1633"
+      },
+      "on-plate-night": {
+        "role": "neutral",
+        "displayName": "Ink on plate",
+        "canonical": "#1d1633",
+        "tonalRamp": [
+          "oklch(15% 0.021 293)",
+          "oklch(26% 0.036 293)",
+          "oklch(38% 0.052 293)",
+          "oklch(49% 0.055 293)",
+          "oklch(61% 0.055 293)",
+          "oklch(72% 0.051 293)",
+          "oklch(84% 0.030 293)",
+          "oklch(95% 0.009 293)"
+        ]
+      },
+      "leaf": {
+        "role": "tertiary",
+        "displayName": "Shutter green",
+        "canonical": "#1c5c44",
+        "tonalRamp": [
+          "oklch(15% 0.029 164)",
+          "oklch(26% 0.050 164)",
+          "oklch(38% 0.072 164)",
+          "oklch(49% 0.076 164)",
+          "oklch(61% 0.076 164)",
+          "oklch(72% 0.071 164)",
+          "oklch(84% 0.042 164)",
+          "oklch(95% 0.013 164)"
+        ],
+        "night": "#a4dcae"
+      },
+      "leaf-night": {
+        "role": "tertiary",
+        "displayName": "Pale leaf green",
+        "canonical": "#a4dcae",
+        "tonalRamp": [
+          "oklch(15% 0.032 150)",
+          "oklch(26% 0.057 150)",
+          "oklch(38% 0.081 150)",
+          "oklch(49% 0.086 150)",
+          "oklch(61% 0.086 150)",
+          "oklch(72% 0.080 150)",
+          "oklch(84% 0.047 150)",
+          "oklch(95% 0.014 150)"
+        ]
+      },
+      "roof": {
+        "role": "tertiary",
+        "displayName": "Roof tile red",
+        "canonical": "#d9573a",
+        "tonalRamp": [
+          "oklch(15% 0.064 34)",
+          "oklch(26% 0.112 34)",
+          "oklch(38% 0.160 34)",
+          "oklch(49% 0.170 34)",
+          "oklch(61% 0.170 34)",
+          "oklch(72% 0.157 34)",
+          "oklch(84% 0.093 34)",
+          "oklch(95% 0.028 34)"
+        ],
+        "night": "#7a3c5c"
+      },
+      "roof-night": {
+        "role": "tertiary",
+        "displayName": "Night roof",
+        "canonical": "#7a3c5c",
+        "tonalRamp": [
+          "oklch(15% 0.036 349)",
+          "oklch(26% 0.063 349)",
+          "oklch(38% 0.090 349)",
+          "oklch(49% 0.095 349)",
+          "oklch(61% 0.095 349)",
+          "oklch(72% 0.088 349)",
+          "oklch(84% 0.052 349)",
+          "oklch(95% 0.016 349)"
+        ]
+      },
+      "plaque": {
+        "role": "neutral",
+        "displayName": "Plaque cream",
+        "canonical": "#fff6e2",
+        "tonalRamp": [
+          "oklch(15% 0.010 87)",
+          "oklch(26% 0.018 87)",
+          "oklch(38% 0.026 87)",
+          "oklch(49% 0.028 87)",
+          "oklch(61% 0.028 87)",
+          "oklch(72% 0.026 87)",
+          "oklch(84% 0.015 87)",
+          "oklch(95% 0.005 87)"
+        ],
+        "night": "#39426c"
+      },
+      "plaque-night": {
+        "role": "neutral",
+        "displayName": "Plaque blue",
+        "canonical": "#39426c",
+        "tonalRamp": [
+          "oklch(15% 0.027 273)",
+          "oklch(26% 0.048 273)",
+          "oklch(38% 0.068 273)",
+          "oklch(49% 0.072 273)",
+          "oklch(61% 0.072 273)",
+          "oklch(72% 0.067 273)",
+          "oklch(84% 0.040 273)",
+          "oklch(95% 0.012 273)"
+        ]
+      },
+      "screen": {
+        "role": "neutral",
+        "displayName": "Black green screen",
+        "canonical": "#12241c",
+        "tonalRamp": [
+          "oklch(15% 0.011 164)",
+          "oklch(26% 0.019 164)",
+          "oklch(38% 0.027 164)",
+          "oklch(49% 0.029 164)",
+          "oklch(61% 0.029 164)",
+          "oklch(72% 0.027 164)",
+          "oklch(84% 0.016 164)",
+          "oklch(95% 0.005 164)"
+        ]
+      },
+      "screen-text": {
+        "role": "neutral",
+        "displayName": "Screen green",
+        "canonical": "#a8f0b8",
+        "tonalRamp": [
+          "oklch(15% 0.039 151)",
+          "oklch(26% 0.069 151)",
+          "oklch(38% 0.099 151)",
+          "oklch(49% 0.105 151)",
+          "oklch(61% 0.105 151)",
+          "oklch(72% 0.098 151)",
+          "oklch(84% 0.058 151)",
+          "oklch(95% 0.018 151)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The name on the roof."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "The title of a page."
+      },
+      "name": {
+        "displayName": "Name",
+        "purpose": "A project beside its window."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "A section of long text."
+      },
+      "subtitle": {
+        "displayName": "Subtitle",
+        "purpose": "A smaller heading in Ronzino."
+      },
+      "statement": {
+        "displayName": "Statement",
+        "purpose": "The one sentence in the sky."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "The line under a name."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Everything else."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Links in the bar."
+      },
+      "code": {
+        "displayName": "Code",
+        "purpose": "The terminal."
+      }
+    },
+    "shadows": [
+      {
+        "name": "quiet-outline",
+        "value": "inset 0 0 0 2px currentColor",
+        "purpose": "the edge of a quiet button and of the menu button."
+      },
+      {
+        "name": "main-button-hover",
+        "value": "inset 0 0 0 2px var(--plate), inset 0 0 0 4px var(--on-plate)",
+        "purpose": "a line inside the plate, as on an enamel sign."
+      },
+      {
+        "name": "quiet-button-hover",
+        "value": "inset 0 0 0 4px currentColor",
+        "purpose": "the outline gets thicker."
+      },
+      {
+        "name": "flat-window-frame",
+        "value": "0 0 0 2px var(--ink), 0 0 0 12px var(--stone), 0 0 0 14px var(--ink)",
+        "purpose": "ink, stone, ink around a window before the drawing is up."
+      }
+    ],
+    "motion": [
+      {
+        "name": "out",
+        "value": "cubic-bezier(0.23, 1, 0.32, 1)",
+        "purpose": "Press, hover, menu and page changes."
+      },
+      {
+        "name": "in-out",
+        "value": "cubic-bezier(0.77, 0, 0.175, 1)",
+        "purpose": "Things that travel, the sunset included."
+      },
+      {
+        "name": "press",
+        "value": "160ms cubic-bezier(0.23, 1, 0.32, 1)",
+        "purpose": "Press feedback on controls."
+      },
+      {
+        "name": "menu-open",
+        "value": "200ms cubic-bezier(0.23, 1, 0.32, 1)",
+        "purpose": "Phone menu coming down."
+      },
+      {
+        "name": "menu-close",
+        "value": "140ms cubic-bezier(0.23, 1, 0.32, 1)",
+        "purpose": "Phone menu going up."
+      },
+      {
+        "name": "page-fade",
+        "value": "180ms cubic-bezier(0.23, 1, 0.32, 1)",
+        "purpose": "One page becomes the next."
+      },
+      {
+        "name": "page-travel",
+        "value": "240ms cubic-bezier(0.23, 1, 0.32, 1)",
+        "purpose": "A project name or the bar moving between pages."
+      },
+      {
+        "name": "icon",
+        "value": "280ms cubic-bezier(0.23, 1, 0.32, 1)",
+        "purpose": "Sun and moon icon."
+      },
+      {
+        "name": "colour",
+        "value": "240ms linear",
+        "purpose": "Page colours when the house is not in view, and a new coat of paint."
+      },
+      {
+        "name": "sunset",
+        "value": "1.5s, in and out",
+        "purpose": "The one long moment: day to night with the house in view."
+      },
+      {
+        "name": "opening",
+        "value": "1.05s, quartic ease out",
+        "purpose": "First opening of the house in a browser session."
+      },
+      {
+        "name": "reduced-hour",
+        "value": "200ms linear",
+        "purpose": "Day to night with reduced motion. The shadows go straight to their place."
+      },
+      {
+        "name": "keyboard",
+        "value": "0ms",
+        "purpose": "Theme, links and row moves made from the keyboard."
+      },
+      {
+        "name": "spring-default",
+        "value": "stiffness 170, damping 20",
+        "purpose": "Default for moving parts of the house."
+      },
+      {
+        "name": "spring-lean",
+        "value": "stiffness 60, damping 13",
+        "purpose": "The viewer leaning with the pointer."
+      },
+      {
+        "name": "spring-lamp",
+        "value": "stiffness 220, damping 26",
+        "purpose": "Lamps going on and off."
+      },
+      {
+        "name": "spring-tile",
+        "value": "stiffness 260, damping 17",
+        "purpose": "Roof tiles lifting."
+      },
+      {
+        "name": "spring-door",
+        "value": "stiffness 42, damping 11",
+        "purpose": "The street door."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "two-windows",
+        "value": "700px"
+      },
+      {
+        "name": "menu",
+        "value": "820px"
+      },
+      {
+        "name": "stack",
+        "value": "900px"
+      },
+      {
+        "name": "tighten",
+        "value": "1180px"
+      },
+      {
+        "name": "phone-sideways",
+        "value": "(min-width: 600px) and (max-width: 900px) and (max-height: 500px)"
+      }
+    ],
+    "themes": {
+      "day": {
+        "sky": "#8fd19e",
+        "wall": "#f5b83d",
+        "trim": "#ffe2a1",
+        "shade": "#d98f2b",
+        "stone": "#e9dfc6",
+        "road": "#9a90a6",
+        "page": "#e6f4e8",
+        "ink": "#1d1633",
+        "edge": "#1d1633",
+        "text": "#1d1633",
+        "quiet": "#4d4663",
+        "rule": "#1d163333",
+        "plate": "#1d1633",
+        "on-plate": "#ffe2a1",
+        "leaf": "#1c5c44",
+        "roof": "#d9573a",
+        "plaque": "#fff6e2",
+        "screen": "#12241c",
+        "screen-text": "#a8f0b8"
+      },
+      "night": {
+        "sky": "#1b2a4e",
+        "wall": "#3f4a86",
+        "trim": "#56619c",
+        "shade": "#2f376b",
+        "stone": "#4f5984",
+        "road": "#33365f",
+        "page": "#141b38",
+        "ink": "#100d22",
+        "edge": "#56619c",
+        "text": "#fff1cf",
+        "quiet": "#c9c4d6",
+        "rule": "#fff1cf38",
+        "plate": "#ffd27a",
+        "on-plate": "#1d1633",
+        "leaf": "#a4dcae",
+        "roof": "#7a3c5c",
+        "plaque": "#39426c"
+      }
+    },
+    "drawing": {
+      "source": "src/casa/paints.ts",
+      "tones": [
+        "day in the sun",
+        "day in the shade",
+        "night in the moonlight",
+        "night in the shade",
+        "lit by a lamp"
+      ],
+      "paints": {
+        "wall": [
+          "#f5b83d",
+          "#d98f2b",
+          "#3f4a86",
+          "#2f376b",
+          "#f7b65a"
+        ],
+        "wallTrim": [
+          "#ffe2a1",
+          "#eab45c",
+          "#56619c",
+          "#3d4678",
+          "#ffd48a"
+        ],
+        "plaster": [
+          "#e69a4d",
+          "#c4753a",
+          "#4a4b80",
+          "#363766",
+          "#e79a55"
+        ],
+        "stone": [
+          "#e9dfc6",
+          "#b8a58e",
+          "#4f5984",
+          "#39426c",
+          "#f2d3a0"
+        ],
+        "stoneDark": [
+          "#b9ab93",
+          "#8d7a6d",
+          "#454e78",
+          "#333b62",
+          "#c9a274"
+        ],
+        "plaque": [
+          "#fff6e2",
+          "#e2cfb4",
+          "#39426c",
+          "#2c345c",
+          "#fff0cc"
+        ],
+        "road": [
+          "#9a90a6",
+          "#7b7089",
+          "#33365f",
+          "#282a50",
+          "#9a90a6"
+        ],
+        "shutter": [
+          "#20644b",
+          "#134233",
+          "#1a3f4b",
+          "#122c3a",
+          "#2c7a55"
+        ],
+        "shutterEdge": [
+          "#2f7d5f",
+          "#1a5140",
+          "#235060",
+          "#183a49",
+          "#3f9068"
+        ],
+        "iron": [
+          "#1d1633",
+          "#1d1633",
+          "#100d22",
+          "#100d22",
+          "#2a1c33"
+        ],
+        "roof": [
+          "#d9573a",
+          "#a93a34",
+          "#7a3c5c",
+          "#552a4c",
+          "#e8703f"
+        ],
+        "roofLight": [
+          "#e76f48",
+          "#bb4637",
+          "#874766",
+          "#613053",
+          "#f28a52"
+        ],
+        "roofUnder": [
+          "#6b2a33",
+          "#4a1f2e",
+          "#3a1f3c",
+          "#2a1731",
+          "#8a3c32"
+        ],
+        "hole": [
+          "#2b1a38",
+          "#2b1a38",
+          "#17112a",
+          "#17112a",
+          "#4b2a33"
+        ],
+        "sign": [
+          "#1d1633",
+          "#1d1633",
+          "#ffd27a",
+          "#ffd27a",
+          "#ffd27a"
+        ],
+        "signSide": [
+          "#2f7d5f",
+          "#1a5140",
+          "#c9713c",
+          "#8f4a3c",
+          "#e08a44"
+        ],
+        "room": [
+          "#3c3358",
+          "#2a2342",
+          "#231f42",
+          "#1a1734",
+          "#f2a24e"
+        ],
+        "roomBack": [
+          "#4b4068",
+          "#3a3155",
+          "#2a2650",
+          "#211d42",
+          "#ffc873"
+        ],
+        "roomFloor": [
+          "#5c4a63",
+          "#43365a",
+          "#2c264c",
+          "#221d3e",
+          "#cf7f45"
+        ],
+        "glass": [
+          "#cfeee0",
+          "#9bcdbd",
+          "#33406f",
+          "#28335c",
+          "#ffe3a6"
+        ],
+        "paper": [
+          "#fff6e2",
+          "#e2cfb4",
+          "#8790b8",
+          "#626b97",
+          "#fff0cc"
+        ],
+        "wood": [
+          "#a8643b",
+          "#7d432f",
+          "#4c3452",
+          "#382742",
+          "#c07a42"
+        ],
+        "leaf": [
+          "#3f8f5b",
+          "#256648",
+          "#22505a",
+          "#183a48",
+          "#57a35f"
+        ],
+        "leafLight": [
+          "#8fd19e",
+          "#58a878",
+          "#33707a",
+          "#245362",
+          "#a8dc93"
+        ],
+        "red": [
+          "#e0452f",
+          "#a92d31",
+          "#7d3057",
+          "#58214a",
+          "#f05c37"
+        ],
+        "blue": [
+          "#3d63c9",
+          "#2b4493",
+          "#33479a",
+          "#25346f",
+          "#5a7be0"
+        ],
+        "denim": [
+          "#9db8f2",
+          "#6d8bd2",
+          "#3d56ad",
+          "#2c3f82",
+          "#b4c9f5"
+        ],
+        "yellow": [
+          "#ffd046",
+          "#e09c2a",
+          "#b98a4e",
+          "#83603f",
+          "#ffdf7a"
+        ],
+        "white": [
+          "#fffaf0",
+          "#dccbb6",
+          "#a3abd0",
+          "#747da9",
+          "#fff4d8"
+        ],
+        "skyFar": [
+          "#81c892",
+          "#81c892",
+          "#22345f",
+          "#22345f",
+          "#22345f"
+        ],
+        "skyNear": [
+          "#6fb983",
+          "#6fb983",
+          "#1a2850",
+          "#1a2850",
+          "#1a2850"
+        ],
+        "cloud": [
+          "#b9e4c0",
+          "#b9e4c0",
+          "#2a3c69",
+          "#2a3c69",
+          "#2a3c69"
+        ],
+        "moon": [
+          "#8fd19e",
+          "#8fd19e",
+          "#fff1cf",
+          "#fff1cf",
+          "#fff1cf"
+        ],
+        "screen": [
+          "#12241c",
+          "#12241c",
+          "#0e1d18",
+          "#0e1d18",
+          "#12241c"
+        ],
+        "vinyl": [
+          "#1d1633",
+          "#1d1633",
+          "#17112a",
+          "#17112a",
+          "#1d1633"
+        ],
+        "vinylShine": [
+          "#4a4166",
+          "#3a3155",
+          "#332c52",
+          "#282143",
+          "#5a4a66"
+        ],
+        "led": [
+          "#8fd19e",
+          "#8fd19e",
+          "#a8f0b8",
+          "#a8f0b8",
+          "#a8f0b8"
+        ],
+        "pane": [
+          "#e0755f",
+          "#b55a4a",
+          "#7d4a58",
+          "#5c3746",
+          "#ec8068"
+        ],
+        "paneOdd": [
+          "#f0907a",
+          "#c26f5f",
+          "#8a5764",
+          "#66404f",
+          "#f79a84"
+        ],
+        "stripe1": [
+          "#8fd19e",
+          "#6fae80",
+          "#4f7f7a",
+          "#3a6166",
+          "#a2dba6"
+        ],
+        "stripe2": [
+          "#1b4332",
+          "#14342a",
+          "#173540",
+          "#102832",
+          "#2a5a42"
+        ],
+        "stripe3": [
+          "#f5b83d",
+          "#d98f2b",
+          "#8a6a55",
+          "#675046",
+          "#ffcb66"
+        ],
+        "stripe4": [
+          "#d9573a",
+          "#a93a34",
+          "#7a3c5c",
+          "#552a4c",
+          "#ec6d48"
+        ],
+        "stripe5": [
+          "#fff1cf",
+          "#e0cba4",
+          "#8d91b4",
+          "#686d95",
+          "#fff4da"
+        ],
+        "teal": [
+          "#86d0c0",
+          "#4f9d95",
+          "#4f7fa0",
+          "#365c7f",
+          "#b9d9a8"
+        ],
+        "tealDark": [
+          "#4f9d95",
+          "#37767a",
+          "#365c7f",
+          "#264462",
+          "#86b58d"
+        ],
+        "orange": [
+          "#f08a3c",
+          "#c46a34",
+          "#9a5a55",
+          "#6e4048",
+          "#ff9f4a"
+        ],
+        "robot": [
+          "#3a3f5e",
+          "#272a45",
+          "#2a2e52",
+          "#1e213f",
+          "#4d4f6b"
+        ],
+        "robotEye": [
+          "#ff5a4a",
+          "#ff5a4a",
+          "#ff6a55",
+          "#ff6a55",
+          "#ff6a55"
+        ],
+        "catEye": [
+          "#ffd046",
+          "#ffd046",
+          "#c9f06a",
+          "#c9f06a",
+          "#ffd046"
+        ],
+        "cat": [
+          "#2a2140",
+          "#1d1633",
+          "#17122b",
+          "#100d22",
+          "#3a2b47"
+        ]
+      }
+    },
+    "states": [
+      {
+        "name": "absent",
+        "body": "The flat house: a plain sky, a patterned roof, coloured floors with ink lines between them, and stone frames around flat windows. This is what comes first on a page with the house, and what stays without JavaScript. Reading pages never set the attribute."
+      },
+      {
+        "name": "on",
+        "body": "The canvas is visible. Walls go at once, and the flat roof, frames and pictures fade in 240 ms. The real text and buttons stay on top."
+      },
+      {
+        "name": "off",
+        "body": "WebGL failed. The flat house stays. Lines about the games, window labels, number blocks, the button that paints the house and the cat are hidden. Text, links, the palette strip and the terminal remain."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The main action of a floor or page.",
+      "html": "<a class=\"ds-btn\" href=\"#\">See the projects</a>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 10px 20px; border: 0; border-radius: 4px; background: var(--plate); color: var(--on-plate); font-family: Ronzino, system-ui, sans-serif; font-size: 18px; font-weight: 500; line-height: 1.2; text-decoration: none; cursor: pointer; transition: transform 160ms var(--out), box-shadow 160ms var(--out); } @media (hover: hover) and (pointer: fine) { .ds-btn:hover { box-shadow: inset 0 0 0 2px var(--plate), inset 0 0 0 4px var(--on-plate); } } .ds-btn:active { transform: scale(0.97); } .ds-btn:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }"
+    },
+    {
+      "name": "Quiet Button",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "The second action beside the main one.",
+      "html": "<a class=\"ds-btn-quiet\" href=\"#\">Write to me</a>",
+      "css": ".ds-btn-quiet { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 10px 20px; border: 0; border-radius: 4px; background: none; color: var(--text); box-shadow: inset 0 0 0 2px currentColor; font-family: Ronzino, system-ui, sans-serif; font-size: 18px; font-weight: 500; line-height: 1.2; text-decoration: none; cursor: pointer; transition: transform 160ms var(--out), box-shadow 160ms var(--out); } @media (hover: hover) and (pointer: fine) { .ds-btn-quiet:hover { box-shadow: inset 0 0 0 4px currentColor; } } .ds-btn-quiet:active { transform: scale(0.97); } .ds-btn-quiet:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }"
+    },
+    {
+      "name": "Bar Links",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Links of the sticky bar. The current page has a 2px underline.",
+      "html": "<nav class=\"ds-bar\"><a href=\"#\" class=\"ds-mark\">eg</a><a href=\"#\" aria-current=\"page\">Projects</a><a href=\"#\">About</a><a href=\"#\">CV</a></nav>",
+      "css": ".ds-bar { display: flex; align-items: center; gap: 4px; height: 64px; padding: 0 20px; background: var(--sky); color: var(--text); font-family: Ronzino, system-ui, sans-serif; } .ds-bar a { display: flex; align-items: center; min-height: 44px; padding: 0 12px; color: inherit; font-size: 17px; font-weight: 500; text-decoration: underline transparent 2px; text-underline-offset: 6px; } .ds-bar .ds-mark { padding: 0; margin-right: 24px; font: 900 27px/1 Mattone, sans-serif; text-decoration: none; } .ds-bar a[aria-current] { text-decoration-color: currentColor; } @media (hover: hover) and (pointer: fine) { .ds-bar a:not(.ds-mark):hover { text-decoration-color: currentColor; } } .ds-bar a:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; border-radius: 3px; }"
+    },
+    {
+      "name": "Day and Night Switch",
+      "kind": "button",
+      "description": "Turns the day into night. The sun icon becomes a moon on the site.",
+      "html": "<button class=\"ds-hour\" type=\"button\" aria-label=\"Switch to night\"><svg viewBox=\"0 0 32 32\" width=\"28\" height=\"28\" aria-hidden=\"true\"><g stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\"><path d=\"M16 3.4v3.2\" transform=\"rotate(0 16 16)\"/><path d=\"M16 3.4v3.2\" transform=\"rotate(45 16 16)\"/><path d=\"M16 3.4v3.2\" transform=\"rotate(90 16 16)\"/><path d=\"M16 3.4v3.2\" transform=\"rotate(135 16 16)\"/><path d=\"M16 3.4v3.2\" transform=\"rotate(180 16 16)\"/><path d=\"M16 3.4v3.2\" transform=\"rotate(225 16 16)\"/><path d=\"M16 3.4v3.2\" transform=\"rotate(270 16 16)\"/><path d=\"M16 3.4v3.2\" transform=\"rotate(315 16 16)\"/></g><circle cx=\"16\" cy=\"16\" r=\"6.4\" fill=\"currentColor\"/></svg></button>",
+      "css": ".ds-hour { display: inline-grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 4px; background: none; color: var(--text); cursor: pointer; transition: transform 160ms var(--out); } .ds-hour:active { transform: scale(0.94); } .ds-hour:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }"
+    },
+    {
+      "name": "Palette Strip",
+      "kind": "chip",
+      "description": "Swatches with their values. A press copies the value.",
+      "html": "<ul class=\"ds-chips\"><li><button type=\"button\" style=\"--c:#8dd09d\">#8dd09d</button></li><li><button type=\"button\" style=\"--c:#1e4731\">#1e4731</button></li><li><button type=\"button\" style=\"--c:#f7b83d\">#f7b83d</button></li><li><button type=\"button\" style=\"--c:#dd5136\">#dd5136</button></li><li><button type=\"button\" style=\"--c:#f5e7c3\">#f5e7c3</button></li></ul>",
+      "css": ".ds-chips { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); max-width: 520px; margin: 0; padding: 0; list-style: none; } .ds-chips button { display: grid; gap: 8px; justify-items: start; width: 100%; padding: 0 0 4px; border: 0; background: none; color: var(--text); font-family: Ronzino, system-ui, sans-serif; font-size: 15px; font-variant-numeric: tabular-nums; cursor: copy; } .ds-chips button::before { content: ''; box-sizing: border-box; width: 100%; height: 52px; background: var(--c); border-block: 2px solid var(--ink); border-right: 2px solid var(--ink); transition: transform 160ms var(--out); transform-origin: 50% 100%; } .ds-chips li:first-child button::before { border-left: 2px solid var(--ink); } @media (hover: hover) and (pointer: fine) { .ds-chips button:hover::before { transform: scaleY(1.12); } } .ds-chips button:active::before { transform: scaleY(0.86); } .ds-chips button:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }"
+    },
+    {
+      "name": "Terminal Command",
+      "kind": "button",
+      "refersTo": "terminal-command",
+      "description": "Runs a sample command in the terminal window.",
+      "html": "<button class=\"ds-cmd\" type=\"button\">hints recs</button>",
+      "css": ".ds-cmd { min-height: 44px; padding: 0 16px; border: 0; border-radius: 4px; background: #12241c; color: #a8f0b8; font: 500 15px/1 ui-monospace, 'Cascadia Code', 'DejaVu Sans Mono', Menlo, Consolas, monospace; cursor: pointer; transition: transform 160ms var(--out); } .ds-cmd:active { transform: scale(0.97); } .ds-cmd:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }"
+    },
+    {
+      "name": "Flat Window",
+      "kind": "custom",
+      "description": "The small picture of a window. The room lights up when its link is pointed at or focused.",
+      "html": "<a class=\"ds-window\" href=\"#\" aria-label=\"hints\"><svg viewBox=\"0 0 160 124\" aria-hidden=\"true\"><path class=\"cast\" d=\"M14 14h144v104H14z\"/><rect class=\"stone\" x=\"6\" y=\"5\" width=\"148\" height=\"7\"/><rect class=\"stone\" x=\"11\" y=\"12\" width=\"138\" height=\"94\"/><rect class=\"room\" x=\"18\" y=\"18\" width=\"124\" height=\"86\"/><rect class=\"screen\" x=\"27\" y=\"26\" width=\"106\" height=\"70\"/><path class=\"glow\" d=\"M36 38l7 6-7 6M49 51h12\"/><path class=\"glow soft\" d=\"M36 63h40M84 63h34M36 72h28M72 72h22M36 81h46M90 81h18\"/><rect class=\"stone\" x=\"5\" y=\"103\" width=\"150\" height=\"8\"/></svg></a>",
+      "css": ".ds-window { display: block; width: 196px; } .ds-window svg { display: block; width: 100%; overflow: visible; } .ds-window :is(rect, path) { stroke: var(--ink); stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; transition: fill 200ms ease; } .ds-window .cast { fill: var(--shade); stroke: none; } .ds-window .stone { fill: var(--stone); } .ds-window .room { fill: #3c3358; } .ds-window .screen { fill: #12241c; } .ds-window .glow { fill: none; stroke: #a8f0b8; stroke-width: 2.6; } .ds-window .soft { stroke-width: 2.2; opacity: 0.55; } .ds-window:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; } .ds-window:hover .room, .ds-window:focus-visible .room { fill: #f2a24e; }"
+    },
+    {
+      "name": "Door Bell",
+      "kind": "custom",
+      "refersTo": "plaque",
+      "description": "A contact link on the plaque by the street door.",
+      "html": "<div class=\"ds-plaque\"><a class=\"ds-bell\" href=\"#\"><span>GitHub</span><small>egenesi0</small></a></div>",
+      "css": ".ds-plaque { max-width: 320px; padding: 36px 40px 40px; background: #fff6e2; } .ds-bell { display: grid; grid-template-columns: auto 1fr 24px; align-items: center; gap: 12px; min-height: 52px; border-bottom: 1.5px solid currentColor; color: #1d1633; font-family: Ronzino, system-ui, sans-serif; font-size: 18px; text-decoration: none; } .ds-bell span { font-weight: 500; } .ds-bell small { font-size: 16px; text-align: right; } .ds-bell::after { content: ''; box-sizing: border-box; width: 24px; height: 24px; border-radius: 50%; border: 2px solid currentColor; background: radial-gradient(currentColor 34%, transparent 36%); transition: transform 160ms var(--out); } .ds-bell:active::after { transform: scale(0.82); } .ds-bell:hover { background: linear-gradient(currentColor, currentColor) 0 100% / 100% 3px no-repeat; } .ds-bell:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Casa di Ringhiera",
+    "overview": "The site is one Milanese apartment house with iron railings. Its front is yellow plaster with stone frames, green shutters and a red tiled roof, under a green sky. Each project lives in a window. The name stands on the roof in sheet metal letters, like the old signs over Milan. At night the wall turns blue and the windows light up.\n\nThe house is a drawing with real depth. It is built in three.js from flat shapes and ink lines, and it stands exactly on the boxes of the page: one unit of the drawing is one CSS pixel on the wall. The page is the plan and the drawing follows it. All words, links and buttons are real HTML, so the site is complete without the drawing.\n\nPages for reading are quieter. They keep the bar, a strip of wall with its moulding and one flat window, then put the text on plain ground. Colour covers whole surfaces instead of marking small accents.",
+    "keyCharacteristics": [
+      "One house, one light, one ink.",
+      "Flat paint and real depth, with hatched shade.",
+      "Full surfaces of colour: sky, wall, stone, road.",
+      "Very heavy names in Mattone Black, calm text in Ronzino.",
+      "Day and night are both complete designs.",
+      "Square architecture, with small radii only on controls and pictures."
+    ],
+    "rules": [
+      {
+        "name": "The One Long Moment Rule",
+        "body": "The sunset is the one long change, 1.5 s. The sun goes down to the right, the shadows stretch, the moon comes up and the lamps go on one after another. A second press turns the sun back from where it is.",
+        "section": "overview"
+      },
+      {
+        "name": "The Keyboard Rule",
+        "body": "Keyboard shortcuts, theme changes, links and moves between rows happen at once. The page sets `data-quick` on the root for two frames, which turns off its transitions, and page changes skip their view transition. The springs inside the windows are the exception: a toy or a lamp worked from the keyboard still moves as an object.",
+        "section": "overview"
+      },
+      {
+        "name": "The Less Motion Rule",
+        "body": "With reduced motion the shadows go straight to their new place and the light changes in 200 ms. The house opens at full depth, the viewer does not lean, tiles, records and cloths stay still, terminal text is not typed, and names do not travel between pages. The phone menu fades in 140 ms. Short press feedback and the fade of the lamps stay.",
+        "section": "overview"
+      },
+      {
+        "name": "The Same Paint Rule",
+        "body": "The page's colour tokens for the house and the drawing's paints are the same values. Change one and change the other. A wall behind a paragraph and a wall in the drawing must not differ.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Clock Rule",
+        "body": "Page colours and paints change together. When the house is in view it holds the page's colour transitions and moves them itself, frame by frame. This is true of the sunset and of a new coat of paint.",
+        "section": "colors"
+      },
+      {
+        "name": "The Own Palette Rule",
+        "body": "The palette is the site's own and does not come from Tailwind's. This is a deliberate departure: the colours are the materials of one house.",
+        "section": "colors"
+      },
+      {
+        "name": "The Fixed Lightness Rule",
+        "body": "When a visitor paints the house with a generated palette, only hue and chroma follow it. Lightness is fixed in OKLCH, 0.82 for the wall and sky by day, 0.42 for the wall and 0.28 for the sky by night, so the text still reads.",
+        "section": "colors"
+      },
+      {
+        "name": "The Sign Rule",
+        "body": "Headings are heavier than 600, on purpose. The name is a sign on a roof, and every other name on the site belongs to it. Mattone has one weight here, 900.",
+        "section": "typography"
+      },
+      {
+        "name": "The Terminal Rule",
+        "body": "Monospace appears only in the hints terminal, its commands and inline code. Colour values, dates and labels are in Ronzino.",
+        "section": "typography"
+      },
+      {
+        "name": "The Sentence Case Rule",
+        "body": "Text is in sentence case with normal letter spacing. Project names keep their own spelling: hints, poesie, WAYL.",
+        "section": "typography"
+      },
+      {
+        "name": "The 44 Rule",
+        "body": "Anything to press is at least 44 px high and wide. Main buttons are 48px high. Links inside a sentence are the exception.",
+        "section": "layout"
+      },
+      {
+        "name": "The Plan Rule",
+        "body": "Sizes of windows belong to the page. The drawing measures them and never sets them. Text that will change keeps the room of its longest version, because a change in height makes the house build itself again.",
+        "section": "layout"
+      },
+      {
+        "name": "The One Sun Rule",
+        "body": "Every shadow in the house comes from the same light. A new object casts into the same shadow map and gets no shadow of its own.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Drawn Shadow Rule",
+        "body": "Only objects of the house cast shadows. Buttons, text and screenshots do not.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do take every colour of the house from the tokens in `base.css` and the paints in `paints.ts`, and keep the two equal.",
+      "Do design the night at the same time as the day.",
+      "Do set names in Mattone Black and all other text in Ronzino.",
+      "Do build new objects from flat shapes and ink lines with real depth, and let the one sun shade them.",
+      "Do keep everything to press at 44 px or more.",
+      "Do give every window a flat version that makes sense before the drawing is up and without WebGL.",
+      "Do make keyboard actions of the page immediate.",
+      "Do record where each new picture comes from."
+    ],
+    "donts": [
+      "Don't lighten headings to 600 or less. Their weight is the sign on the roof.",
+      "Don't replace the palette with Tailwind's or another stock palette.",
+      "Don't use blurred shadows, or give a button or a text panel a shadow of its own.",
+      "Don't put monospace outside the terminal, its commands and inline code.",
+      "Don't put a project in a card. It gets a window on the wall.",
+      "Don't put words only in the drawing. All content is real text in the page.",
+      "Don't add another change as long as the sunset."
+    ]
+  }
+}

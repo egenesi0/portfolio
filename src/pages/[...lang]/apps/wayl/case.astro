@@ -1,0 +1,9 @@
+---
+import Read from '../../../../components/Read.astro';
+import Next from '../../../../components/Next.astro';
+import { bothLanguages, langOf } from '../../../../data/langs';
+import { text } from '../../../../data/text';
+export const getStaticPaths = bothLanguages;
+const lang = langOf(Astro.params.lang);
+---
+<Read lang={lang} path="/apps/wayl/case" text={text(lang, 'wayl')} title={lang === 'it' ? 'WAYL, caso studio' : 'WAYL, case study'} pane="wayl" vt="t-wayl"><Next lang={lang} of="wayl" /></Read>

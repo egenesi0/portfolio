@@ -1,0 +1,20 @@
+---
+import { to } from '../data/links';
+import type { Lang } from '../data/projects';
+import { strings } from '../data/strings';
+type Props = { lang: Lang };
+const { lang } = Astro.props;
+const s = strings[lang];
+const go = [['h', s.home, '/'], ['p', s.projects, '/projects/'], ['a', s.about, '/about/'], ['n', s.now, '/now/'], ['c', s.contact, '/#contact']] as const;
+---
+<dialog class="keys" id="keys" aria-labelledby="keys-title">
+  <h2 id="keys-title">{s.keys}</h2>
+  <dl>
+    {go.map(([k, name, href]) => <div><dt><kbd>g</kbd> <kbd>{k}</kbd></dt><dd><a href={to(lang, href)} data-go={k}>{name}</a></dd></div>)}
+    <div><dt><kbd>j</kbd> <kbd>k</kbd></dt><dd>{s.keysMove}</dd></div>
+    <div><dt><kbd>t</kbd></dt><dd>{s.keysTheme}</dd></div>
+    <div><dt><kbd>l</kbd></dt><dd>{s.other}</dd></div>
+    <div><dt><kbd>?</kbd></dt><dd>{s.keysList}</dd></div>
+  </dl>
+  <form method="dialog"><button class="btn">{s.close}</button></form>
+</dialog>

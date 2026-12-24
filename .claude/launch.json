@@ -2,10 +2,10 @@
   "version": "0.0.1",
   "configurations": [
     {
-      "name": "portfolio",
-      "runtimeExecutable": "python3",
-      "runtimeArgs": ["scripts/serve.py", "8765"],
-      "port": 8765
+      "name": "casa",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev", "--", "--port", "4321"],
+      "port": 4321
     }
   ]
 }

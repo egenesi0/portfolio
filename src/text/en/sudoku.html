@@ -1,0 +1,99 @@
+---
+title: Sudoku
+lede: A puzzle library, a web game and an Android app, with a native iPhone app on the way. No account, and your progress stays on your device.
+note: Case study, 2025 to 2026
+desc: Sudoku: a puzzle library, a web game and mobile apps, by Elisa Genesio.
+links: Play on the web > https://sudoku.egenesio.com | Google Play > https://play.google.com/store/apps/details?id=com.egenesio.sudoku
+more: Source: <a href="https://github.com/egenesi0/sudoku-game">web game</a>, <a href="https://github.com/egenesi0/sudoku-android">Android app</a>, <a href="https://github.com/egenesi0/sudoku-ios">iPhone app</a>, <a href="https://www.npmjs.com/package/@acrazypie/sudoku.js">npm library</a>
+---
+<figure>
+  <img src="/assets/projects/sudoku/hint.webp" alt="The Sudoku web game explaining a hint: gold numbers show why only 5 fits in the selected cell" width="1600" height="1000">
+  <figcaption>A hint on the daily puzzle of 24 December. The gold numbers are the reason.</figcaption>
+</figure>
+<section>
+  <h2>What I built</h2>
+  <ul>
+    <li><strong>The library.</strong> sudoku.js generates, solves and checks 9×9 puzzles with no dependencies. It also grades them by the hardest technique they need, from a naked single to an X-wing.</li>
+    <li><strong>The game.</strong> Six levels, a daily challenge with a monthly calendar, notes, undo and an error limit you can switch off. You get three hints per game, and each one explains the move. It installs and works offline.</li>
+    <li><strong>The Android app.</strong> The same game in a native shell, with haptics, daily reminders and trophies. It's on Google Play. The website has no ads. The app offers optional videos, for extra hints or a second chance after a game over.</li>
+  </ul>
+</section>
+<section>
+  <h2>Decisions and trade-offs</h2>
+  <article class="choice">
+    <h3>Grade puzzles by the techniques they need</h3>
+    <dl>
+      <div>
+        <dt>Context</dt>
+        <dd>Counting the given numbers says little about difficulty. A puzzle with many numbers can still need hard logic.</dd>
+      </div>
+      <div>
+        <dt>Choice</dt>
+        <dd>The library's generator keeps trying puzzles until one lands on the level you asked for.</dd>
+      </div>
+      <div>
+        <dt>Trade-off</dt>
+        <dd>The rare levels take longer. In version 2.4.0 I had to raise the limit from 50 to 300 attempts.</dd>
+      </div>
+    </dl>
+  </article>
+  <article class="choice">
+    <h3>Wrap the game on Android</h3>
+    <dl>
+      <div>
+        <dt>Context</dt>
+        <dd>I didn't want two copies of the same game to maintain.</dd>
+      </div>
+      <div>
+        <dt>Choice</dt>
+        <dd>The app repo pulls the web game in as a git submodule and adds only the native parts, with Capacitor. I never edit the game from there.</dd>
+      </div>
+      <div>
+        <dt>Trade-off</dt>
+        <dd>Every change to the game means updating the submodule and building the app again.</dd>
+      </div>
+    </dl>
+  </article>
+  <article class="choice">
+    <h3>Start over on iPhone</h3>
+    <dl>
+      <div>
+        <dt>Context</dt>
+        <dd>iPhone had the same wrapper at first, and I wanted it to feel like an iPhone app.</dd>
+      </div>
+      <div>
+        <dt>Choice</dt>
+        <dd>I dropped the wrapper in December 2026 and started a native app in SwiftUI. Its engine is a Swift port of the web one.</dd>
+      </div>
+      <div>
+        <dt>Trade-off</dt>
+        <dd>Now there are two engines, and the daily puzzle has to be identical on both. The web game exports test puzzles, 400 daily ones included, and the Swift tests must reproduce every one.</dd>
+      </div>
+    </dl>
+  </article>
+  <article class="choice">
+    <h3>Keep progress on the device</h3>
+    <dl>
+      <div>
+        <dt>Context</dt>
+        <dd>Accounts and a server felt like too much just to remember a half-finished grid.</dd>
+      </div>
+      <div>
+        <dt>Choice</dt>
+        <dd>The web game and the Android app save on the device. You can export your progress and import it somewhere else.</dd>
+      </div>
+      <div>
+        <dt>Trade-off</dt>
+        <dd>They don't sync, so moving to a new phone takes a manual step.</dd>
+      </div>
+    </dl>
+  </article>
+</section>
+<section>
+  <h2>What's next</h2>
+  <p>The iPhone app. The engine is done and the screens are being tested through TestFlight builds. After that come moving old saves across and the App Store release.</p>
+</section>
+<section>
+  <h2>How I used AI</h2>
+  <p>I built Sudoku with Claude Code as an assistant, and every repo's README says so. It did the most on the iPhone app, where it wrote most of the Swift. What the game is, how it looks and what ships are my decisions.</p>
+</section>

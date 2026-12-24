@@ -1,0 +1,35 @@
+---
+import { to } from '../data/links';
+import type { Lang } from '../data/projects';
+import { strings } from '../data/strings';
+type Props = { lang: Lang; path: string; twin?: boolean };
+const { lang, path, twin = true } = Astro.props;
+const s = strings[lang];
+const other: Lang = lang === 'en' ? 'it' : 'en';
+const links = [
+  [s.projects, '/projects/'],
+  [s.about, '/about/'],
+  [s.now, '/now/'],
+  [s.cv, '/cv/'],
+] as const;
+const home = path === '/';
+---
+<a class="skip" href="#content">{s.skip}</a>
+<header class="bar">
+  <a class="eg" href={to(lang, '/')} aria-label="egenesio, home" aria-current={home ? 'page' : undefined}>eg</a>
+  <nav id="menu" popover aria-label={s.menu}>
+    {links.map(([name, href]) => <a href={to(lang, href)} aria-current={path === href ? 'page' : href === '/projects/' && /^\/(apps|projects)\//.test(path) ? 'true' : undefined}>{name}</a>)}
+    <a href={home ? '#contact' : to(lang, '/') + '#contact'}>{s.contact}</a>
+    <a class="tongue" href={to(other, twin ? path : '/')} hreflang={other} lang={other} data-lang={other}>{s.other}</a>
+  </nav>
+  <button class="hour" type="button" data-theme-switch data-dark={s.toDark} data-light={s.toLight} aria-label={s.toDark}>
+    <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+      <mask id="bite"><rect width="32" height="32" fill="#fff" /><circle class="bite" cx="16" cy="16" r="8" fill="#000" /></mask>
+      <g class="rays" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+        {Array.from({ length: 8 }, (_, i) => <path d="M16 3.4v3.2" transform={`rotate(${i * 45} 16 16)`} />)}
+      </g>
+      <circle class="orb" cx="16" cy="16" r="6.4" fill="currentColor" mask="url(#bite)" />
+    </svg>
+  </button>
+  <button class="burger" type="button" popovertarget="menu"><span>{s.menu}</span><span>{s.close}</span></button>
+</header>

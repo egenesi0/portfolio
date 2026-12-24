@@ -1,0 +1,26 @@
+/* All the projects, one row each, on the wall itself. */
+[data-kind='quiet']:has(.list) body { background: var(--wall); }
+.list { background: linear-gradient(var(--ink) 0 2px, var(--trim) 2px 7px, var(--ink) 7px 8px, var(--trim) 8px 20px, var(--ink) 20px 22px, var(--shade) 22px 36px, transparent 36px); padding-block: 84px 72px; }
+.list header { display: grid; grid-template-columns: auto minmax(0, 44ch); justify-content: space-between; align-items: end; gap: 20px 64px; margin-bottom: 52px; }
+.list h1 { font-size: clamp(48px, 7vw, 100px); }
+.list li { position: relative; display: grid; border-top: 2px solid var(--ink); }
+.list li:last-child { border-bottom: 2px solid var(--ink); }
+.list [data-row] { display: grid; grid-template-columns: 196px minmax(0, 1fr) 232px; gap: 44px; align-items: center; padding-block: 28px; text-decoration: none; border-radius: 4px; }
+.who { display: grid; gap: 8px; }
+.who strong { font: 900 clamp(32px, 4vw, 56px)/1 Mattone, sans-serif; justify-self: start; text-decoration: underline transparent 4px; text-underline-offset: 7px; transition: text-decoration-color 160ms ease; }
+.who span { font-size: 20px; line-height: 1.36; max-width: 38ch; text-wrap: pretty; }
+.where { align-self: center; }
+/* The link to the story sits right under the platforms, whether they take one line or two. */
+.list .more { position: absolute; right: 0; bottom: 54px; width: 232px; }
+.list li:has(.more) .where { align-self: end; margin-bottom: 72px; }
+@media (hover: hover) and (pointer: fine) { .list [data-row]:hover strong { text-decoration-color: currentColor; } }
+@media (max-width: 900px) {
+  .list { padding-top: 64px; }
+  .list header { grid-template-columns: minmax(0, 1fr); margin-bottom: 36px; }
+  .list [data-row] { grid-template-columns: 116px minmax(0, 1fr); gap: 8px 20px; padding-block: 24px; align-items: start; }
+  .list .pane { grid-row: span 2; margin-top: 4px; }
+  .who strong { font-size: clamp(27px, 8.4vw, 36px); }
+  .who span { font-size: 18px; }
+  .where, .list li:has(.more) .where { grid-column: 2; align-self: start; margin: 0; }
+  .list .more { position: static; width: auto; margin: -16px 0 12px 136px; }
+}
