@@ -263,7 +263,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .home-main { flex: 1; }
 /* The first screen: name, one line, two actions, and the crate cut off by its own front edge. */
 .home-hero { display: flex; flex-direction: column; min-height: calc(100svh - 72px - 56px); }
-.hero__head { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 24px 0 40px; }
+.hero__head { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 24px 0 32px; }
 .hero__name { min-height: 1em; font: 600 clamp(3.6rem, 18.5vw, 5.4rem)/0.96 var(--display); letter-spacing: -0.045em; }
 .hero__name em { color: var(--name-accent); }
 .hero__name.is-typing::after { content: "▍"; font-weight: 400; color: var(--mid); margin-left: 0.04em; }
@@ -271,6 +271,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .hero__desc { font-size: clamp(18px, 1.9vw, 24px); line-height: 1.4; max-width: 34ch; }
 .hero__actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
+.crate-cue { padding-bottom: 12px; font: 400 13px/1.4 "JetBrains Mono", ui-monospace, monospace; color: var(--mid); transition: opacity 200ms ease; }
+.crate-cue.is-done { opacity: 0; }
 .crate { --s: 232px; list-style: none; display: flex; height: 240px; margin: 0 -20px; padding: 24px 20px 0; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; border-bottom: 1.5px solid var(--line); }
 .crate::-webkit-scrollbar { display: none; }
 .crate li { flex: 0 0 112px; min-width: 0; }
@@ -279,8 +281,15 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .crate img { display: block; width: var(--s); height: var(--s); border-radius: 4px; box-shadow: -8px 6px 16px -4px rgba(0, 0, 0, .28); transition: transform 240ms var(--ease); }
 .crate a:focus-visible img { outline: 2px solid var(--focus); outline-offset: 2px; transform: translateY(-16px); }
 @keyframes sleeve-in { from { transform: translateY(70%); } }
+/* Phones only: after they land, the row slides left and back once, to show that it moves. */
+@keyframes crate-nudge { 40% { transform: translateX(-44px); } }
+@media (max-width: 699px) {
+  .crate.is-arriving li { animation: crate-nudge 900ms cubic-bezier(0.77, 0, 0.175, 1) 1100ms; }
+}
 .crate.is-arriving img { animation: sleeve-in 520ms var(--ease) backwards; animation-delay: calc(var(--i) * 45ms); }
 @media (min-width: 700px) {
+  .crate-cue { display: none; }
+  .hero__head { padding-bottom: 40px; }
   .hero__name { margin-left: -0.055em; font-size: clamp(5rem, 14.3vw, 11.9rem); white-space: nowrap; }
   /* Eight equal columns, each sleeve wider than its column: the last one runs off the screen. */
   .crate { --s: clamp(216px, 27vw, 400px); display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); height: min(clamp(220px, 40svh, 420px), calc(var(--s) * 0.92)); margin: 0 calc(50% - 50vw) 0 0; padding: 0; overflow-x: clip; overflow-y: visible; clip-path: inset(-120px 0 0 0); }

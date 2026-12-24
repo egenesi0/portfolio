@@ -9,7 +9,7 @@
       navHome: "Home",
       navProjects: "Projects",
       navNow: "Now",
-      crateLabel: "Project sleeves",
+      crateLabel: "Project sleeves", crateCue: "swipe to see all eight",
       aboutTitle: "About",
       stackTitle: "Stack",
       contactEmail: "Email",
@@ -91,7 +91,7 @@
       navHome: "Home",
       navProjects: "Progetti",
       navNow: "Now",
-      crateLabel: "Copertine dei progetti",
+      crateLabel: "Copertine dei progetti", crateCue: "scorri per vederle tutte e otto",
       aboutTitle: "Chi sono",
       stackTitle: "Stack",
       contactEmail: "Email",
@@ -375,6 +375,11 @@
       li.appendChild(a);
       crate.appendChild(li);
     });
+    // On phones a line above the crate says it scrolls. It goes away once you have swiped.
+    const cue = $('crate-cue');
+    if (cue) crate.addEventListener('scroll', () => {
+      if (crate.scrollLeft > 24) cue.classList.add('is-done');
+    }, { passive: true });
     // They drop into the crate once per session, together with the name being typed.
     if (!reducedMotion.matches && !sessionGet('name-typed')) crate.classList.add('is-arriving');
   }
