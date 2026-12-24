@@ -56,6 +56,7 @@
       termsLink: 'Terms',
       privacyTitle: 'Privacy policy',
       termsTitle: 'Terms of service',
+      supportTitle: 'Support',
       features: 'What it does',
       androidNote: 'Android: you may need to allow installs from this source the first time.',
       checking: 'Checking latest release',
@@ -120,6 +121,7 @@
       termsLink: 'Termini',
       privacyTitle: 'Informativa privacy',
       termsTitle: 'Termini di servizio',
+      supportTitle: 'Assistenza',
       features: 'Cosa fa',
       androidNote: 'Android: potrebbe essere necessario consentire l’installazione da questa fonte la prima volta.',
       checking: 'Controllo l’ultima versione',
@@ -448,7 +450,7 @@
         return strong;
       }
       const link = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
-      if (link && /^(\/|https:\/\/)/.test(link[2])) {
+      if (link && /^(\/|https:\/\/|mailto:)/.test(link[2])) {
         const a = el('a');
         a.textContent = link[1];
         a.href = link[2];
@@ -467,12 +469,13 @@
 
   function renderLegal(lang) {
     const kind = document.body.dataset.legal;
-    const app = findApp(document.body.dataset.app);
+    // An app without a page of its own (hints for iPhone) is named in its legal file.
+    const app = findApp(document.body.dataset.app) || (window.LEGAL_DOC && window.LEGAL_DOC.app);
     const docs = window.LEGAL_DOC && window.LEGAL_DOC[kind];
     const doc = docs && (docs[lang] || docs.it);
     if (!kind || !app || !doc || !$('legal-body')) return;
     const t = STRINGS[lang] || STRINGS.en;
-    const heading = kind === 'privacy' ? t.privacyTitle : t.termsTitle;
+    const heading = t[kind + 'Title'];
     document.title = 'eg | apps | ' + app.name.toLowerCase() + ' | ' + kind;
     const meta = document.querySelector('meta[name="description"]');
     if (meta) meta.content = doc.description;

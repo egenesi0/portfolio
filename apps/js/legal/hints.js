@@ -5,7 +5,7 @@ window.LEGAL_DOC = {
       "description": "Informativa sulla privacy di hints, lo strumento a riga di comando per le raccomandazioni musicali.",
       "updated": "Ultimo aggiornamento: 30 novembre 2026",
       "intro": [
-        "hints gira sul tuo computer. Questa informativa descrive i dati che gestisce e quelli che invia all’esterno."
+        "hints gira sul tuo computer. Questa informativa descrive i dati che gestisce e quelli che invia all’esterno. L’app per iPhone con lo stesso nome ha [la sua informativa](/apps/hints-ios/privacy)."
       ],
       "sections": [
         {
@@ -79,7 +79,7 @@ window.LEGAL_DOC = {
       "description": "Privacy policy for hints, the command-line tool for music recommendations.",
       "updated": "Last updated: 30 November 2026",
       "intro": [
-        "hints runs on your computer. This policy describes the data it handles and what it sends outside your computer."
+        "hints runs on your computer. This policy describes the data it handles and what it sends outside your computer. The iPhone app with the same name has [its own policy](/apps/hints-ios/privacy)."
       ],
       "sections": [
         {
