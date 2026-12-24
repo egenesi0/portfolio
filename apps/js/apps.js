@@ -86,7 +86,7 @@ window.APPS = [
         }
       ]
     },
-    "stage": "seedling"
+    "stage": "evergreen"
   },
   {
     "slug": "hints",
